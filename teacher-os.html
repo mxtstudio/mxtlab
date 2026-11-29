@@ -20,7 +20,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700;800&display=swap" onload="this.rel='stylesheet'"/>
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700;800&display=swap"/></noscript>
   <link rel="stylesheet" href="/assets/css/style.css"/>
-  <script src="/assets/js/lesson-data.js" defer></script>
+
   <script src="/assets/js/main.js" defer></script>
   <style>
     /* Scoped to this page — reuses the site's existing --tokens, doesn't fight style.css */
@@ -801,13 +801,8 @@
         });
       }
 
-      // Candidates: signed-in accounts not yet assigned (default role='student')
-      const { data: candidates, error: candErr } = await supabase
-        .from('profiles')
-        .select('id, full_name')
-        .eq('role', 'student')
-        .is('department_id', null)
-        .order('full_name');
+      // The RPC returns only unassigned students in the HOD/admin's permitted school scope.
+      const { data: candidates, error: candErr } = await supabase.rpc('list_assignable_accounts');
 
       const select = document.getElementById('tos-candidate-select');
       if (candErr) {

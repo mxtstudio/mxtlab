@@ -1,0 +1,47 @@
+# MXT Lab security remediation — 29 November 2026
+
+## Scope
+
+Read-only review of the live Supabase project followed by two narrowly scoped, forward-only authorization migrations. No user accounts, student records, school records, class data, or learning progress were modified.
+
+## Confirmed findings and fixes
+
+| Finding | Remediation |
+|---|---|
+| Self-created profiles could request a privileged role | Self-insert now permits only the caller's own `student` profile, without a department assignment or self-supplied subjects |
+| Department HOD assignment accepted arbitrary target profile IDs without validating school or eligibility | Assignment now requires an active department, a same-school unassigned student, and a HOD of that department or administrator |
+| Department removal lacked equivalent target-school checks and could remove the last HOD | Removal now checks caller and target school/department, blocks admin removal, and prevents a HOD removing the last HOD account |
+| Teacher-request decisions trusted the request's school independently of its department | Request school must match department school; requester must be a teacher in that school or the platform placeholder; HOD identity is checked |
+| Authenticated clients could directly update teacher requests | Direct UPDATE privilege and policy removed; decisions use the validated SECURITY DEFINER RPC |
+| Any signed-in user could self-add to a conversation membership if they knew a conversation UUID | All client INSERT policies and privileges on `conversation_members` removed while messaging remains dormant |
+
+## Applied migrations
+
+- `20261129004041_harden_department_membership_and_dormant_messaging`
+- `20261129004131_correct_teacher_request_decision_policy_and_schema`
+
+Both versions are present in the live Supabase migration history.
+
+## Verification
+
+Transaction-scoped SQL regression checks passed for:
+- valid same-school department assignment (rolled back);
+- cross-school assignment rejection;
+- non-HOD assignment rejection;
+- valid teacher-request approval with synthetic records (rolled back);
+- mismatched request/department school rejection;
+- student-only profile INSERT policy;
+- revoked conversation-membership INSERT privilege and policy;
+- revoked direct authenticated UPDATE on teacher requests.
+
+The tests used existing test identities and synthetic records inside rollback-only subtransactions. They did not persist changes to production records.
+
+## Advisor interpretation
+
+Supabase Security Advisor still reports 25 authenticated-executable SECURITY DEFINER signatures, 21 RLS-enabled tables without policies, GraphQL schema-discovery findings, and leaked-password protection disabled. These are not equivalent to 25 exploitable vulnerabilities or public data exposure. The reviewed functions are not executable by `anon`; the public schema does not grant CREATE to `anon`, `authenticated`, or `PUBLIC`; and the profile SELECT policy is limited to administrators, self, and explicitly linked students.
+
+Leaked-password protection remains a dashboard-level follow-up. `pg_net` was not moved because extension and trigger dependencies require separate compatibility verification.
+
+## Operational note
+
+The department currently has no HOD membership and no unassigned student candidates in its school scope. The assignment UI now uses the server-side `list_assignable_accounts` RPC, but a school administrator must establish the correct HOD membership and student-school associations before the HOD workflow can be exercised with real users.

@@ -44,8 +44,20 @@ jobs:
             node --input-type=module --check < "$file"
           done < <(find assets/js -type f -name '*.js' -print0)
 
+      - name: Validate per-page lesson module loading
+        run: node scripts/validate-lesson-loading.mjs
+
       - name: Validate sitemap XML
         run: python -c "import xml.etree.ElementTree as ET; ET.parse('sitemap.xml')"
+
+      - name: Validate internal HTML links and local assets
+        run: node scripts/validate-site-links.mjs
+
+      - name: Validate API proxy origin and cache controls
+        run: node scripts/validate-api-proxy.mjs
+
+      - name: Validate public-page SEO metadata
+        run: node scripts/validate-seo.mjs
 
       - name: Validate Supabase migration filenames against the live ledger snapshot
         run: node supabase/validate-migrations.mjs

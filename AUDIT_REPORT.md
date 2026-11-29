@@ -252,4 +252,4 @@ Behaviour to be aware of:
 - Teachers keep access to their own rows if they move school; shares made by a teacher who stops being a teacher remain until revoked.
 - Only the roster itself is built. Grades, attendance and classes should reuse the same pattern (owner column plus `roster_shared_with_me`).
 
-Open decision: policy `profiles_select_merged` lets **every teacher at a school read every student account's profile** (name, grade, streak, subjects). If student accounts count as "student data", this conflicts with the one-teacher-per-student rule and needs a decision.
+Resolved after live-policy verification (2026-11-29): `profiles_select_merged` permits administrator access, a user's own profile, and student profiles explicitly linked through `is_my_student`. It does not grant every same-school teacher access to every student profile. The earlier broad-access note was stale.

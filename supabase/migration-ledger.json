@@ -421,6 +421,14 @@
     {
       "version": "20261125170625",
       "name": "revoke_postgres_default_client_privileges"
+    },
+    {
+      "version": "20261129004041",
+      "name": "harden_department_membership_and_dormant_messaging"
+    },
+    {
+      "version": "20261129004131",
+      "name": "correct_teacher_request_decision_policy_and_schema"
     }
   ]
 }
