@@ -58,9 +58,42 @@ guideEntries.push({subject:'Social Science',grade:9,title:'Grade 9 Social Scienc
 for(const grade of [11,12])for(const subject of ['Economics','History','Geography','Environmental Studies','Political Science'])guideEntries.push({subject:'Social Science',grade:grade,title:'Grade '+grade+' '+subject+' Teacher Guide'});
 for(const grade of [9,10,11,12])for(const tech of ['Communication Technology','Computer Technology','Construction Technology','Food Technology','Textile Technology'])guideEntries.push({subject:'Technology and Industrial Arts',grade:grade,title:'Grade '+grade+' Industrial Arts: '+tech+' Teacher Guide'});
 const grid=document.getElementById('guide-grid'),search=document.getElementById('guide-search'),gradeSelect=document.getElementById('guide-grade'),subjectSelect=document.getElementById('guide-subject'),resultText=document.getElementById('guide-results');
-function renderGuides(){const q=search.value.trim().toLowerCase(),g=gradeSelect.value,s=subjectSelect.value;const filtered=guideEntries.filter(x=>(g==='all'||String(x.grade)===g)&&(s==='all'||x.subject===s)&&(!q||(x.title+' '+x.subject+' Grade '+x.grade).toLowerCase().includes(q)));resultText.textContent='Showing '+filtered.length+' of '+guideEntries.length+' SBC teacher-guide listings';grid.innerHTML=filtered.length?filtered.map(x=>'<article class="guide-card"><div class="guide-card-top"><span class="guide-tag">SBC</span><span class="guide-grade">Grade '+x.grade+'</span></div><h3>'+x.title+'</h3><p>'+x.subject+' · Listed in the PNG Department of Education secondary directory. Direct PDF and edition not independently checked by MXT Lab.</p><a href="'+officialGuideDirectory+'" target="_blank" rel="noopener noreferrer">Find guide in DoE directory ↗</a></article>').join(''):'<p class="library-empty">No guides match those filters. Try another grade, subject or search term.</p>';}
+function makeOfficialGuideLink(){
+ const link=document.createElement('a');
+ link.href=officialGuideDirectory;
+ link.target='_blank';
+ link.rel='noopener noreferrer';
+ link.textContent='Find guide in DoE directory ↗';
+ return link;
+}
+function renderGuides(){
+ const q=search.value.trim().toLowerCase(),g=gradeSelect.value,s=subjectSelect.value;
+ const filtered=guideEntries.filter(x=>(g==='all'||String(x.grade)===g)&&(s==='all'||x.subject===s)&&(!q||(x.title+' '+x.subject+' Grade '+x.grade).toLowerCase().includes(q)));
+ resultText.textContent='Showing '+filtered.length+' of '+guideEntries.length+' SBC teacher-guide listings';
+ grid.replaceChildren();
+ if(!filtered.length){
+  const empty=document.createElement('p');empty.className='library-empty';empty.textContent='No guides match those filters. Try another grade, subject or search term.';grid.append(empty);return;
+ }
+ for(const item of filtered){
+  const card=document.createElement('article');card.className='guide-card';
+  const top=document.createElement('div');top.className='guide-card-top';
+  const tag=document.createElement('span');tag.className='guide-tag';tag.textContent='SBC';
+  const grade=document.createElement('span');grade.className='guide-grade';grade.textContent='Grade '+item.grade;
+  top.append(tag,grade);
+  const title=document.createElement('h3');title.textContent=item.title;
+  const note=document.createElement('p');note.textContent=item.subject+' · Listed in the PNG Department of Education secondary directory. Direct PDF and edition not independently checked by MXT Lab.';
+  card.append(top,title,note,makeOfficialGuideLink());grid.append(card);
+ }
+}
 search.addEventListener('input',renderGuides);gradeSelect.addEventListener('change',renderGuides);subjectSelect.addEventListener('change',renderGuides);renderGuides();
-document.getElementById('obc-grid').innerHTML=['Economics','History','Geography','Legal Studies','Accounting'].map(s=>'<article class="obc-card"><span class="guide-tag" style="background:var(--gold-lt);color:var(--gold)">OBC · Grades 11–12</span><h3 style="margin-top:9px">Grade 11 and 12 '+s+' Teacher Guide</h3><p>Continuing OBC guide identified by the Department of Education.</p><a href="'+officialGuideDirectory+'" target="_blank" rel="noopener noreferrer">Find guide in DoE directory ↗</a></article>').join('');
+const obcGrid=document.getElementById('obc-grid');
+for(const subject of ['Economics','History','Geography','Legal Studies','Accounting']){
+ const card=document.createElement('article');card.className='obc-card';
+ const tag=document.createElement('span');tag.className='guide-tag';tag.style.background='var(--gold-lt)';tag.style.color='var(--gold)';tag.textContent='OBC · Grades 11–12';
+ const title=document.createElement('h3');title.style.marginTop='9px';title.textContent='Grade 11 and 12 '+subject+' Teacher Guide';
+ const note=document.createElement('p');note.textContent='Continuing OBC guide identified by the Department of Education.';
+ card.append(tag,title,note,makeOfficialGuideLink());obcGrid.append(card);
+}
 const menu=document.getElementById('library-menu-toggle'),mobile=document.getElementById('library-mobile-links');menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));mobile.hidden=open;});
 if(guideEntries.length!==76)throw new Error('Expected 76 SBC entries; found '+guideEntries.length);
 </script></body></html>
