@@ -25,6 +25,10 @@
     .subject-note{margin-top:22px;padding:16px;border-left:3px solid var(--gold);background:var(--surface);border-radius:0 10px 10px 0;color:var(--ink2);font-size:.84rem}
     .pathway-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}.pathway{padding:20px;border:1px solid var(--border);background:var(--surface);border-radius:14px}.pathway h3{font-size:1rem;margin-bottom:6px}.pathway p{font-size:.82rem;color:var(--ink2)}
     .subjects-footer{padding:24px;text-align:center;color:var(--ink3);font-size:.8rem;border-top:1px solid var(--border)}
+    .subjects-menu-toggle{display:none;border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:9px;padding:8px 11px;font:inherit}
+    .subjects-mobile-links{display:none;padding:10px 18px;background:var(--surface);border-bottom:1px solid var(--border)}
+    .subjects-mobile-links a{display:block;padding:9px 4px;font-weight:600;font-size:.9rem}
+    @media(max-width:760px){.subjects-menu-toggle{display:inline-flex}.nav-right .btn-nav-cta{display:none}.subjects-mobile-links.open{display:block}}
     @media(max-width:800px){.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pathway-grid{grid-template-columns:1fr}}
     @media(max-width:560px){.subject-grid{grid-template-columns:1fr}.grade-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.subjects-hero{padding:25px 19px}}
   </style>
@@ -37,8 +41,9 @@
       <li><a href="/topics.html">Agriculture</a></li><li><a href="/teacher-guides.html">Teacher Guides</a></li>
       <li><a href="/teacher-centre.html">Teacher Centre</a></li><li><a href="/resources.html">Resources</a></li>
     </ul>
-    <div class="nav-right"><a class="btn-nav-cta" href="/teacher-guides.html">Find learning resources</a></div>
+    <div class="nav-right"><a class="btn-nav-cta" href="/teacher-guides.html">Find learning resources</a><button class="subjects-menu-toggle" id="subjects-menu-toggle" type="button" aria-expanded="false" aria-controls="subjects-mobile-links">Menu</button></div>
   </div></nav>
+  <div class="subjects-mobile-links" id="subjects-mobile-links"><a href="/">Home</a><a href="/subjects.html">All Subjects</a><a href="/topics.html">Agriculture</a><a href="/teacher-guides.html">Teacher Guides</a><a href="/teacher-centre.html">Teacher Centre</a><a href="/resources.html">Resources</a></div>
   <main class="subjects-main">
     <section class="subjects-hero">
       <div class="label">Papua New Guinea · Grades 9–12</div>
@@ -84,6 +89,9 @@
   <footer class="subjects-footer">© 2026 MXT Lab · PNG FIRST 🇵🇬 · <a href="/">Home</a> · <a href="/teacher-centre.html">Teacher Centre</a> · <a href="/contact.html">Contact</a></footer>
   <script>
     (() => {
+      const menuButton = document.getElementById('subjects-menu-toggle');
+      const mobileLinks = document.getElementById('subjects-mobile-links');
+      menuButton.addEventListener('click', () => { const open = menuButton.getAttribute('aria-expanded') === 'true'; menuButton.setAttribute('aria-expanded', String(!open)); mobileLinks.classList.toggle('open', !open); });
       const input = document.getElementById('subject-search');
       const cards = [...document.querySelectorAll('.subject-card')];
       input.addEventListener('input', () => {
