@@ -58,6 +58,10 @@ guideEntries.push({subject:'Social Science',grade:9,title:'Grade 9 Social Scienc
 for(const grade of [11,12])for(const subject of ['Economics','History','Geography','Environmental Studies','Political Science'])guideEntries.push({subject:'Social Science',grade:grade,title:'Grade '+grade+' '+subject+' Teacher Guide'});
 for(const grade of [9,10,11,12])for(const tech of ['Communication Technology','Computer Technology','Construction Technology','Food Technology','Textile Technology'])guideEntries.push({subject:'Technology and Industrial Arts',grade:grade,title:'Grade '+grade+' Industrial Arts: '+tech+' Teacher Guide'});
 const grid=document.getElementById('guide-grid'),search=document.getElementById('guide-search'),gradeSelect=document.getElementById('guide-grade'),subjectSelect=document.getElementById('guide-subject'),resultText=document.getElementById('guide-results');
+const guideParams=new URLSearchParams(window.location.search);
+const requestedGrade=guideParams.get('grade'),requestedSubject=guideParams.get('subject');
+if(['9','10','11','12'].includes(requestedGrade))gradeSelect.value=requestedGrade;
+if(requestedSubject&&[...subjectSelect.options].some(option=>option.value===requestedSubject||option.textContent===requestedSubject))subjectSelect.value=requestedSubject;
 function makeOfficialGuideLink(){
  const link=document.createElement('a');
  link.href=officialGuideDirectory;
