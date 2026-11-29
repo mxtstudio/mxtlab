@@ -2,13 +2,28 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Free Grade 9–12 learning pathways for Papua New Guinea secondary subjects."><meta name="robots" content="index,follow"><link rel="canonical" href="https://mxtlab.online/subject-learning.html"><title>Subject Learning | MXT Lab</title><link rel="stylesheet" href="/assets/css/style.css">
 <style>
 .wrap{max-width:1100px;margin:auto;padding:28px 16px 70px}.hero{padding:clamp(24px,5vw,44px);border-radius:20px;background:linear-gradient(135deg,#713b2e,#9a513b);color:#fff}.hero small{color:#f1c9b8;font-weight:800;letter-spacing:.12em}.hero h1{font-size:clamp(2rem,5vw,3.2rem);margin:10px 0}.hero p{max-width:700px;color:#f5e9e1}.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:22px 0}.grade{min-height:46px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-weight:750}.grade[aria-pressed=true]{background:var(--green);color:#fff}.notice{padding:13px 15px;border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:8px;background:var(--surface);color:var(--ink2);font-size:.83rem;margin:18px 0 28px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.unit{padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--surface);display:flex;flex-direction:column;gap:10px}.unit small{color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:.08em}.unit h3{font-size:1.05rem}.unit p{font-size:.85rem;line-height:1.6;color:var(--ink2);flex:1}.unit button,.back{min-height:42px;padding:9px 14px;border:0;border-radius:9px;background:var(--green);color:white;font:inherit;font-weight:750}.panel{display:none;margin-top:24px;padding:clamp(18px,4vw,30px);border:1px solid var(--border);border-radius:16px;background:var(--surface)}.panel.open{display:block}.panel h2{margin:14px 0;font-size:clamp(1.4rem,3vw,2rem)}.panel h3{margin:22px 0 8px}.panel p,.panel li{color:var(--ink2);font-size:.92rem;line-height:1.75}.panel ul{padding-left:22px}.callout{padding:14px;border-radius:10px;background:var(--bg2)}.option{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit}.feedback{min-height:24px;font-weight:700}.foot{text-align:center;color:var(--ink3);font-size:.8rem;margin-top:32px}@media(max-width:650px){.grid{grid-template-columns:1fr}}
+
+/* Structured pathway navigation: focused lessons, visible progress, no endless feed */
+.pathway-tools{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:22px 0 12px;padding:15px 17px;border:1px solid var(--border);border-radius:13px;background:var(--surface)}
+.pathway-progress{display:grid;gap:7px;flex:1;min-width:180px}.pathway-progress strong{font-size:.88rem}.progress-track{height:7px;overflow:hidden;border-radius:99px;background:var(--bg2)}.progress-fill{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .2s ease}
+.progress-count{font-size:.75rem;color:var(--ink3)}.unit-status{font-size:.72rem;color:var(--ink3);font-weight:700}
+.unit-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px;padding-top:16px;border-top:1px solid var(--border)}
+.unit-nav button,.save-unit{min-height:42px;padding:9px 13px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit;font-weight:700}
+.unit-nav button.primary,.save-unit[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+.unit-nav button:disabled{opacity:.4;cursor:not-allowed}
+.lesson-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.unit button:focus-visible,.grade:focus-visible,.unit-nav button:focus-visible,.save-unit:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.unit{min-height:220px}.unit button{cursor:pointer}.unit.is-complete{border-color:var(--green)}
+@media(max-width:560px){.pathway-tools{align-items:stretch}.pathway-progress{min-width:100%}.unit-nav{display:grid;grid-template-columns:1fr 1fr}.unit-nav button{width:100%}}
+@media(prefers-reduced-motion:reduce){.progress-fill{transition:none}.panel{scroll-margin-top:16px}}
+
 </style></head><body>
 <nav id="navbar"><div class="nav-wrap"><a class="nav-logo" href="/">MXT<span id="lab-text">Lab</span><span class="nav-badge">PNG Education</span></a><ul class="nav-links"><li><a href="/">Home</a></li><li><a href="/subjects.html">Subjects</a></li><li><a href="/topics.html">Agriculture</a></li><li><a href="/teacher-guides.html">Teacher Guides</a></li></ul><div class="nav-right"><a class="btn-nav-cta" href="/subjects.html">All Subjects</a></div></div></nav>
 <main class="wrap"><header class="hero"><small>MXT LAB · PNG FIRST 🇵🇬</small><h1 id="name">Subject learning</h1><p id="intro"></p></header>
 <div class="grades" aria-label="Choose grade"><button class="grade" data-grade="9" aria-pressed="true">Grade 9</button><button class="grade" data-grade="10" aria-pressed="false">Grade 10</button><button class="grade" data-grade="11" aria-pressed="false">Grade 11</button><button class="grade" data-grade="12" aria-pressed="false">Grade 12</button></div>
 <div class="notice" id="curriculum-note"><strong>Curriculum note:</strong> These starter pathways are being developed against PNG curriculum documents. Use the official syllabus and teacher guide for full standards, sequence and assessment requirements.</div>
-<div class="label">Your learning pathway</div><h2 id="heading">Grade 9 topics</h2><div class="grid" id="grid"></div>
-<section class="panel" id="panel" aria-live="polite"><button class="back" id="back">← Back to topics</button><small id="unit-label"></small><h2 id="unit-title"></h2><p id="unit-intro"></p><h3>Learning goals</h3><ul id="goals"></ul><h3>Explore the concept</h3><div id="content"></div><h3>PNG connection</h3><p class="callout" id="png"></p><h3>Learning activity</h3><p id="activity"></p><div style="border-top:1px solid var(--border);margin-top:22px;padding-top:12px"><h3>Check your understanding</h3><p id="question"></p><div id="options"></div><p class="feedback" id="feedback" role="status"></p></div></section>
+<section class="pathway-tools" aria-label="Learning progress"><div class="pathway-progress"><strong id="progress-title">Your learning progress</strong><div class="progress-track" role="progressbar" aria-label="Completed learning units" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="progress-track"><div class="progress-fill" id="progress-fill"></div></div><span class="progress-count" id="progress-count">0 of 4 units completed</span></div><span class="unit-status" id="saved-count">Bookmarks: 0</span></section><div class="label">Your learning pathway</div><h2 id="heading">Grade 9 topics</h2><div class="grid" id="grid"></div>
+<section class="panel" id="panel" aria-live="polite"><div class="lesson-topline"><button class="back" id="back">← Back to topics</button><button class="save-unit" id="save-unit" type="button" aria-pressed="false">☆ Save lesson</button></div><small id="unit-label"></small><h2 id="unit-title"></h2><p id="unit-intro"></p><h3>Learning goals</h3><ul id="goals"></ul><h3>Explore the concept</h3><div id="content"></div><h3>PNG connection</h3><p class="callout" id="png"></p><h3>Learning activity</h3><p id="activity"></p><div style="border-top:1px solid var(--border);margin-top:22px;padding-top:12px"><h3>Check your understanding</h3><p id="question"></p><div id="options"></div><p class="feedback" id="feedback" role="status"></p></div><nav class="unit-nav" aria-label="Lesson navigation"><button id="previous-unit" type="button">← Previous lesson</button><button class="primary" id="next-unit" type="button">Next lesson →</button></nav></section>
 <footer class="foot">© 2026 MXT Lab · <a href="/subjects.html">All subjects</a> · <a href="/teacher-guides.html">Teacher Guides</a></footer></main>
 <script src="/assets/js/secondary-curriculum.js"></script>
 <script>
@@ -39,6 +54,32 @@ const intros={"Arts":"Explore visual expression, performance, creativity and the
 const p=new URLSearchParams(location.search);let subject=p.get("subject")||"Mathematics";if(!D[subject])subject="Mathematics";let grade=[9,10,11,12].includes(+p.get("grade"))?+p.get("grade"):9;const $=id=>document.getElementById(id);const safe=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 $("name").textContent=subject;$("intro").textContent=intros[subject];document.title=subject+" Learning Pathways | MXT Lab";
 const focus={9:"Build foundational understanding, vocabulary and observation skills.",10:"Connect concepts, compare methods and explain cause-and-effect.",11:"Apply knowledge to unfamiliar situations, analyse evidence and justify decisions.",12:"Integrate ideas, evaluate alternatives and communicate supported conclusions."};
+
+let activeUnit=-1;
+const progressKey=()=> "mxt-progress:"+subject+":"+grade;
+const bookmarkKey=()=> "mxt-bookmarks";
+const readStore=(key)=>{try{return JSON.parse(localStorage.getItem(key)||"{}")}catch(e){return {}}};
+const writeStore=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch(e){}};
+function updateProgress(){
+ const done=readStore(progressKey()),count=domains().length,completed=Object.values(done).filter(Boolean).length;
+ $("progress-fill").style.width=(count?completed/count*100:0)+"%";
+ $("progress-count").textContent=completed+" of "+count+" units completed";
+ $("progress-track").setAttribute("aria-valuemax",count);$("progress-track").setAttribute("aria-valuenow",completed);
+ const marks=readStore(bookmarkKey());$("saved-count").textContent="Bookmarks: "+Object.keys(marks).filter(k=>marks[k]).length;
+}
+function setBookmark(){
+ const marks=readStore(bookmarkKey()),key=subject+":"+grade+":"+activeUnit;
+ if(marks[key])delete marks[key];else marks[key]=true;
+ writeStore(bookmarkKey(),marks);refreshLessonControls();updateProgress();
+}
+function refreshLessonControls(){
+ const marks=readStore(bookmarkKey()),done=readStore(progressKey()),key=subject+":"+grade+":"+activeUnit;
+ $("save-unit").setAttribute("aria-pressed",String(!!marks[key]));
+ $("save-unit").textContent=marks[key]?"★ Saved lesson":"☆ Save lesson";
+ $("previous-unit").disabled=activeUnit<=0;
+ $("next-unit").disabled=activeUnit>=domains().length-1;
+}
+
 function render(){
  document.querySelectorAll("[data-grade]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.grade===grade)));
  $("heading").textContent="Grade "+grade+" learning topics";
@@ -46,10 +87,11 @@ function render(){
  if(units){const meta=window.MXT_CURRICULUM[subject];$("curriculum-note").innerHTML="<strong>Curriculum alignment:</strong> Grade "+grade+" topic map aligned to the published "+safe(meta.edition)+". MXT Lab explanations, examples and activities are independently written; consult the official syllabus and teacher guide for full benchmarks and assessment requirements. <a href='"+meta.source+"' target='_blank' rel='noopener'>Open official syllabus ↗</a>";}
  else{$("curriculum-note").innerHTML="<strong>Curriculum note:</strong> This is an MXT Lab starter pathway with PNG-relevant applications. It is not yet mapped unit-by-unit to an authenticated current PNG SBC syllabus. Check the Teacher Guides directory for official documents.";}
  $("grid").innerHTML=domains().map((x,i)=>{const a=x.split("|");return '<article class="unit"><small>Grade '+grade+' · Learning area '+(i+1)+'</small><h3>'+safe(a[0])+'</h3><p>'+safe(a[1])+'</p><p><strong>PNG connection:</strong> '+safe(a[2])+'</p><button type="button" data-unit="'+i+'">Open learning unit →</button></article>'}).join("");
- document.querySelectorAll("[data-unit]").forEach(b=>b.addEventListener("click",()=>openUnit(+b.dataset.unit)));
+ document.querySelectorAll("[data-unit]").forEach(b=>{const d=readStore(progressKey());b.addEventListener("click",()=>openUnit(+b.dataset.unit));b.closest(".unit").classList.toggle("is-complete",!!d[b.dataset.unit]);const tag=document.createElement("span");tag.className="unit-status";tag.textContent=d[b.dataset.unit]?"✓ Completed":"Lesson "+String(+b.dataset.unit+1).padStart(2,"0");b.before(tag)});updateProgress();
  $("panel").classList.remove("open");const u=new URL(location.href);u.searchParams.set("grade",grade);history.replaceState({},"",u);
 }
 function openUnit(i){
+ activeUnit=i;
  const units=curriculumUnits(),unit=units&&units[i],a=domains()[i].split("|");
  $("unit-label").textContent="Grade "+grade+" · "+subject+" · Learning area "+(i+1);
  $("unit-title").textContent=a[0];$("unit-intro").textContent=a[1]+". "+focus[grade];
@@ -70,7 +112,7 @@ function openUnit(i){
   $("question").textContent=qs[0];$("options").innerHTML=qs.slice(1,4).map((v,n)=>'<button class="option" type="button" data-answer="'+n+'">'+safe(v)+'</button>').join("");$("feedback").textContent="";
   document.querySelectorAll("[data-answer]").forEach(b=>b.addEventListener("click",()=>{$("feedback").textContent=+b.dataset.answer===qs[4]?"Correct — well reasoned!":"Not quite. Review the lesson and try again.";}));
  }
- $("panel").classList.add("open");$("panel").scrollIntoView({behavior:"smooth",block:"start"});
+ const done=readStore(progressKey());done[i]=true;writeStore(progressKey(),done);refreshLessonControls();updateProgress();$("panel").classList.add("open");$("panel").scrollIntoView({behavior:"smooth",block:"start"});
 }
-document.querySelectorAll("[data-grade]").forEach(b=>b.addEventListener("click",()=>{grade=+b.dataset.grade;render()}));$("back").addEventListener("click",()=>{$("panel").classList.remove("open");$("grid").scrollIntoView({behavior:"smooth"})});render();
+document.querySelectorAll("[data-grade]").forEach(b=>b.addEventListener("click",()=>{grade=+b.dataset.grade;render()}));$("back").addEventListener("click",()=>{$("panel").classList.remove("open");$("grid").scrollIntoView({behavior:"smooth"})});$("save-unit").addEventListener("click",setBookmark);$("previous-unit").addEventListener("click",()=>{if(activeUnit>0)openUnit(activeUnit-1)});$("next-unit").addEventListener("click",()=>{if(activeUnit<domains().length-1)openUnit(activeUnit+1)});render();
 </script></body></html>
