@@ -1,7 +1,7 @@
 :root{
   --bg:#f3eedf;--bg2:#e7dfce;--surface:#fff;
   --ink:#252725;--ink2:#55564f;--ink3:#77776c;
-  --green:#b65338;--green-lt:#f5e4dc;--green-glow:rgba(58,125,44,.18);
+  --green:#b65338;--green-lt:#f5e4dc;--green-glow:rgba(182,83,56,.2);
   --brown:#85866a;--brown-lt:#e9eadf;
   --gold:#85866a;--gold-lt:#eeefe4;
   --blue:#69766f;--blue-lt:#e8ece7;
@@ -23,8 +23,8 @@
   --shadow-sm:0 1px 3px rgba(0,0,0,.3);
   --shadow-md:0 4px 16px rgba(0,0,0,.4);
   --shadow-lg:0 20px 48px rgba(0,0,0,.5);
-  --green-lt:rgba(58,125,44,.15);--brown-lt:rgba(124,74,30,.15);
-  --gold-lt:rgba(200,144,10,.15);--blue-lt:rgba(3,105,161,.15)
+  --green-lt:rgba(182,83,56,.16);--brown-lt:rgba(133,134,106,.16);
+  --gold-lt:rgba(133,134,106,.16);--blue-lt:rgba(105,118,111,.16)
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -35,8 +35,8 @@ button{cursor:pointer;font-family:inherit}
 img{max-width:100%}
 
 /* NAV */
-#navbar{position:sticky;top:0;z-index:500;height:var(--nav-h);background:rgba(245,247,240,.93);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--border);transition:background .3s,box-shadow .3s}
-[data-theme="dark"] #navbar{background:rgba(17,20,8,.93)}
+#navbar{position:sticky;top:0;z-index:500;height:var(--nav-h);background:rgba(243,238,223,.93);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--border);transition:background .3s,box-shadow .3s}
+[data-theme="dark"] #navbar{background:rgba(33,31,28,.93)}
 #navbar.scrolled{box-shadow:var(--shadow-md)}
 .nav-wrap{max-width:var(--max);margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;gap:16px}
 .nav-logo{font-family:var(--font-disp);font-weight:700;font-size:1.3rem;color:var(--ink);letter-spacing:-.02em;flex-shrink:0;display:flex;align-items:center;gap:8px}
@@ -981,7 +981,7 @@ body{animation:pageFadeIn .35s ease both}
   transition:transform .3s cubic-bezier(.22,.68,0,1.2),box-shadow .3s ease,border-color .2s;
   will-change:transform;
 }
-.topic-card:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 20px 48px rgba(58,125,44,.15)}
+.topic-card:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 20px 48px rgba(182,83,56,.16)}
 
 /* Lesson card hover */
 .blc{transition:transform .3s cubic-bezier(.22,.68,0,1.2),box-shadow .3s ease;will-change:transform}
