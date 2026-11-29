@@ -57,7 +57,7 @@ The following exposed SECURITY DEFINER functions were inspected at definition le
 
 ## Advisor context
 
-Supabase Security Advisor reported 25 authenticated-executable SECURITY DEFINER function signatures and leaked-password protection disabled. The 25-function warning is not proof that all 25 functions are vulnerable: several are intentional RPCs with caller/ownership checks. Continue reviewing each function's authorization predicates and grants rather than revoking EXECUTE indiscriminately.
+Supabase Security Advisor reported 26 authenticated-executable SECURITY DEFINER function signatures and leaked-password protection disabled. The 26-function warning is not proof that all 25 functions are vulnerable: several are intentional RPCs with caller/ownership checks. Continue reviewing each function's authorization predicates and grants rather than revoking EXECUTE indiscriminately.
 
 Leaked-password protection should be enabled after reviewing its authentication impact and user communication. No Auth setting was changed as part of this audit.
 
@@ -83,3 +83,5 @@ Leaked-password protection should be enabled after reviewing its authentication 
 - Ran transaction-scoped regression checks for valid same-school assignment, cross-school rejection, non-HOD rejection, valid teacher-request approval, cross-school request rejection, profile INSERT policy, and conversation membership privileges. Test writes were rolled back; no production user or student records changed.
 
 - Added `list_department_members` as a HOD/admin-scoped SECURITY DEFINER RPC; Teacher OS now uses it instead of relying on profile-table joins under restrictive RLS. HOD access and student denial were tested in rollback-only transactions.
+
+- The live authenticated-executable SECURITY DEFINER count is now 26 after adding `list_department_members`; `anon` EXECUTE remains revoked for all 26.

@@ -39,7 +39,7 @@ The tests used existing test identities and synthetic records inside rollback-on
 
 ## Advisor interpretation
 
-Supabase Security Advisor still reports 25 authenticated-executable SECURITY DEFINER signatures, 21 RLS-enabled tables without policies, GraphQL schema-discovery findings, and leaked-password protection disabled. These are not equivalent to 25 exploitable vulnerabilities or public data exposure. The reviewed functions are not executable by `anon`; the public schema does not grant CREATE to `anon`, `authenticated`, or `PUBLIC`; and the profile SELECT policy is limited to administrators, self, and explicitly linked students.
+Supabase Security Advisor still reports 26 authenticated-executable SECURITY DEFINER signatures, 21 RLS-enabled tables without policies, GraphQL schema-discovery findings, and leaked-password protection disabled. These are not equivalent to 25 exploitable vulnerabilities or public data exposure. The reviewed functions are not executable by `anon`; the public schema does not grant CREATE to `anon`, `authenticated`, or `PUBLIC`; and the profile SELECT policy is limited to administrators, self, and explicitly linked students.
 
 Leaked-password protection remains a dashboard-level follow-up. `pg_net` was not moved because extension and trigger dependencies require separate compatibility verification.
 
@@ -51,3 +51,5 @@ The department currently has no HOD membership and no unassigned student candida
 ## Department member roster access
 
 Migration `20261129005312_add_hod_scoped_department_member_listing` adds `list_department_members`, a SECURITY DEFINER RPC that returns only the requested department's member names and subjects to that department's HOD or an administrator. The Teacher OS now uses this RPC instead of joining `department_roles` directly to `profiles`, where the intentionally narrow profile SELECT policy could hide other teachers. Transaction-scoped tests verified HOD access and student denial; synthetic writes were rolled back.
+
+The live count is now 26 authenticated-executable SECURITY DEFINER functions because the HOD-scoped `list_department_members` RPC was added. It is not executable by `anon`; the count is an advisory inventory, not a vulnerability count.
