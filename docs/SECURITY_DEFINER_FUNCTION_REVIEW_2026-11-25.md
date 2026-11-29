@@ -81,3 +81,5 @@ Leaked-password protection should be enabled after reviewing its authentication 
 - Fixed `approve_or_decline_teacher_request` to enforce department-school consistency, teacher eligibility, and HOD identity. The request INSERT policy now accepts only valid pending requests; direct authenticated UPDATE is revoked.
 - Restricted self-created profiles to student role and removed the dormant conversation-membership self-join INSERT path.
 - Ran transaction-scoped regression checks for valid same-school assignment, cross-school rejection, non-HOD rejection, valid teacher-request approval, cross-school request rejection, profile INSERT policy, and conversation membership privileges. Test writes were rolled back; no production user or student records changed.
+
+- Added `list_department_members` as a HOD/admin-scoped SECURITY DEFINER RPC; Teacher OS now uses it instead of relying on profile-table joins under restrictive RLS. HOD access and student denial were tested in rollback-only transactions.

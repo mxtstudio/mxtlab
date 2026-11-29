@@ -769,21 +769,20 @@
       `;
 
       // Current members
-      const { data: members, error: memErr } = await supabase
-        .from('department_roles')
-        .select('role, profiles:profile_id (id, full_name, subjects)')
-        .eq('department_id', profile.department_id);
+      const { data: members, error: memErr } = await supabase.rpc('list_department_members', {
+        _department_id: profile.department_id
+      });
 
       const membersBody = document.getElementById('tos-members-body');
       if (memErr) { membersBody.innerHTML = `<p class="tos-error">${esc(memErr.message)}</p>`; }
       else if (!members.length) { membersBody.innerHTML = `<p class="tos-empty">No members yet.</p>`; }
       else {
         membersBody.innerHTML = `<ul class="tos-list">${members.map(m => `
-          <li class="tos-card" data-id="${m.profiles.id}">
+          <li class="tos-card" data-id="${m.profile_id}">
             <div>
               <span class="tos-resource-type">${m.role === 'hod' ? 'HOD' : 'Teacher'}</span>
-              <h3>${esc(m.profiles.full_name || 'Unnamed')}</h3>
-              <p class="tos-card-meta">${(m.profiles.subjects || []).join(', ') || 'No subjects set'}</p>
+              <h3>${esc(m.full_name || 'Unnamed')}</h3>
+              <p class="tos-card-meta">${(m.subjects || []).join(', ') || 'No subjects set'}</p>
             </div>
             <div class="tos-card-side">
               <button class="tos-btn tos-btn-ghost" data-action="remove">Remove from department</button>

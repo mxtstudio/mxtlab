@@ -19,6 +19,7 @@ Read-only review of the live Supabase project followed by two narrowly scoped, f
 
 - `20261129004041_harden_department_membership_and_dormant_messaging`
 - `20261129004131_correct_teacher_request_decision_policy_and_schema`
+- `20261129005312_add_hod_scoped_department_member_listing`
 
 Both versions are present in the live Supabase migration history.
 
@@ -44,4 +45,9 @@ Leaked-password protection remains a dashboard-level follow-up. `pg_net` was not
 
 ## Operational note
 
-The department currently has no HOD membership and no unassigned student candidates in its school scope. The assignment UI now uses the server-side `list_assignable_accounts` RPC, but a school administrator must establish the correct HOD membership and student-school associations before the HOD workflow can be exercised with real users.
+The department currently has no HOD membership and no unassigned student candidates in its school scope. The assignment UI now uses server-side RPCs for both candidate and department-member listings, so HODs do not depend on broad profile SELECT permissions. A school administrator must still establish the correct HOD membership and student-school associations before the HOD workflow can be exercised with real users.
+
+
+## Department member roster access
+
+Migration `20261129005312_add_hod_scoped_department_member_listing` adds `list_department_members`, a SECURITY DEFINER RPC that returns only the requested department's member names and subjects to that department's HOD or an administrator. The Teacher OS now uses this RPC instead of joining `department_roles` directly to `profiles`, where the intentionally narrow profile SELECT policy could hide other teachers. Transaction-scoped tests verified HOD access and student denial; synthetic writes were rolled back.

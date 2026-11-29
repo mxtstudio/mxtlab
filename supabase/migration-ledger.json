@@ -429,6 +429,10 @@
     {
       "version": "20261129004131",
       "name": "correct_teacher_request_decision_policy_and_schema"
+    },
+    {
+      "version": "20261129005312",
+      "name": "add_hod_scoped_department_member_listing"
     }
   ]
 }

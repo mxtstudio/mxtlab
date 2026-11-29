@@ -82,3 +82,46 @@ BEGIN
 END;
 $tests$;
 SELECT 'authorization regression tests passed; test writes rolled back' AS result;
+
+
+-- HOD roster visibility uses a scoped RPC instead of a direct profiles join.
+DO $hod_listing$
+DECLARE
+  v_actor uuid;
+  v_other uuid;
+  v_department uuid;
+  v_school uuid;
+  v_student uuid;
+  v_count integer;
+BEGIN
+  SELECT id INTO v_actor FROM public.profiles WHERE role='teacher' ORDER BY id LIMIT 1;
+  SELECT id INTO v_other FROM public.profiles WHERE role='teacher' AND id<>v_actor ORDER BY id LIMIT 1;
+  SELECT id,school_id INTO v_department,v_school FROM public.departments WHERE is_active IS TRUE LIMIT 1;
+  SELECT id INTO v_student FROM public.profiles WHERE role='student' LIMIT 1;
+  IF v_actor IS NULL OR v_other IS NULL OR v_department IS NULL OR v_student IS NULL THEN
+    RAISE EXCEPTION 'HOD listing test fixtures missing';
+  END IF;
+
+  BEGIN
+    UPDATE public.profiles SET school_id=v_school WHERE id IN (v_actor,v_other);
+    INSERT INTO public.department_roles(department_id,profile_id,role)
+    VALUES(v_department,v_actor,'hod')
+    ON CONFLICT(department_id,profile_id) DO UPDATE SET role='hod';
+    PERFORM set_config('request.jwt.claim.sub',v_actor::text,true);
+    SELECT count(*) INTO v_count FROM public.list_department_members(v_department);
+    IF v_count <> 2 THEN RAISE EXCEPTION 'Expected two department members, found %',v_count; END IF;
+    RAISE EXCEPTION 'ROLLBACK_SUCCESSFUL_HOD_LISTING';
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLERRM <> 'ROLLBACK_SUCCESSFUL_HOD_LISTING' THEN RAISE; END IF;
+  END;
+
+  PERFORM set_config('request.jwt.claim.sub',v_student::text,true);
+  BEGIN
+    PERFORM * FROM public.list_department_members(v_department);
+    RAISE EXCEPTION 'UNAUTHORIZED_MEMBER_LISTING_WAS_NOT_REJECTED';
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLERRM='UNAUTHORIZED_MEMBER_LISTING_WAS_NOT_REJECTED' THEN RAISE; END IF;
+    IF SQLERRM NOT LIKE 'Only this department%' THEN RAISE; END IF;
+  END;
+END;
+$hod_listing$;
