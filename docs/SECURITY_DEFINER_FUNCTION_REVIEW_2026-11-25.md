@@ -57,7 +57,7 @@ The following exposed SECURITY DEFINER functions were inspected at definition le
 
 ## Advisor context
 
-Supabase Security Advisor reported 26 authenticated-executable SECURITY DEFINER function signatures and leaked-password protection disabled. The 26-function warning is not proof that all 25 functions are vulnerable: several are intentional RPCs with caller/ownership checks. Continue reviewing each function's authorization predicates and grants rather than revoking EXECUTE indiscriminately.
+Supabase Security Advisor reported 26 authenticated-executable SECURITY DEFINER function signatures and leaked-password protection disabled. The 26-function warning is not proof that all 26 functions are vulnerable: several are intentional RPCs with caller/ownership checks. Continue reviewing each function's authorization predicates and grants rather than revoking EXECUTE indiscriminately.
 
 Leaked-password protection should be enabled after reviewing its authentication impact and user communication. No Auth setting was changed as part of this audit.
 
@@ -76,7 +76,7 @@ Leaked-password protection should be enabled after reviewing its authentication 
 
 ## Remediation follow-up (2026-11-29)
 
-- Reviewed the live SECURITY DEFINER inventory and ACLs. The 25 authenticated-executable signatures are not 25 confirmed vulnerabilities; no reviewed function is executable by `anon`, and `anon`, `authenticated`, and `PUBLIC` do not have CREATE privilege on the `public` schema.
+- Reviewed the live SECURITY DEFINER inventory and ACLs. The 26 authenticated-executable signatures are not 26 confirmed vulnerabilities; no reviewed function is executable by `anon`, and `anon`, `authenticated`, and `PUBLIC` do not have CREATE privilege on the `public` schema.
 - Fixed `assign_department_member` and `remove_department_member` to enforce same-school and department boundaries, target eligibility, and safe HOD removal.
 - Fixed `approve_or_decline_teacher_request` to enforce department-school consistency, teacher eligibility, and HOD identity. The request INSERT policy now accepts only valid pending requests; direct authenticated UPDATE is revoked.
 - Restricted self-created profiles to student role and removed the dormant conversation-membership self-join INSERT path.

@@ -39,7 +39,7 @@ The tests used existing test identities and synthetic records inside rollback-on
 
 ## Advisor interpretation
 
-Supabase Security Advisor still reports 26 authenticated-executable SECURITY DEFINER signatures, 21 RLS-enabled tables without policies, GraphQL schema-discovery findings, and leaked-password protection disabled. These are not equivalent to 25 exploitable vulnerabilities or public data exposure. The reviewed functions are not executable by `anon`; the public schema does not grant CREATE to `anon`, `authenticated`, or `PUBLIC`; and the profile SELECT policy is limited to administrators, self, and explicitly linked students.
+Supabase Security Advisor still reports 26 authenticated-executable SECURITY DEFINER signatures, 21 RLS-enabled tables without policies, GraphQL schema-discovery findings, and leaked-password protection disabled. These are not equivalent to 26 exploitable vulnerabilities or public data exposure. The reviewed functions are not executable by `anon`; the public schema does not grant CREATE to `anon`, `authenticated`, or `PUBLIC`; and the profile SELECT policy is limited to administrators, self, and explicitly linked students.
 
 Leaked-password protection remains a dashboard-level follow-up. `pg_net` was not moved because extension and trigger dependencies require separate compatibility verification.
 

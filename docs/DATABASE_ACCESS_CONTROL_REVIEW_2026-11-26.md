@@ -76,7 +76,7 @@ Transaction-scoped SQL checks were run against the live database. Same-school as
 
 - Leaked-password protection remains disabled in Supabase Auth; enable it after reviewing the project's current plan and sign-in impact.
 - `pg_net` remains in its existing schema. Do not move it until all dependent trigger functions and extension compatibility are checked.
-- The 26 SECURITY DEFINER advisor entries were reviewed as individual functions; the advisor count is an inventory signal, not 25 confirmed vulnerabilities. Authenticated and anonymous users cannot CREATE objects in the `public` schema, and no reviewed function grants EXECUTE to `anon`.
+- The 26 SECURITY DEFINER advisor entries were reviewed as individual functions; the advisor count is an inventory signal, not 26 confirmed vulnerabilities. Authenticated and anonymous users cannot CREATE objects in the `public` schema, and no reviewed function grants EXECUTE to `anon`.
 
 ## Change record
 
