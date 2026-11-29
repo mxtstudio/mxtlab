@@ -59,6 +59,27 @@ for (let i = 0; i < urls.length; i += 1) {
     errors.push('lesson missing LearningResource structured data: ' + url);
   }
 }
+
+const noindexPages = [
+  'admin-dashboard.html',
+  'apply-teacher.html',
+  'dashboard.html',
+  'student-dashboard.html',
+  'teacher-dashboard.html',
+  'teacher-os.html',
+  'teachers.html',
+];
+for (const relative of noindexPages) {
+  const file = path.resolve(root, relative);
+  if (!file.startsWith(root + path.sep) || !fs.existsSync(file)) {
+    errors.push('missing private route: ' + relative);
+    continue;
+  }
+  const html = fs.readFileSync(file, 'utf8');
+  const robots = metaContent(html, 'name', 'robots').toLowerCase();
+  if (!robots.includes('noindex')) errors.push('private route must declare noindex: ' + relative);
+}
+
 const robotsFile = path.join(root, 'robots.txt');
 if (!fs.existsSync(robotsFile) || !/Sitemap:\s*https:\/\/mxtlab\.online\/sitemap\.xml/i.test(fs.readFileSync(robotsFile, 'utf8'))) {
   errors.push('robots.txt must advertise the canonical sitemap');
