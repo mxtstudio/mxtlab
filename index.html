@@ -14,12 +14,12 @@
 </script>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<meta name="description" content="MXT Lab is a PNG-first secondary education resource hub with interactive Agriculture learning and Grade 9–12 subject and teacher-guide directories."/>
+<meta name="description" content="MXT Lab is a PNG-first learning platform for Grades 9–12, connecting students and teachers with Agriculture, Mathematics, Science, subject pathways and curriculum resources."/>
 <meta name="robots" content="index, follow"/>
 <meta name="author" content="Brendan Kirori" >
     <meta name="copyright" content="© 2026 Brendan Kirori. All rights reserved." >
 <meta property="og:title" content="MXT Lab — PNG Secondary Education & Learning Resources"/>
-<meta property="og:description" content="Free interactive Agriculture learning plus a directory of official PNG Grade 9–12 secondary teacher guides across subjects."/>
+<meta property="og:description" content="Explore PNG Grade 9–12 subjects, interactive learning in Agriculture, Mathematics and Science, and curriculum-linked teacher resources."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://mxtlab.online/"/>
 <meta property="og:image" content="https://mxtlab.online/og-image.png"/>
@@ -27,13 +27,13 @@
 <meta property="og:image:height" content="630"/>
 <meta property="og:site_name" content="MXT Lab"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="MXT Lab — PNG Agriculture Learning & Secondary Teacher Guides"/>
-<meta name="twitter:description" content="Free interactive Agriculture learning plus a directory of official PNG Grade 9–12 secondary teacher guides across subjects."/>
+<meta name="twitter:title" content="MXT Lab — PNG Secondary Learning Platform"/>
+<meta name="twitter:description" content="Explore PNG Grade 9–12 subjects, interactive learning in Agriculture, Mathematics and Science, and curriculum-linked teacher resources."/>
 <meta name="twitter:image" content="https://mxtlab.online/og-image.png"/>
 <link rel="canonical" href="https://mxtlab.online/"/>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%233a7d2c'/><text y='.9em' font-size='72' x='12'></text></svg>"/>
 <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png"/>
-<title>MXT Lab — PNG Agriculture Learning & Secondary Teacher Guides</title>
+<title>MXT Lab — PNG Grade 9–12 Learning Platform</title>
 <link rel="preload" as="image" href="Image/hero.webp" fetchpriority="high"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700;800&family=Fraunces:ital,wght@0,300;0,600;1,300&display=swap" onload="this.rel='stylesheet'"/>
@@ -44,10 +44,10 @@
   "@type": "EducationalOrganization",
   "name": "MXT Lab",
   "url": "https://mxtlab.online",
-  "description": "Interactive Agriculture learning for Grade 9, 10, 11 and 12 students in Papua New Guinea, covering Crops, Animals, Aquaculture, Natural Resource Management, and Agribusiness.",
+  "description": "A PNG-first secondary learning platform for Grades 9–12, with interactive subject learning, teacher resources and curriculum pathways.",
   "email": "mxtlab.png@gmail.com",
   "educationalLevel": ["Grade 9", "Grade 10", "Grade 11", "Grade 12"],
-  "teaches": "Agriculture",
+  "teaches": ["Agriculture", "Mathematics", "Science", "Secondary education"],
   "audience": {
     "@type": "EducationalAudience",
     "educationalRole": "student",
@@ -958,6 +958,15 @@ body.adsense-active .ad-slot-label{display:none}
 .glossary-def{font-size:.8rem;color:var(--ink2);line-height:1.6}
 .glossary-tag{font-size:.65rem;color:var(--ink3);margin-top:6px;display:inline-block;background:var(--bg2);padding:2px 8px;border-radius:50px}
 .glossary-count{font-size:.8rem;color:var(--ink3);margin-bottom:16px}
+
+/* HOME: MULTI-SUBJECT LEARNING */
+.home-subjects{padding-top:clamp(42px,6vw,68px);padding-bottom:clamp(42px,6vw,68px);background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.home-subjects-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:24px}.home-subjects-heading .subtext{margin-top:10px;max-width:650px}.home-all-subjects{white-space:nowrap;flex-shrink:0}
+.home-subject-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.home-subject-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:240px;padding:21px;border:1px solid var(--border);border-radius:16px;background:var(--bg);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}.home-subject-card:hover{transform:translateY(-4px);border-color:rgba(58,125,44,.35);box-shadow:var(--shadow-md)}
+.home-subject-featured{background:linear-gradient(145deg,#173d2b,#245c39);color:#fff;border-color:transparent}.home-subject-icon{display:grid;place-items:center;width:44px;height:44px;margin-bottom:14px;border-radius:12px;background:var(--green-lt);font-size:1.35rem}.home-subject-featured .home-subject-icon{background:rgba(255,255,255,.14)}.home-subject-kicker{font-size:.67rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--green);margin-bottom:5px}.home-subject-featured .home-subject-kicker{color:#b9e5bd}.home-subject-card h3{font-size:1.24rem;line-height:1.2;margin-bottom:8px}.home-subject-card p{font-size:.86rem;line-height:1.65;color:var(--ink2);margin-bottom:18px}.home-subject-featured p{color:rgba(255,255,255,.82)}.home-subject-link{display:inline-flex;align-items:center;gap:7px;margin-top:auto;color:var(--green);font-size:.82rem;font-weight:800}.home-subject-featured .home-subject-link{color:#fff}
+.home-subject-bottom{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:16px;padding:17px 19px;border:1px solid var(--border);border-radius:13px;background:var(--surface)}.home-subject-bottom div{display:flex;flex-direction:column;gap:3px}.home-subject-bottom strong{font-size:.88rem}.home-subject-bottom span{font-size:.79rem;color:var(--ink2)}.home-subject-bottom>a{font-size:.8rem;font-weight:800;color:var(--green);white-space:nowrap}
+@media(max-width:760px){.home-subjects-heading{align-items:flex-start;flex-direction:column}.home-subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-subject-card{min-height:225px}.home-subject-bottom{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.home-subject-grid{grid-template-columns:1fr}.home-subject-card{min-height:0}.home-subject-bottom>a{white-space:normal}}
 </style>
 </head>
 <body>
@@ -967,7 +976,7 @@ body.adsense-active .ad-slot-label{display:none}
 
 <!-- ANNOUNCEMENT -->
 <div id="announce-bar">
-  Free PNG Agriculture learning plus a growing secondary teacher-guide library — <a href="/teacher-guides.html">Browse teacher guides →</a>
+  Free PNG Grade 9–12 learning across subjects, with interactive lessons and teacher resources — <a href="/teacher-guides.html">Browse teacher guides →</a>
   <button id="announce-close" aria-label="Close">✕</button>
 </div>
 
@@ -1093,7 +1102,7 @@ initReveal();return false">
         <div>
           <div class="hero-badge" data-reveal data-delay="1"><div class="pulse"></div>PNG Secondary Education · Grades 9–12</div>
           <h1 class="h-xl" data-reveal data-delay="2">Learn. Grow.<br>Build your <span class="serif">future</span></h1>
-          <p class="subtext" style="margin-top:16px" data-reveal data-delay="3">MXT Lab is an PNG-first learning and teaching resources for Grade 9–12 students and teachers. Agriculture is our flagship interactive subject, with a growing directory of secondary subjects and official teacher guides.</p>
+          <p class="subtext" style="margin-top:16px" data-reveal data-delay="3">MXT Lab is a PNG-first learning platform for Grade 9–12 students and teachers. Explore subject pathways, interactive lessons, practical activities and curriculum-linked resources across Papua New Guinea secondary education.</p>
           <div class="hero-actions" data-reveal data-delay="4">
             <a class="btn btn-primary" href="/subjects.html">Explore Subjects →</a>
             <a href="/about.html" class="btn btn-ghost">How It Works</a>
@@ -1132,7 +1141,23 @@ initReveal();return false">
       </div>
     </div>
   </section>
+  <section class="home-subjects sec" id="secondary-subjects" aria-labelledby="home-subjects-title">
     <div class="container">
+      <div class="home-subjects-heading" data-reveal>
+        <div><span class="label">PNG secondary curriculum · Grades 9–12</span><h2 class="h-lg" id="home-subjects-title">One platform. More ways to learn.</h2><p class="subtext">Start with a subject, choose your grade and build knowledge through clear explanations, worked examples, practical activities and teacher resources.</p></div>
+        <a class="btn btn-ghost home-all-subjects" href="/subjects.html">View all subjects <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="home-subject-grid">
+        <a class="home-subject-card home-subject-featured" href="/topics.html" data-reveal><span class="home-subject-icon" aria-hidden="true">🌱</span><span class="home-subject-kicker">Flagship learning area</span><h3>Agriculture</h3><p>Explore crops, animals, aquaculture, natural resource management and agribusiness across Grades 9–12.</p><span class="home-subject-link">Explore Agriculture <span aria-hidden="true">↗</span></span></a>
+        <a class="home-subject-card" href="/subject-learning.html?subject=Mathematics&amp;grade=9" data-reveal data-delay="1"><span class="home-subject-icon" aria-hidden="true">➗</span><span class="home-subject-kicker">Interactive learning</span><h3>Mathematics</h3><p>Build confidence in number, geometry, algebra, statistics and problem-solving.</p><span class="home-subject-link">Start Mathematics <span aria-hidden="true">↗</span></span></a>
+        <a class="home-subject-card" href="/subject-learning.html?subject=Science&amp;grade=9" data-reveal data-delay="2"><span class="home-subject-icon" aria-hidden="true">🔬</span><span class="home-subject-kicker">Interactive learning</span><h3>Science</h3><p>Investigate life, matter, energy, Earth systems and scientific inquiry.</p><span class="home-subject-link">Start Science <span aria-hidden="true">↗</span></span></a>
+        <a class="home-subject-card" href="/subject-learning.html?subject=English&amp;grade=9" data-reveal data-delay="3"><span class="home-subject-icon" aria-hidden="true">📖</span><span class="home-subject-kicker">Subject pathway</span><h3>English</h3><p>Strengthen reading, writing, speaking, listening and communication skills.</p><span class="home-subject-link">Explore English <span aria-hidden="true">↗</span></span></a>
+        <a class="home-subject-card" href="/subject-learning.html?subject=Business%20Studies&amp;grade=9" data-reveal data-delay="4"><span class="home-subject-icon" aria-hidden="true">📊</span><span class="home-subject-kicker">Subject pathway</span><h3>Business Studies</h3><p>Discover enterprise, financial literacy and practical business decisions.</p><span class="home-subject-link">Explore Business Studies <span aria-hidden="true">↗</span></span></a>
+      </div>
+      <div class="home-subject-bottom" data-reveal><div><strong>More subjects are part of the journey.</strong><span>Explore Arts, Social Science, Technology, PE, CSD, CCVE and other PNG secondary learning areas.</span></div><a href="/subjects.html">Browse the full subject directory →</a></div>
+    </div>
+  </section>
+  <div class="container">
       <div class="label" data-reveal>What You Will Study</div>
       <h2 class="h-lg" data-reveal data-delay="1">5 Strands, all grades</h2>
       <p class="subtext" data-reveal data-delay="2">Agriculture in Papua New Guinea is taught across five broad areas. MXT Lab covers all five for Grade 9, 10, 11 and 12.</p>
@@ -1346,7 +1371,7 @@ initReveal();return false">
           </svg>
           MXT<span>Lab</span>
         </a>
-        <p class="fd">An interactive Agriculture learning platform for Grade 9, 10, 11 and 12 students in Papua New Guinea. Covering all five strands: Crops, Animals, Aquaculture, Natural Resource Management, and Agribusiness.</p>
+        <p class="fd">A PNG-first secondary learning platform for Grades 9–12, connecting students and teachers with interactive subject learning, practical activities and curriculum-linked resources.</p>
       </div>
       <div class="footer-col">
         <h4>Topics</h4>
