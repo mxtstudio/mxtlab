@@ -433,6 +433,14 @@
     {
       "version": "20261129005312",
       "name": "add_hod_scoped_department_member_listing"
+    },
+    {
+      "version": "20261129010517",
+      "name": "restrict_department_assignment_to_approved_teachers_and_admin_setup"
+    },
+    {
+      "version": "20261129010546",
+      "name": "restrict_department_assignment_to_approved_teachers"
     }
   ]
 }

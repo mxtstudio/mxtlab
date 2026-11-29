@@ -57,7 +57,7 @@ The following exposed SECURITY DEFINER functions were inspected at definition le
 
 ## Advisor context
 
-Supabase Security Advisor reported 26 authenticated-executable SECURITY DEFINER function signatures and leaked-password protection disabled. The 26-function warning is not proof that all 26 functions are vulnerable: several are intentional RPCs with caller/ownership checks. Continue reviewing each function's authorization predicates and grants rather than revoking EXECUTE indiscriminately.
+Supabase Security Advisor reported 27 authenticated-executable SECURITY DEFINER function signatures and leaked-password protection disabled. The 26-function warning is not proof that all 27 functions are vulnerable: several are intentional RPCs with caller/ownership checks. Continue reviewing each function's authorization predicates and grants rather than revoking EXECUTE indiscriminately.
 
 Leaked-password protection should be enabled after reviewing its authentication impact and user communication. No Auth setting was changed as part of this audit.
 
@@ -76,7 +76,7 @@ Leaked-password protection should be enabled after reviewing its authentication 
 
 ## Remediation follow-up (2026-11-29)
 
-- Reviewed the live SECURITY DEFINER inventory and ACLs. The 26 authenticated-executable signatures are not 26 confirmed vulnerabilities; no reviewed function is executable by `anon`, and `anon`, `authenticated`, and `PUBLIC` do not have CREATE privilege on the `public` schema.
+- Reviewed the live SECURITY DEFINER inventory and ACLs. The 27 authenticated-executable signatures are not 26 confirmed vulnerabilities; no reviewed function is executable by `anon`, and `anon`, `authenticated`, and `PUBLIC` do not have CREATE privilege on the `public` schema.
 - Fixed `assign_department_member` and `remove_department_member` to enforce same-school and department boundaries, target eligibility, and safe HOD removal.
 - Fixed `approve_or_decline_teacher_request` to enforce department-school consistency, teacher eligibility, and HOD identity. The request INSERT policy now accepts only valid pending requests; direct authenticated UPDATE is revoked.
 - Restricted self-created profiles to student role and removed the dormant conversation-membership self-join INSERT path.
@@ -85,3 +85,6 @@ Leaked-password protection should be enabled after reviewing its authentication 
 - Added `list_department_members` as a HOD/admin-scoped SECURITY DEFINER RPC; Teacher OS now uses it instead of relying on profile-table joins under restrictive RLS. HOD access and student denial were tested in rollback-only transactions.
 
 - The live authenticated-executable SECURITY DEFINER count is now 26 after adding `list_department_members`; `anon` EXECUTE remains revoked for all 26.
+
+- Added `admin_assign_teacher_to_department`, a SECURITY DEFINER RPC that requires an administrator and only assigns an existing teacher profile. It may align the selected teacher's school to the chosen department and appoint the HOD; anon EXECUTE is revoked.
+- Department assignment now rejects student-to-teacher promotion, restricts HODs to assigning approved teachers in their own school, and preserves the teacher role when a department membership is removed.

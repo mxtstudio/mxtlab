@@ -4,8 +4,8 @@
 
 - Project: `MXTLAB PROJECT`
 - Snapshot date: 29 November 2026
-- Applied migrations in the live ledger: **108**
-- Active migration files after reconciliation: **20**
+- Applied migrations in the live ledger: **110**
+- Active migration files after reconciliation: **22**
 - Historical migration SQL files still missing from the repository: **88**
 
 The live database is operating with the current schema. This is a source-control reproducibility issue, not a claim that live objects are missing.
@@ -16,7 +16,7 @@ The live database is operating with the current schema. This is a source-control
 - Thirteen November 2026 security/performance migrations now use their exact applied versions.
 - `20261031000000_curriculum_and_progress.sql` is archived because its version is absent from the live ledger and it overlaps curriculum/progress objects represented by the later roster-model migration.
 - `migration-ledger.json` records all 108 live version/name pairs.
-- Three 29 November forward-only authorization migrations were added with exact live versions: department assignment and dormant messaging hardening, teacher-request decision hardening, and HOD-scoped department-member listing.
+- Five 29 November forward-only authorization migrations were added with exact live versions: department assignment and dormant messaging hardening, teacher-request decision hardening, and HOD-scoped department-member listing.
 - `validate-migrations.mjs` and CI fail if an active migration filename is missing from or mismatched with the applied live ledger.
 - Department resource uploads are private, limited to 10 MB and approved document/image types, scoped to department staff and uploader folders. A temporary legacy-path policy preserves compatibility until the matching frontend is released.
 - Account-linked lesson/practice progress is visible to a teacher only when the student is explicitly linked to that teacher, not merely because both accounts belong to the same school.

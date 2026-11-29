@@ -39,7 +39,7 @@ The tests used existing test identities and synthetic records inside rollback-on
 
 ## Advisor interpretation
 
-Supabase Security Advisor still reports 26 authenticated-executable SECURITY DEFINER signatures, 21 RLS-enabled tables without policies, GraphQL schema-discovery findings, and leaked-password protection disabled. These are not equivalent to 26 exploitable vulnerabilities or public data exposure. The reviewed functions are not executable by `anon`; the public schema does not grant CREATE to `anon`, `authenticated`, or `PUBLIC`; and the profile SELECT policy is limited to administrators, self, and explicitly linked students.
+Supabase Security Advisor still reports 27 authenticated-executable SECURITY DEFINER signatures, 21 RLS-enabled tables without policies, GraphQL schema-discovery findings, and leaked-password protection disabled. These are not equivalent to 27 exploitable vulnerabilities or public data exposure. The reviewed functions are not executable by `anon`; the public schema does not grant CREATE to `anon`, `authenticated`, or `PUBLIC`; and the profile SELECT policy is limited to administrators, self, and explicitly linked students.
 
 Leaked-password protection is unavailable on this MXT Lab Supabase Free plan; Supabase documents it as Pro and above. This advisor warning does not mean MXT Lab passwords were exposed. On Free, configure a 10–12 character minimum and require digits, lowercase and uppercase letters, and symbols under Authentication → Sign In / Providers → Email. Supabase recommends at least 8 characters and documents leaked-password screening as Pro+ only ([password security](https://supabase.com/docs/guides/auth/password-security), [pricing](https://supabase.com/pricing)). Upgrade to Pro only if breached-password screening is required. `pg_net` was not moved because extension and trigger dependencies require separate compatibility verification.
 
@@ -52,4 +52,12 @@ The department currently has no HOD membership and no unassigned student candida
 
 Migration `20261129005312_add_hod_scoped_department_member_listing` adds `list_department_members`, a SECURITY DEFINER RPC that returns only the requested department's member names and subjects to that department's HOD or an administrator. The Teacher OS now uses this RPC instead of joining `department_roles` directly to `profiles`, where the intentionally narrow profile SELECT policy could hide other teachers. Transaction-scoped tests verified HOD access and student denial; synthetic writes were rolled back.
 
-The live count is now 26 authenticated-executable SECURITY DEFINER functions because the HOD-scoped `list_department_members` RPC was added. It is not executable by `anon`; the count is an advisory inventory, not a vulnerability count.
+The live count is now 27 authenticated-executable SECURITY DEFINER functions because the HOD-scoped `list_department_members` RPC was added. It is not executable by `anon`; the count is an advisory inventory, not a vulnerability count.
+
+## Department assignment and first-HOD administration
+
+The department assignment path now accepts only existing `teacher` profiles. It no longer promotes student accounts to teacher. HODs can assign approved teachers within their own school, but only an administrator can appoint or replace a HOD. Removing a department membership preserves the account's teacher role.
+
+The Admin Dashboard now includes School & Department Setup. It lists active departments and existing teacher accounts; an administrator can explicitly align a selected teacher's school to the department's school and assign the teacher or appoint the HOD. The operation is confirmed in the UI and does not modify student accounts. Regression tests cover approved-teacher eligibility, cross-school rejection, HOD-only actions, admin HOD setup, roster visibility and role preservation; all test writes are rolled back.
+
+Live data still needs an administrator decision: the active SCIENCE department belongs to Kerema Secondary, but the current teacher profiles are associated with the Platform placeholder and no HOD is assigned. The two student profiles are also still associated with Platform, so they are not candidates for this school's HOD workflow until their school association is set. The new admin screen makes the teacher/HOD setup explicit; student school selection remains a separate onboarding action.

@@ -746,17 +746,11 @@
         <div id="tos-members-body"><p class="tos-empty">Loading…</p></div>
         <form class="tos-form" id="tos-assign-form" style="margin-top:20px">
           <h2>Assign a teacher</h2>
-          <p class="tos-card-meta">Only shows accounts that have signed in at least once but aren't assigned to a department yet.</p>
+          <p class="tos-card-meta">Only approved teacher accounts in your school that are not assigned to a department yet. Student accounts cannot be promoted here.</p>
           <div id="tos-assign-error"></div>
           <div class="tos-field-row">
             <label class="tos-field"><span>Candidate</span>
               <select name="profile_id" id="tos-candidate-select"><option value="">Loading…</option></select>
-            </label>
-            <label class="tos-field"><span>Department role</span>
-              <select name="dept_role">
-                <option value="teacher">Teacher</option>
-                <option value="hod">HOD</option>
-              </select>
             </label>
           </div>
           <label class="tos-field"><span>Subjects they teach</span>
@@ -785,7 +779,7 @@
               <p class="tos-card-meta">${(m.subjects || []).join(', ') || 'No subjects set'}</p>
             </div>
             <div class="tos-card-side">
-              <button class="tos-btn tos-btn-ghost" data-action="remove">Remove from department</button>
+              ${m.role === 'hod' ? '<span class="tos-card-meta">HOD assignment managed by an administrator</span>' : '<button class="tos-btn tos-btn-ghost" data-action="remove">Remove from department</button>'}
             </div>
           </li>
         `).join('')}</ul>`;
@@ -800,14 +794,14 @@
         });
       }
 
-      // The RPC returns only unassigned students in the HOD/admin's permitted school scope.
+      // The RPC returns only unassigned, approved teacher accounts in the HOD's school.
       const { data: candidates, error: candErr } = await supabase.rpc('list_assignable_accounts');
 
       const select = document.getElementById('tos-candidate-select');
       if (candErr) {
         select.innerHTML = `<option value="">Error loading candidates</option>`;
       } else if (!candidates.length) {
-        select.innerHTML = `<option value="">No unassigned accounts found</option>`;
+        select.innerHTML = `<option value="">No unassigned teachers found</option>`;
       } else {
         select.innerHTML = `<option value="">— Select —</option>` +
           candidates.map(c => `<option value="${c.id}">${esc(c.full_name || c.id)}</option>`).join('');
@@ -827,7 +821,7 @@
         const { error } = await supabase.rpc('assign_department_member', {
           _profile_id: profileId,
           _department_id: profile.department_id,
-          _dept_role: fd.get('dept_role'),
+          _dept_role: 'teacher',
           _subjects: subjects,
         });
 
