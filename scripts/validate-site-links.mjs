@@ -82,8 +82,8 @@ for (const htmlFile of htmlFiles) {
   // Inspect script opening tags for src attributes, but do not mistake
   // HTML-looking strings inside JavaScript or JSON-LD for rendered page links.
   const markup = source
-    .replace(/(<script\b[^>]*>)[\s\S]*?(<\/script>)/gi, '$1$2')
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '');
+    .replace(/(<script\b[^>]*>)[\s\S]*?(<\\/script\\s*>)/gi, '$1$2')
+    .replace(/<style\b[^>]*>[\s\S]*?<\\/style\\s*>/gi, '');
   const ids = new Set([...markup.matchAll(/\bid\s*=\s*["']([^"']+)["']/gi)].map((match) => match[1]));
   const tags = markup.match(/<(?:a|script|link|img|source|video|audio|iframe)\b[^>]*>/gi) || [];
 
