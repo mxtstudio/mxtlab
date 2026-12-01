@@ -117,4 +117,5 @@ assert.match(homepage, /\.mobile-drawer\{display:block\}/, 'Homepage mobile draw
 assert.match(styles, /@media\(max-width:1040px\)[\s\S]*#navbar \.hamburger\{display:flex\}/, 'Shared navigation must collapse before tablet-width crowding');
 assert.match(styles, /\.mobile-drawer\{display:block\}/, 'Shared mobile drawer must become visible at compact widths');
 assert.match(homepage, /#back-top\{right:16px;left:auto/, 'Back-to-top control must not overlap footer text on mobile');
+assert.doesNotMatch(homepage, /<footer class="site-footer"><p>© 2026 Brendan Kirori/, 'Homepage must not render a duplicate copyright strip below the main footer');
 console.log('Browser resilience, navigation accessibility, favicon and privacy-safe telemetry checks passed.');
