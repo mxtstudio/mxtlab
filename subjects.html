@@ -43,7 +43,7 @@
     </ul>
     <div class="nav-right"><a class="btn-nav-cta" href="/teacher-guides.html">Find learning resources</a><button class="subjects-menu-toggle" id="subjects-menu-toggle" type="button" aria-expanded="false" aria-controls="subjects-mobile-links">Menu</button></div>
   </div></nav>
-  <div class="subjects-mobile-links" id="subjects-mobile-links"><a href="/">Home</a><a href="/subjects.html">All Subjects</a><a href="/topics.html">Agriculture</a><a href="/teacher-guides.html">Teacher Guides</a><a href="/teacher-centre.html">Teacher Centre</a><a href="/resources.html">Resources</a></div>
+  <div class="subjects-mobile-links" id="subjects-mobile-links" aria-hidden="true" inert><a href="/">Home</a><a href="/subjects.html">All Subjects</a><a href="/topics.html">Agriculture</a><a href="/teacher-guides.html">Teacher Guides</a><a href="/teacher-centre.html">Teacher Centre</a><a href="/resources.html">Resources</a></div>
   <main class="subjects-main">
     <section class="subjects-hero">
       <div class="label">Papua New Guinea · Grades 9–12</div>
@@ -91,14 +91,39 @@
     (() => {
       const menuButton = document.getElementById('subjects-menu-toggle');
       const mobileLinks = document.getElementById('subjects-mobile-links');
-      menuButton.addEventListener('click', () => { const open = menuButton.getAttribute('aria-expanded') === 'true'; menuButton.setAttribute('aria-expanded', String(!open)); mobileLinks.classList.toggle('open', !open); });
+      if (menuButton && mobileLinks) {
+        const closeMenu = () => {
+          mobileLinks.classList.remove('open');
+          mobileLinks.setAttribute('aria-hidden', 'true');
+          mobileLinks.inert = true;
+          menuButton.setAttribute('aria-expanded', 'false');
+          document.body.classList.remove('menu-open');
+          if (mobileLinks.contains(document.activeElement)) menuButton.focus();
+        };
+        mobileLinks.inert = true;
+        menuButton.addEventListener('click', () => {
+          const open = menuButton.getAttribute('aria-expanded') !== 'true';
+          menuButton.setAttribute('aria-expanded', String(open));
+          mobileLinks.classList.toggle('open', open);
+          mobileLinks.setAttribute('aria-hidden', String(!open));
+          mobileLinks.inert = !open;
+          document.body.classList.toggle('menu-open', open);
+        });
+        mobileLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') closeMenu();
+        });
+      }
       const input = document.getElementById('subject-search');
-      const cards = [...document.querySelectorAll('.subject-card')];
-      input.addEventListener('input', () => {
-        const term = input.value.trim().toLowerCase();
-        cards.forEach(card => { card.hidden = !card.dataset.subject.toLowerCase().includes(term) || !card.textContent.toLowerCase().includes(term); });
-      });
+      if (input) {
+        const cards = [...document.querySelectorAll('.subject-card')];
+        input.addEventListener('input', () => {
+          const term = input.value.trim().toLowerCase();
+          cards.forEach(card => { card.hidden = !card.dataset.subject.toLowerCase().includes(term) || !card.textContent.toLowerCase().includes(term); });
+        });
+      }
     })();
   </script>
+  <script defer src="/assets/js/site-health.js"></script>
 </body>
 </html>

@@ -597,16 +597,20 @@ function filterCareers(strand, btn){
 /* ══════════════════════════════════════════
    DARK MODE
    ══════════════════════════════════════════ */
-let dark=localStorage.getItem('mxt-theme')==='dark';
+let dark = false;
+try { dark = localStorage.getItem('mxt-theme') === 'dark'; } catch (_) { /* Storage can be disabled. */ }
 function applyTheme(){
   document.documentElement.setAttribute('data-theme',dark?'dark':'light');
-  document.getElementById('t-icon').textContent=dark?'':'';
-  document.getElementById('t-lbl').textContent=dark?'Light':'Dark';
-  localStorage.setItem('mxt-theme',dark?'dark':'light');
+  const themeIcon = document.getElementById('t-icon');
+  const themeLabel = document.getElementById('t-lbl');
+  if (themeIcon) themeIcon.textContent = '';
+  if (themeLabel) themeLabel.textContent = dark ? 'Light' : 'Dark';
+  try { localStorage.setItem('mxt-theme', dark ? 'dark' : 'light'); } catch (_) { /* Theme still applies for this page view. */ }
 }
 applyTheme();
-document.getElementById('theme-toggle').addEventListener('click',()=>{
-  dark=!dark;
+const themeToggle = document.getElementById('theme-toggle');
+if (themeToggle) themeToggle.addEventListener('click', () => {
+  dark = !dark;
   applyTheme();
 });
 
@@ -729,12 +733,20 @@ window.addEventListener('scroll', () => {
 /* ══════════════════════════════════════════
    PROGRESS TRACKING
    ══════════════════════════════════════════ */
-function getCompleted(){ try{ return JSON.parse(localStorage.getItem('mxt-completed')||'[]'); }catch(e){ return []; } }
+function getCompleted(){
+  try {
+    const value = JSON.parse(localStorage.getItem('mxt-completed') || '[]');
+    return Array.isArray(value) ? value.filter(id => typeof id === 'string') : [];
+  } catch (_) { return []; }
+}
 function isCompleted(id){ return getCompleted().includes(id); }
 function markComplete(id){
   if(!id) return;
   const c = getCompleted();
-  if(!c.includes(id)){ c.push(id); localStorage.setItem('mxt-completed',JSON.stringify(c)); }
+  if(!c.includes(id)){
+    c.push(id);
+    try { localStorage.setItem('mxt-completed', JSON.stringify(c)); } catch (_) { /* Keep progress available for this page view. */ }
+  }
   const btn = document.getElementById('complete-btn');
   if(btn){ btn.textContent='Completed'; btn.classList.add('done'); }
   // Update topic card if visible
@@ -745,7 +757,7 @@ function toggleComplete(id){
   const c = getCompleted();
   const idx = c.indexOf(id);
   if(idx===-1){ c.push(id); } else { c.splice(idx,1); }
-  localStorage.setItem('mxt-completed',JSON.stringify(c));
+  try { localStorage.setItem('mxt-completed', JSON.stringify(c)); } catch (_) { /* Progress remains in the current interaction only. */ }
   const btn = document.getElementById('complete-btn');
   const done = c.includes(id);
   if(btn){ btn.textContent=done?'Completed':'Mark as Complete'; btn.classList.toggle('done',done); }
@@ -871,13 +883,16 @@ function filterGlossary(q){ renderGlossary(glossaryFilter); }
    ═══════════════════════════════════════════ */
 (function(){
   var WA_KEY = 'mxt_wa_banner_dismissed';
+  function isBannerDismissed(){
+    try { return sessionStorage.getItem(WA_KEY) === '1'; } catch (_) { return false; }
+  }
   function showBanner(){
-    if(sessionStorage.getItem(WA_KEY)) return;
+    if(isBannerDismissed()) return;
     var el = document.getElementById('wa-sticky-banner');
     if(el) el.classList.add('show');
   }
   function initBanner(){
-    if(sessionStorage.getItem(WA_KEY)) return;
+    if(isBannerDismissed()) return;
     var banner = document.createElement('div');
     banner.id = 'wa-sticky-banner';
     banner.setAttribute('role','complementary');
@@ -905,3 +920,12 @@ function filterGlossary(q){ renderGlossary(glossaryFilter); }
 document.querySelectorAll('a[href="../teacher-os.html"]').forEach((link) => {
   link.setAttribute('href', '../teacher-centre.html');
 });
+
+/* Load privacy-conscious health metrics on every page using the shared bundle. */
+(function loadSiteHealthMonitor() {
+  if (document.querySelector('script[src="/assets/js/site-health.js"]')) return;
+  const monitor = document.createElement('script');
+  monitor.src = '/assets/js/site-health.js';
+  monitor.async = true;
+  document.head.appendChild(monitor);
+})();

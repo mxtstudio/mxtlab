@@ -26,7 +26,7 @@
 <nav id="navbar" aria-label="Main navigation"><div class="nav-wrap"><a class="nav-logo" href="/">MXT<span id="lab-text">Lab</span><span class="nav-badge">PNG Education</span></a>
 <ul class="nav-links"><li><a href="/">Home</a></li><li><a href="/topics.html">Agriculture Topics</a></li><li><a href="/teacher-guides.html" aria-current="page">Teacher Guides</a></li><li><a href="/teacher-centre.html">Teacher Centre</a></li><li><a href="/resources.html">Resources</a></li></ul>
 <div class="nav-right"><button class="library-nav-toggle" id="library-menu-toggle" type="button" aria-expanded="false" aria-controls="library-mobile-links">Menu</button></div></div></nav>
-<div id="library-mobile-links" hidden style="padding:12px 20px;background:var(--surface);border-bottom:1px solid var(--border)"><a href="/" style="display:block;padding:8px">Home</a><a href="/topics.html" style="display:block;padding:8px">Agriculture Topics</a><a href="/teacher-guides.html" style="display:block;padding:8px">Teacher Guides</a><a href="/teacher-centre.html" style="display:block;padding:8px">Teacher Centre</a><a href="/resources.html" style="display:block;padding:8px">Resources</a></div>
+<div id="library-mobile-links" aria-hidden="true" inert hidden style="padding:12px 20px;background:var(--surface);border-bottom:1px solid var(--border)"><a href="/" style="display:block;padding:8px">Home</a><a href="/topics.html" style="display:block;padding:8px">Agriculture Topics</a><a href="/teacher-guides.html" style="display:block;padding:8px">Teacher Guides</a><a href="/teacher-centre.html" style="display:block;padding:8px">Teacher Centre</a><a href="/resources.html" style="display:block;padding:8px">Resources</a></div>
 <main class="library-main"><section class="library-hero"><div class="library-kicker">Papua New Guinea · Secondary education · Grades 9–12</div><h1>Secondary Teacher Guide <span class="serif">Library</span></h1>
 <p>Find the Papua New Guinea Department of Education's secondary Standards-Based Curriculum (SBC) teacher-guide listings across subjects and grades. Agriculture learning remains part of MXT Lab; this library extends the resource directory to the wider secondary curriculum.</p>
 <div class="library-stats" aria-label="Library overview"><span class="library-stat"><strong>76</strong> SBC guide listings</span><span class="library-stat"><strong>11</strong> subject areas</span><span class="library-stat"><strong>5</strong> continuing OBC guides</span></div>
@@ -98,6 +98,14 @@ for(const subject of ['Economics','History','Geography','Legal Studies','Account
  const note=document.createElement('p');note.textContent='Continuing OBC guide identified by the Department of Education.';
  card.append(tag,title,note,makeOfficialGuideLink());obcGrid.append(card);
 }
-const menu=document.getElementById('library-menu-toggle'),mobile=document.getElementById('library-mobile-links');menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));mobile.hidden=open;});
+const menu=document.getElementById('library-menu-toggle'),mobile=document.getElementById('library-mobile-links');
+if(menu&&mobile){
+ const closeMenu=()=>{mobile.hidden=true;mobile.inert=true;mobile.setAttribute('aria-hidden','true');menu.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open');if(mobile.contains(document.activeElement))menu.focus();};
+ mobile.inert=true;
+ menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));mobile.hidden=!open;mobile.inert=!open;mobile.setAttribute('aria-hidden',String(!open));document.body.classList.toggle('menu-open',open);});
+ mobile.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.getAttribute('aria-expanded')==='true')closeMenu();});
+}
 if(guideEntries.length!==76)throw new Error('Expected 76 SBC entries; found '+guideEntries.length);
-</script></body></html>
+</script>  <script defer src="/assets/js/site-health.js"></script>
+</body></html>

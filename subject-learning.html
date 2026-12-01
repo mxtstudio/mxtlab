@@ -116,4 +116,5 @@ function openUnit(i){
  refreshLessonControls();updateProgress();$("panel").classList.add("open");$("panel").scrollIntoView({behavior:"smooth",block:"start"});
 }
 document.querySelectorAll("[data-grade]").forEach(b=>b.addEventListener("click",()=>{grade=+b.dataset.grade;render()}));$("back").addEventListener("click",()=>{$("panel").classList.remove("open");$("grid").scrollIntoView({behavior:"smooth"})});$("save-unit").addEventListener("click",setBookmark);$("mark-complete").addEventListener("click",completeUnit);$("previous-unit").addEventListener("click",()=>{if(activeUnit>0)openUnit(activeUnit-1)});$("next-unit").addEventListener("click",()=>{if(activeUnit<domains().length-1)openUnit(activeUnit+1)});render();
-</script></body></html>
+</script>  <script defer src="/assets/js/site-health.js"></script>
+</body></html>

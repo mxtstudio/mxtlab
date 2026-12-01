@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
     <meta name="owner" content="Brendan Kirori" >
-  <script>if(localStorage.getItem('mxt-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
+  <script>(()=>{try{if(localStorage.getItem('mxt-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(_){/* Storage may be unavailable; keep the default light theme. */}})();</script>
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-57V6ZXCDK8"></script>
 <script>
@@ -31,7 +31,7 @@
 <meta name="twitter:description" content="Explore PNG Grade 9–12 subjects, interactive learning in Agriculture, Mathematics and Science, and curriculum-linked teacher resources."/>
 <meta name="twitter:image" content="https://mxtlab.online/og-image.png"/>
 <link rel="canonical" href="https://mxtlab.online/"/>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23b65338'/><text y='.9em' font-size='72' x='12'></text></svg>"/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23b65338'/><path d='M25 76V24h12l13 20 13-20h12v52H62V46L50 64 38 46v30z' fill='white'/></svg>"/>
 <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png"/>
 <title>MXT Lab — PNG Grade 9–12 Learning Platform</title>
 <link rel="preload" as="image" href="Image/hero.webp" fetchpriority="high"/>
@@ -1010,7 +1010,6 @@ initReveal();return false">
       <li><a href="/glossary.html">Glossary</a></li>
       <li><a href="/resources.html">Resources</a></li>
       <li><a href="/teacher-guides.html">Teacher Guides</a></li>
-      <li><a href="/subjects.html">All Subjects</a></li>
     <li><a href="/quiz.html">Quiz Hub</a></li>
       <li><a href="/downloads.html">Revision Packs</a></li>
       <li><a href="/careers.html">Careers</a></li>
@@ -1044,9 +1043,10 @@ initReveal();return false">
 </nav>
 
 <!-- MOBILE DRAWER -->
-<div class="mobile-drawer" id="mobile-drawer" role="navigation" aria-label="Mobile navigation">
+<div class="mobile-drawer" id="mobile-drawer" role="navigation" aria-label="Mobile navigation" aria-hidden="true" inert>
   <ul class="mob-links">
     <li><a href="#" role="button" onclick="nav('home');closeDrawer()">Home</a></li>
+    <li><a href="/subjects.html">Explore All Subjects</a></li>
     <div class="mob-label">Topics</div>
     <li><a href="#" role="button" onclick="setGrade(9);nav('modules');closeDrawer()">Grade 9 Agriculture</a></li>
     <li><a href="#" role="button" onclick="setGrade(10);nav('modules');closeDrawer()">Grade 10 Agriculture</a></li>
@@ -1757,7 +1757,7 @@ function setLogoColor(color){
   if(leaf2) leaf2.setAttribute('stroke', color);
   if(lab) lab.style.color = color;
   // Update favicon
-  const faviconSVG = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='${color}'/><text y='.9em' font-size='72' x='12'></text></svg>`;
+  const faviconSVG = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='${color}'/><path d='M25 76V24h12l13 20 13-20h12v52H62V46L50 64 38 46v30z' fill='white'/></svg>`;
   let link = document.querySelector("link[rel~='icon']");
   if(link) link.href = 'data:image/svg+xml,' + encodeURIComponent(faviconSVG);
 }
@@ -1870,12 +1870,27 @@ function closeSearch(){ document.getElementById('search-overlay').classList.remo
    ══════════════════════════════════════════ */
 const ham = document.getElementById('hamburger');
 const drawer = document.getElementById('mobile-drawer');
-ham.addEventListener('click',()=>{
-  ham.classList.toggle('open');
-  drawer.classList.toggle('open');
-  ham.setAttribute('aria-expanded', drawer.classList.contains('open'));
-});
-function closeDrawer(){ ham.classList.remove('open'); drawer.classList.remove('open'); ham.setAttribute('aria-expanded','false'); }
+if (ham && drawer) {
+  ham.addEventListener('click', () => {
+    ham.classList.toggle('open');
+    drawer.classList.toggle('open');
+    const isOpen = drawer.classList.contains('open');
+    ham.setAttribute('aria-expanded', String(isOpen));
+    drawer.setAttribute('aria-hidden', String(!isOpen));
+    drawer.inert = !isOpen;
+    document.body.classList.toggle('menu-open', isOpen);
+  });
+}
+function closeDrawer(){
+  if (!ham || !drawer) return;
+  ham.classList.remove('open');
+  drawer.classList.remove('open');
+  ham.setAttribute('aria-expanded', 'false');
+  drawer.setAttribute('aria-hidden', 'true');
+  drawer.inert = true;
+  document.body.classList.remove('menu-open');
+  if (document.activeElement && drawer.contains(document.activeElement)) ham.focus();
+}
 
 function filterCareers(strand, btn){
   document.querySelectorAll('#career-filter .cf-btn').forEach(b => b.classList.remove('active'));
@@ -1888,16 +1903,20 @@ function filterCareers(strand, btn){
 /* ══════════════════════════════════════════
    DARK MODE
    ══════════════════════════════════════════ */
-let dark=localStorage.getItem('mxt-theme')==='dark';
+let dark = false;
+try { dark = localStorage.getItem('mxt-theme') === 'dark'; } catch (_) { /* Storage can be disabled. */ }
 function applyTheme(){
   document.documentElement.setAttribute('data-theme',dark?'dark':'light');
-  document.getElementById('t-icon').textContent=dark?'':'';
-  document.getElementById('t-lbl').textContent=dark?'Light':'Dark';
-  localStorage.setItem('mxt-theme',dark?'dark':'light');
+  const themeIcon = document.getElementById('t-icon');
+  const themeLabel = document.getElementById('t-lbl');
+  if (themeIcon) themeIcon.textContent = '';
+  if (themeLabel) themeLabel.textContent = dark ? 'Light' : 'Dark';
+  try { localStorage.setItem('mxt-theme', dark ? 'dark' : 'light'); } catch (_) { /* Theme still applies for this page view. */ }
 }
 applyTheme();
-document.getElementById('theme-toggle').addEventListener('click',()=>{
-  dark=!dark;
+const themeToggle = document.getElementById('theme-toggle');
+if (themeToggle) themeToggle.addEventListener('click', () => {
+  dark = !dark;
   applyTheme();
 });
 
@@ -2001,12 +2020,20 @@ const _origNav = nav;
 /* ══════════════════════════════════════════
    PROGRESS TRACKING
    ══════════════════════════════════════════ */
-function getCompleted(){ try{ return JSON.parse(localStorage.getItem('mxt-completed')||'[]'); }catch(e){ return []; } }
+function getCompleted(){
+  try {
+    const value = JSON.parse(localStorage.getItem('mxt-completed') || '[]');
+    return Array.isArray(value) ? value.filter(id => typeof id === 'string') : [];
+  } catch (_) { return []; }
+}
 function isCompleted(id){ return getCompleted().includes(id); }
 function markComplete(id){
   if(!id) return;
   const c = getCompleted();
-  if(!c.includes(id)){ c.push(id); localStorage.setItem('mxt-completed',JSON.stringify(c)); }
+  if(!c.includes(id)){
+    c.push(id);
+    try { localStorage.setItem('mxt-completed', JSON.stringify(c)); } catch (_) { /* Keep progress available for this page view. */ }
+  }
   const btn = document.getElementById('complete-btn');
   if(btn){ btn.textContent='Completed'; btn.classList.add('done'); }
   // Update topic card if visible
@@ -2017,7 +2044,7 @@ function toggleComplete(id){
   const c = getCompleted();
   const idx = c.indexOf(id);
   if(idx===-1){ c.push(id); } else { c.splice(idx,1); }
-  localStorage.setItem('mxt-completed',JSON.stringify(c));
+  try { localStorage.setItem('mxt-completed', JSON.stringify(c)); } catch (_) { /* Progress remains in the current interaction only. */ }
   const btn = document.getElementById('complete-btn');
   const done = c.includes(id);
   if(btn){ btn.textContent=done?'Completed':'Mark as Complete'; btn.classList.toggle('done',done); }
@@ -2131,6 +2158,7 @@ nav('home');
 
 </script>
 
+<script defer src="/assets/js/site-health.js"></script>
 <script type="module" src="/assets/js/auth.js"></script>
 
 <!-- Adsterra Social Bar -->

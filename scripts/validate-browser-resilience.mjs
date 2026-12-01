@@ -1,0 +1,96 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { Script } from 'node:vm';
+
+const [homepage, shared, styles, telemetry, subjects, subjectLearning, teacherGuides, teacherCentre, teacherCentreScript, uptime, privacy] = await Promise.all([
+  readFile('index.html', 'utf8'),
+  readFile('assets/js/main.js', 'utf8'),
+  readFile('assets/css/style.css', 'utf8'),
+  readFile('assets/js/site-health.js', 'utf8'),
+  readFile('subjects.html', 'utf8'),
+  readFile('subject-learning.html', 'utf8'),
+  readFile('teacher-guides.html', 'utf8'),
+  readFile('teacher-centre.html', 'utf8'),
+  readFile('assets/js/teacher-centre.js', 'utf8'),
+  readFile('.github/workflows/uptime.yml', 'utf8'),
+  readFile('privacy.html', 'utf8'),
+]);
+
+function validateInlineScripts(html, filename) {
+  let index = 0;
+  for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    const attributes = match[1] || '';
+    const source = match[2].trim();
+    if (!source || /\bsrc\s*=/.test(attributes) ||
+        /\btype\s*=\s*["'](?:application\/ld\+json|module)["']/i.test(attributes)) continue;
+    try {
+      new Script(source, { filename: filename + '#inline-' + (++index) });
+    } catch (error) {
+      throw new Error(filename + ': inline script ' + index + ' has invalid syntax: ' + error.message);
+    }
+  }
+}
+
+function assertStorageCallsGuarded(source, filename) {
+  const lines = source.split(/\r?\n/);
+  const patterns = /(?:localStorage|sessionStorage)\.(?:getItem|setItem|removeItem)\s*\(/g;
+  let match;
+  while ((match = patterns.exec(source))) {
+    const lineIndex = source.slice(0, match.index).split('\n').length - 1;
+    const context = lines.slice(Math.max(0, lineIndex - 1), lineIndex + 1).join('\n');
+    assert.match(
+      context,
+      /\btry\b/,
+      filename + ': browser storage access must be protected by try/catch near line ' + (lineIndex + 1),
+    );
+  }
+}
+
+for (const [page, name] of [
+  [homepage, 'index.html'],
+  [subjects, 'subjects.html'],
+  [subjectLearning, 'subject-learning.html'],
+  [teacherGuides, 'teacher-guides.html'],
+  [teacherCentre, 'teacher-centre.html'],
+]) validateInlineScripts(page, name);
+
+assertStorageCallsGuarded(homepage, 'index.html');
+assertStorageCallsGuarded(shared, 'assets/js/main.js');
+
+for (const [source, filename] of [[homepage, 'index.html'], [shared, 'assets/js/main.js']]) {
+  assert.match(source, /Array\.isArray\(value\)/, filename + ': completion data must be validated before use');
+  assert.match(source, /Storage can be disabled/, filename + ': theme preference reads must tolerate blocked storage');
+}
+
+assert.match(shared, /function isBannerDismissed\(\)[\s\S]{0,180}sessionStorage\.getItem/, 'WhatsApp banner dismissal must use a guarded storage helper');
+assert.match(shared, /loadSiteHealthMonitor[\s\S]{0,300}site-health\.js/, 'Shared pages must load the site health monitor');
+assert.match(homepage, /M25 76V24h12l13 20 13-20h12v52H62V46L50 64 38 46v30z/, 'Homepage favicon must render the MXT monogram');
+assert.match(homepage, /aria-hidden="true" inert/, 'Closed mobile navigation must be hidden from assistive technology and keyboard focus');
+const desktopNavigation = homepage.split('<ul class="nav-links">')[1]?.split('</ul>')[0] || '';
+const mobileNavigation = homepage.split('id="mobile-drawer"')[1]?.split('</div>')[0] || '';
+assert.equal(desktopNavigation.split('href="/subjects.html"').length - 1, 1, 'Desktop navigation must contain one Subjects link');
+assert.match(mobileNavigation, /Explore All Subjects/, 'Mobile navigation must expose the subject directory');
+assert.match(homepage, /drawer\.inert = !isOpen/, 'Mobile navigation must toggle inert when opened and closed');
+assert.match(teacherCentre, /aria-hidden="true" inert/, 'Teacher Centre mobile navigation must start inert');
+assert.match(teacherCentreScript, /mobileDrawer\.inert = !isOpen/, 'Teacher Centre menu must toggle keyboard accessibility');
+assert.match(teacherCentreScript, /event\.key === 'Escape'/, 'Teacher Centre menu must close with Escape');
+assert.match(subjects, /aria-hidden="true" inert/, 'Subjects directory mobile navigation must start inert');
+assert.match(subjects, /mobileLinks\.inert = !open/, 'Subjects directory menu must toggle inert');
+assert.match(teacherGuides, /aria-hidden="true" inert/, 'Teacher guide mobile navigation must start inert');
+assert.match(teacherGuides, /mobile\.inert=!open/, 'Teacher guide menu must toggle inert');
+assert.match(styles, /:focus-visible\s*\{/, 'Keyboard focus indicators must be visible');
+assert.match(styles, /body\.menu-open\s*\{\s*overflow:\s*hidden;/, 'Background scrolling must stop while mobile navigation is open');
+assert.match(homepage, /src="\/assets\/js\/site-health\.js"/, 'Homepage must load the site health monitor');
+for (const [page, name] of [[subjects, 'subjects.html'], [subjectLearning, 'subject-learning.html'], [teacherGuides, 'teacher-guides.html'], [teacherCentre, 'teacher-centre.html']]) {
+  assert.ok(page.includes('src="/assets/js/site-health.js"'), name + ' must load the site health monitor');
+}
+assert.match(telemetry, /G-57V6ZXCDK8/, 'Pages without the inline Google tag must initialise the existing GA4 property');
+assert.match(telemetry, /mxt_web_vital/, 'Site health monitor must emit web vital events');
+assert.match(telemetry, /mxt_runtime_health/, 'Site health monitor must emit aggregate runtime health');
+assert.match(uptime, /\/api\/student\/progress/, 'Scheduled uptime checks must exercise the same-origin student API proxy');
+assert.match(uptime, /status.*401|!=.*401/, 'Scheduled API check must verify unauthenticated requests are rejected');
+assert.match(privacy, /page-loading and interaction timings, and aggregate technical error counts/, 'Privacy notice must disclose site-health analytics');
+assert.match(privacy, /student scores or raw browser error messages/, 'Privacy notice must state which sensitive learning/error content is excluded from custom telemetry');
+assert.doesNotMatch(telemetry, /error\.message|location\.href|input\.value/, 'Telemetry must not transmit error text, full URLs, or form values');
+
+console.log('Browser resilience, navigation accessibility, favicon and privacy-safe telemetry checks passed.');
