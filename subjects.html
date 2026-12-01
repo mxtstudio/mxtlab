@@ -31,7 +31,64 @@
     @media(max-width:760px){.subjects-menu-toggle{display:inline-flex}.nav-right .btn-nav-cta{display:none}.subjects-mobile-links.open{display:block}}
     @media(max-width:800px){.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pathway-grid{grid-template-columns:1fr}}
     @media(max-width:560px){.subject-grid{grid-template-columns:1fr}.grade-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.subjects-hero{padding:25px 19px}}
-  </style>
+  
+/* MXT LAB DESIGN REFINEMENT — subject discovery */
+.subjects-hero{
+  background:#8f4633;
+  border-radius:22px;
+  padding:clamp(28px,5vw,56px);
+}
+.subjects-hero h1{max-width:16ch;letter-spacing:-.035em}
+.subjects-hero p{max-width:66ch;line-height:1.75}
+.grade-tile{
+  min-height:108px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:5px;
+  text-align:left;
+  padding:18px 20px;
+  border-radius:16px;
+  transition:border-color .18s,transform .18s,box-shadow .18s;
+}
+.grade-tile:hover{
+  border-color:rgba(182,83,56,.48);
+  box-shadow:var(--shadow-md);
+  transform:translateY(-2px);
+}
+.grade-tile strong{font-size:1.35rem}
+.subject-card{
+  min-height:242px;
+  padding:22px;
+  border-radius:17px;
+  transition:border-color .18s,transform .18s,box-shadow .18s;
+}
+.subject-card:hover{
+  border-color:rgba(182,83,56,.45);
+  box-shadow:var(--shadow-md);
+  transform:translateY(-3px);
+}
+.subject-card .subject-icon{
+  width:44px;height:44px;border-radius:13px;
+}
+.subject-card a{min-height:44px}
+.subject-search{border-radius:12px}
+.subject-search:focus-visible,.subject-card a:focus-visible,.grade-tile:focus-visible{
+  outline:3px solid var(--green);
+  outline-offset:3px;
+}
+.pathway{border-radius:16px;padding:22px}
+.subject-note{max-width:900px;line-height:1.7}
+@media(max-width:560px){
+  .subjects-hero{padding:25px 20px}
+  .grade-tile{min-height:92px;padding:15px}
+  .subject-card{min-height:0;padding:19px}
+}
+@media(hover:none){
+  .grade-tile:hover,.subject-card:hover{transform:none}
+}
+
+</style>
 </head>
 <body>
   <nav id="navbar" aria-label="Main navigation"><div class="nav-wrap">
