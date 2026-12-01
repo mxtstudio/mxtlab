@@ -88,7 +88,16 @@ assert.match(teacherCentreScript, /event\.key === 'Escape'/, 'Teacher Centre men
 assert.match(subjects, /aria-hidden="true" inert/, 'Subjects directory mobile navigation must start inert');
 assert.match(subjects, /mobileLinks\.inert = !open/, 'Subjects directory menu must toggle inert');
 assert.match(teacherGuides, /aria-hidden="true" inert/, 'Teacher guide mobile navigation must start inert');
-assert.match(teacherGuides, /mobile\.inert=!open/, 'Teacher guide menu must toggle inert');
+assert.match(teacherGuides, /button\.addEventListener\('click'/, 'Teacher guide menu button must have a working click handler');
+assert.match(teacherGuides, /links\.inert = false/, 'Opening the teacher guide menu must restore keyboard accessibility');
+assert.match(teacherGuides, /links\.inert = true/, 'Closing the teacher guide menu must remove hidden links from keyboard focus');
+assert.match(teacherGuides, /event\.key === 'Escape'/, 'Teacher guide menu must close with Escape');
+assert.match(teacherGuides, /if \(event\.target\.closest\('a'\)\) closeMenu\(\)/, 'Selecting a teacher guide menu link must close the menu');
+assert.match(homepage, /class="sc" href="\/subject-learning\.html\?subject=Mathematics/, 'Homepage hero must feature a subject beyond Agriculture');
+assert.match(homepage, /class="sc" href="\/subject-learning\.html\?subject=Science/, 'Homepage hero must feature Science');
+assert.match(homepage, /class="sc" href="\/subject-learning\.html\?subject=English/, 'Homepage hero must feature English');
+assert.match(homepage, /class="sc" href="\/subject-learning\.html\?subject=Business%20Studies/, 'Homepage hero must feature Business Studies');
+assert.doesNotMatch(homepage.slice(homepage.indexOf('<div class="hero-visual"'), homepage.indexOf('</section>', homepage.indexOf('<div class="hero-visual"'))), /Grade 9 Agriculture|Grade 10 Agriculture|Grade 11 Agriculture|Grade 12 Agriculture/, 'Homepage hero must not be dominated by Agriculture grade cards');
 assert.match(styles, /:focus-visible\s*\{/, 'Keyboard focus indicators must be visible');
 assert.match(styles, /body\.menu-open\s*\{\s*overflow:\s*hidden;/, 'Background scrolling must stop while mobile navigation is open');
 assert.match(homepage, /src="\/assets\/js\/site-health\.js"/, 'Homepage must load the site health monitor');
