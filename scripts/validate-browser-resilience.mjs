@@ -110,4 +110,9 @@ assert.match(lessonStyles, /\.lesson-reading-progress\s*\{/, 'Lesson stylesheet 
 assert.match(lessonStyles, /@media\(max-width:760px\)[\s\S]*\.lesson-layout/, 'Lesson layout must adapt to phone screens');
 assert.match(lessonStyles, /\.qopt:focus-within/, 'Quiz answer controls must have a visible keyboard focus state');
 
+
+assert.match(homepage, /class="footer-legal"[\\s\\S]*privacy.html[\\s\\S]*terms.html/, 'Legal links must have a dedicated footer row');
+assert.match(homepage, /@media\\(max-width:1080px\\)[\\s\\S]*#navbar \\.hamburger\\{display:flex\\}/, 'Homepage navigation must collapse before the desktop row becomes cramped');
+assert.match(homepage, /#back-top\\{right:16px;left:auto/, 'Back-to-top control must not overlap footer text on mobile');
+assert.match(styles, /@media\\(max-width:1040px\\)[\\s\\S]*#navbar \\.hamburger\\{display:flex\\}/, 'Shared navigation must collapse before tablet-width crowding');
 console.log('Browser resilience, navigation accessibility, favicon and privacy-safe telemetry checks passed.');
