@@ -107,5 +107,37 @@ if(menu&&mobile){
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.getAttribute('aria-expanded')==='true')closeMenu();});
 }
 if(guideEntries.length!==76)throw new Error('Expected 76 SBC entries; found '+guideEntries.length);
-</script>  <script defer src="/assets/js/site-health.js"></script>
+</script>  <script>
+(() => {
+  const button = document.getElementById('library-menu-toggle');
+  const links = document.getElementById('library-mobile-links');
+  if (!button || !links) return;
+  const closeMenu = () => {
+    links.hidden = true;
+    links.setAttribute('aria-hidden', 'true');
+    links.inert = true;
+    button.setAttribute('aria-expanded', 'false');
+  };
+  const openMenu = () => {
+    links.hidden = false;
+    links.setAttribute('aria-hidden', 'false');
+    links.inert = false;
+    button.setAttribute('aria-expanded', 'true');
+  };
+  button.addEventListener('click', () => {
+    if (links.hidden) openMenu();
+    else closeMenu();
+  });
+  links.addEventListener('click', event => {
+    if (event.target.closest('a')) closeMenu();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !links.hidden) {
+      closeMenu();
+      button.focus();
+    }
+  });
+})();
+</script>
+<script defer src="/assets/js/site-health.js"></script>
 </body></html>
