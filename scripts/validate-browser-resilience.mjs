@@ -71,6 +71,14 @@ const desktopNavigation = homepage.split('<ul class="nav-links">')[1]?.split('</
 const mobileNavigation = homepage.split('id="mobile-drawer"')[1]?.split('</div>')[0] || '';
 assert.equal(desktopNavigation.split('href="/subjects.html"').length - 1, 1, 'Desktop navigation must contain one Subjects link');
 assert.match(mobileNavigation, /Explore All Subjects/, 'Mobile navigation must expose the subject directory');
+assert.match(desktopNavigation, /Practice &amp; Quizzes/, 'Desktop navigation must expose learning tools beyond Agriculture');
+assert.doesNotMatch(desktopNavigation, /Grade 9 Agriculture|Grade 10 Agriculture|Grade 11 Agriculture|Grade 12 Agriculture/, 'Primary desktop navigation must not frame MXT Lab as Agriculture-only');
+assert.match(homepage, /Privacy policy/, 'Homepage footer must expose the privacy policy');
+assert.match(homepage, /Terms of use/, 'Homepage footer must expose the terms of use');
+assert.match(homepage, /footer-grid[\\s\\S]*Explore learning/, 'Homepage footer must group links around broad learning discovery');
+assert.match(homepage, /--ink3:#626259/, 'Homepage muted text colour must meet stronger contrast against the light background');
+assert.match(styles, /--ink3:#626259/, 'Shared muted text colour must meet stronger contrast against the light background');
+assert.match(teacherCentre, /A dedicated workspace for teachers/, 'Teacher Centre must not be framed as Agriculture-only');
 assert.match(homepage, /drawer\.inert = !isOpen/, 'Mobile navigation must toggle inert when opened and closed');
 assert.match(teacherCentre, /aria-hidden="true" inert/, 'Teacher Centre mobile navigation must start inert');
 assert.match(teacherCentreScript, /mobileDrawer\.inert = !isOpen/, 'Teacher Centre menu must toggle keyboard accessibility');
