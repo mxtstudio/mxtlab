@@ -914,6 +914,137 @@ function filterGlossary(q){ renderGlossary(glossaryFilter); }
 })();
 
 
+
+/* ═══════════════════════════════════════════════════════════════
+   LESSON READING EXPERIENCE
+   Shared enhancement for all published lesson pages.
+   Adds a real reading-progress indicator, estimated reading details,
+   and an accessible section navigator without changing lesson content.
+   ═══════════════════════════════════════════════════════════════ */
+(function initLessonReadingExperience() {
+  const article = document.querySelector('article.lesson-content');
+  if (!article) return;
+
+  const content = article.querySelector('.lesson-main, .lesson-body') || article;
+  const sections = Array.from(content.querySelectorAll('.lesson-section > h2'))
+    .filter((heading) => !heading.closest('.quiz-container, #quiz-section, .lesson-nav-bar'));
+
+  // Keep the existing lesson header information and add a compact reading estimate
+  // only to older pages that do not already publish one.
+  const header = article.querySelector('.lesson-header');
+  const hasReadingMeta = header && header.querySelector(
+    '.lesson-header-meta, .lesson-meta-row, .lesson-reading-meta'
+  );
+  if (header && !hasReadingMeta) {
+    const text = (content.innerText || content.textContent || '').trim();
+    const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+    const minutes = Math.max(1, Math.ceil(words / 200));
+    const meta = document.createElement('div');
+    meta.className = 'lesson-reading-meta';
+    const details = [
+      '~' + minutes + ' min read',
+      sections.length + (sections.length === 1 ? ' section' : ' sections')
+    ];
+    if (article.querySelector('.quiz-container, #quiz-section')) details.push('Knowledge check');
+    details.forEach((detail) => {
+      const item = document.createElement('span');
+      item.textContent = detail;
+      meta.appendChild(item);
+    });
+    header.appendChild(meta);
+  }
+
+  // A thin progress indicator gives learners orientation without taking
+  // screen space away from the lesson.
+  if (!document.querySelector('.lesson-reading-progress')) {
+    const progress = document.createElement('div');
+    progress.className = 'lesson-reading-progress';
+    progress.setAttribute('aria-hidden', 'true');
+    const fill = document.createElement('span');
+    progress.appendChild(fill);
+    document.body.prepend(progress);
+
+    let scheduled = false;
+    const updateProgress = () => {
+      const start = article.offsetTop;
+      const range = Math.max(1, article.offsetHeight - window.innerHeight);
+      const percent = Math.max(0, Math.min(100, ((window.scrollY - start) / range) * 100));
+      fill.style.width = percent.toFixed(2) + '%';
+      scheduled = false;
+    };
+    const requestProgressUpdate = () => {
+      if (scheduled) return;
+      scheduled = true;
+      window.requestAnimationFrame(updateProgress);
+    };
+    window.addEventListener('scroll', requestProgressUpdate, { passive: true });
+    window.addEventListener('resize', requestProgressUpdate, { passive: true });
+    requestProgressUpdate();
+  }
+
+  // Build an accessible "On this page" index when there are enough sections
+  // to make it useful. IDs are deterministic and do not overwrite existing IDs.
+  if (sections.length >= 3 && !article.querySelector('.lesson-toc')) {
+    const nav = document.createElement('nav');
+    nav.className = 'lesson-toc';
+    nav.setAttribute('aria-label', 'On this page');
+    const details = document.createElement('details');
+    const summary = document.createElement('summary');
+    const label = document.createElement('span');
+    label.textContent = 'On this page';
+    const count = document.createElement('span');
+    count.className = 'lesson-toc-count';
+    count.textContent = sections.length + ' sections';
+    summary.append(label, count);
+    details.appendChild(summary);
+    const list = document.createElement('ol');
+
+    sections.forEach((heading, index) => {
+      if (!heading.id) {
+        const slug = (heading.textContent || 'section')
+          .toLowerCase()
+          .normalize('NFKD')
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '') || 'section';
+        let id = 'lesson-' + slug;
+        let suffix = 2;
+        while (document.getElementById(id)) id = 'lesson-' + slug + '-' + suffix++;
+        heading.id = id;
+      }
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = '#' + heading.id;
+      link.textContent = heading.textContent.trim();
+      link.addEventListener('click', () => {
+        if (window.matchMedia('(max-width: 760px)').matches) details.open = false;
+      });
+      item.appendChild(link);
+      list.appendChild(item);
+    });
+
+    details.appendChild(list);
+    nav.appendChild(details);
+    const layout = article.querySelector('.lesson-layout');
+    const body = article.querySelector('.lesson-body');
+    article.insertBefore(nav, layout || body || content);
+    if (window.matchMedia('(min-width: 761px)').matches) details.open = true;
+
+    if ('IntersectionObserver' in window) {
+      const links = Array.from(nav.querySelectorAll('a'));
+      const byId = new Map(links.map((link) => [link.hash.slice(1), link]));
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          links.forEach((link) => link.removeAttribute('aria-current'));
+          const active = byId.get(entry.target.id);
+          if (active) active.setAttribute('aria-current', 'location');
+        });
+      }, { rootMargin: '-12% 0px -72% 0px', threshold: 0 });
+      sections.forEach((heading) => observer.observe(heading));
+    }
+  }
+})();
+
 // Lesson pages use this shared script and historically linked the public
 // “For Teachers” navigation directly to the staff-only Teacher OS. Normalize
 // those legacy relative links to the public Teacher Centre.
