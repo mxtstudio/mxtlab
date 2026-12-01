@@ -1084,3 +1084,11 @@ body.menu-open {
 @media(min-width:769px){
   .site-footer,.subjects-footer,.foot{padding:28px 24px}
 }
+
+/* Keep full navigation from compressing into an unreadable row on tablet / compact desktop. */
+@media(max-width:1040px){
+  #navbar .nav-links{display:none!important}
+  #navbar .hamburger{display:flex}
+  #navbar .theme-toggle,#navbar .btn-nav-cta,#navbar #google-signin{display:none!important}
+  #navbar .mobile-drawer{display:block}
+}
