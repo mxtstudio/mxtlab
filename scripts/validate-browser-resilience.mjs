@@ -111,8 +111,10 @@ assert.match(lessonStyles, /@media\(max-width:760px\)[\s\S]*\.lesson-layout/, 'L
 assert.match(lessonStyles, /\.qopt:focus-within/, 'Quiz answer controls must have a visible keyboard focus state');
 
 
-assert.match(homepage, /class="footer-legal"[\\s\\S]*privacy.html[\\s\\S]*terms.html/, 'Legal links must have a dedicated footer row');
-assert.match(homepage, /@media\\(max-width:1080px\\)[\\s\\S]*#navbar \\.hamburger\\{display:flex\\}/, 'Homepage navigation must collapse before the desktop row becomes cramped');
-assert.match(homepage, /#back-top\\{right:16px;left:auto/, 'Back-to-top control must not overlap footer text on mobile');
-assert.match(styles, /@media\\(max-width:1040px\\)[\\s\\S]*#navbar \\.hamburger\\{display:flex\\}/, 'Shared navigation must collapse before tablet-width crowding');
+assert.match(homepage, /class="footer-legal"[\s\S]*privacy.html[\s\S]*terms.html/, 'Legal links must have a dedicated footer row');
+assert.match(homepage, /@media\(max-width:1080px\)[\s\S]*#navbar \.hamburger\{display:flex\}/, 'Homepage navigation must collapse before the desktop row becomes cramped');
+assert.match(homepage, /\.mobile-drawer\{display:block\}/, 'Homepage mobile drawer must become visible at compact widths');
+assert.match(styles, /@media\(max-width:1040px\)[\s\S]*#navbar \.hamburger\{display:flex\}/, 'Shared navigation must collapse before tablet-width crowding');
+assert.match(styles, /\.mobile-drawer\{display:block\}/, 'Shared mobile drawer must become visible at compact widths');
+assert.match(homepage, /#back-top\{right:16px;left:auto/, 'Back-to-top control must not overlap footer text on mobile');
 console.log('Browser resilience, navigation accessibility, favicon and privacy-safe telemetry checks passed.');
