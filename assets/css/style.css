@@ -1090,5 +1090,5 @@ body.menu-open {
   #navbar .nav-links{display:none!important}
   #navbar .hamburger{display:flex}
   #navbar .theme-toggle,#navbar .btn-nav-cta,#navbar #google-signin{display:none!important}
-  #navbar .mobile-drawer{display:block}
+  .mobile-drawer{display:block}
 }
