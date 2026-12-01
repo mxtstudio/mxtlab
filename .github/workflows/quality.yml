@@ -47,6 +47,9 @@ jobs:
       - name: Validate per-page lesson module loading
         run: node scripts/validate-lesson-loading.mjs
 
+      - name: Validate browser storage resilience and navigation accessibility
+        run: node scripts/validate-browser-resilience.mjs
+
       - name: Validate sitemap XML
         run: python -c "import xml.etree.ElementTree as ET; ET.parse('sitemap.xml')"
 

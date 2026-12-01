@@ -1,0 +1,138 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { Script } from 'node:vm';
+
+const [homepage, shared, styles, telemetry, subjects, subjectLearning, teacherGuides, teacherCentre, teacherCentreScript, uptime, privacy, lessonStyles] = await Promise.all([
+  readFile('index.html', 'utf8'),
+  readFile('assets/js/main.js', 'utf8'),
+  readFile('assets/css/style.css', 'utf8'),
+  readFile('assets/js/site-health.js', 'utf8'),
+  readFile('subjects.html', 'utf8'),
+  readFile('subject-learning.html', 'utf8'),
+  readFile('teacher-guides.html', 'utf8'),
+  readFile('teacher-centre.html', 'utf8'),
+  readFile('assets/js/teacher-centre.js', 'utf8'),
+  readFile('.github/workflows/uptime.yml', 'utf8'),
+  readFile('privacy.html', 'utf8'),
+  readFile('assets/css/lesson-enhance.css', 'utf8'),
+]);
+
+function validateInlineScripts(html, filename) {
+  let index = 0;
+  for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
+    const attributes = match[1] || '';
+    const source = match[2].trim();
+    if (!source || /\bsrc\s*=/.test(attributes) ||
+        /\btype\s*=\s*["'](?:application\/ld\+json|module)["']/i.test(attributes)) continue;
+    try {
+      new Script(source, { filename: filename + '#inline-' + (++index) });
+    } catch (error) {
+      throw new Error(filename + ': inline script ' + index + ' has invalid syntax: ' + error.message);
+    }
+  }
+}
+
+validateInlineScripts('<script>const fixture = true;</script >', 'closing-tag-whitespace-fixture');
+
+function assertStorageCallsGuarded(source, filename) {
+  const lines = source.split(/\r?\n/);
+  const patterns = /(?:localStorage|sessionStorage)\.(?:getItem|setItem|removeItem)\s*\(/g;
+  let match;
+  while ((match = patterns.exec(source))) {
+    const lineIndex = source.slice(0, match.index).split('\n').length - 1;
+    const context = lines.slice(Math.max(0, lineIndex - 1), lineIndex + 1).join('\n');
+    assert.match(
+      context,
+      /\btry\b/,
+      filename + ': browser storage access must be protected by try/catch near line ' + (lineIndex + 1),
+    );
+  }
+}
+
+for (const [page, name] of [
+  [homepage, 'index.html'],
+  [subjects, 'subjects.html'],
+  [subjectLearning, 'subject-learning.html'],
+  [teacherGuides, 'teacher-guides.html'],
+  [teacherCentre, 'teacher-centre.html'],
+]) validateInlineScripts(page, name);
+
+assertStorageCallsGuarded(homepage, 'index.html');
+assertStorageCallsGuarded(shared, 'assets/js/main.js');
+
+for (const [source, filename] of [[homepage, 'index.html'], [shared, 'assets/js/main.js']]) {
+  assert.match(source, /Array\.isArray\(value\)/, filename + ': completion data must be validated before use');
+  assert.match(source, /Storage can be disabled/, filename + ': theme preference reads must tolerate blocked storage');
+}
+
+assert.match(shared, /function isBannerDismissed\(\)[\s\S]{0,180}sessionStorage\.getItem/, 'WhatsApp banner dismissal must use a guarded storage helper');
+assert.match(shared, /loadSiteHealthMonitor[\s\S]{0,300}site-health\.js/, 'Shared pages must load the site health monitor');
+assert.match(homepage, /M25 76V24h12l13 20 13-20h12v52H62V46L50 64 38 46v30z/, 'Homepage favicon must render the MXT monogram');
+assert.match(homepage, /aria-hidden="true" inert/, 'Closed mobile navigation must be hidden from assistive technology and keyboard focus');
+const desktopNavigation = homepage.split('<ul class="nav-links">')[1]?.split('</ul>')[0] || '';
+const mobileNavigation = homepage.split('id="mobile-drawer"')[1]?.split('</div>')[0] || '';
+assert.equal(desktopNavigation.split('href="/subjects.html"').length - 1, 1, 'Desktop navigation must contain one Subjects link');
+assert.match(mobileNavigation, /Explore All Subjects/, 'Mobile navigation must expose the subject directory');
+assert.match(desktopNavigation, /Practice &amp; Quizzes/, 'Desktop navigation must expose learning tools beyond Agriculture');
+assert.doesNotMatch(desktopNavigation, /Grade 9 Agriculture|Grade 10 Agriculture|Grade 11 Agriculture|Grade 12 Agriculture/, 'Primary desktop navigation must not frame MXT Lab as Agriculture-only');
+assert.match(homepage, /Privacy policy/, 'Homepage footer must expose the privacy policy');
+assert.match(homepage, /Terms of use/, 'Homepage footer must expose the terms of use');
+assert.match(homepage, /footer-grid[\s\S]*Explore learning/, 'Homepage footer must group links around broad learning discovery');
+assert.match(homepage, /--ink3:#626259/, 'Homepage muted text colour must meet stronger contrast against the light background');
+assert.match(styles, /--ink3:#626259/, 'Shared muted text colour must meet stronger contrast against the light background');
+assert.match(teacherCentre, /A dedicated workspace for teachers/, 'Teacher Centre must not be framed as Agriculture-only');
+assert.match(homepage, /drawer\.inert = !isOpen/, 'Mobile navigation must toggle inert when opened and closed');
+assert.match(teacherCentre, /aria-hidden="true" inert/, 'Teacher Centre mobile navigation must start inert');
+assert.match(teacherCentreScript, /mobileDrawer\.inert = !isOpen/, 'Teacher Centre menu must toggle keyboard accessibility');
+assert.match(teacherCentreScript, /event\.key === 'Escape'/, 'Teacher Centre menu must close with Escape');
+assert.match(subjects, /aria-hidden="true" inert/, 'Subjects directory mobile navigation must start inert');
+assert.match(subjects, /mobileLinks\.inert = !open/, 'Subjects directory menu must toggle inert');
+assert.match(teacherGuides, /aria-hidden="true" inert/, 'Teacher guide mobile navigation must start inert');
+assert.match(teacherGuides, /button\.addEventListener\('click'/, 'Teacher guide menu button must have a working click handler');
+assert.match(teacherGuides, /links\.inert = false/, 'Opening the teacher guide menu must restore keyboard accessibility');
+assert.match(teacherGuides, /links\.inert = true/, 'Closing the teacher guide menu must remove hidden links from keyboard focus');
+assert.match(teacherGuides, /event\.key === 'Escape'/, 'Teacher guide menu must close with Escape');
+assert.match(teacherGuides, /if \(event\.target\.closest\('a'\)\) closeMenu\(\)/, 'Selecting a teacher guide menu link must close the menu');
+assert.match(homepage, /class="sc" href="\/subject-learning\.html\?subject=Mathematics/, 'Homepage hero must feature a subject beyond Agriculture');
+assert.match(homepage, /class="sc" href="\/subject-learning\.html\?subject=Science/, 'Homepage hero must feature Science');
+assert.match(homepage, /class="sc" href="\/subject-learning\.html\?subject=English/, 'Homepage hero must feature English');
+assert.match(homepage, /class="sc" href="\/subject-learning\.html\?subject=Business%20Studies/, 'Homepage hero must feature Business Studies');
+assert.doesNotMatch(homepage.slice(homepage.indexOf('<div class="hero-visual"'), homepage.indexOf('</section>', homepage.indexOf('<div class="hero-visual"'))), /Grade 9 Agriculture|Grade 10 Agriculture|Grade 11 Agriculture|Grade 12 Agriculture/, 'Homepage hero must not be dominated by Agriculture grade cards');
+assert.match(styles, /:focus-visible\s*\{/, 'Keyboard focus indicators must be visible');
+assert.match(styles, /body\.menu-open\s*\{\s*overflow:\s*hidden;/, 'Background scrolling must stop while mobile navigation is open');
+assert.match(homepage, /src="\/assets\/js\/site-health\.js"/, 'Homepage must load the site health monitor');
+for (const [page, name] of [[subjects, 'subjects.html'], [subjectLearning, 'subject-learning.html'], [teacherGuides, 'teacher-guides.html'], [teacherCentre, 'teacher-centre.html']]) {
+  assert.ok(page.includes('src="/assets/js/site-health.js"'), name + ' must load the site health monitor');
+}
+assert.match(telemetry, /G-57V6ZXCDK8/, 'Pages without the inline Google tag must initialise the existing GA4 property');
+assert.match(telemetry, /mxt_web_vital/, 'Site health monitor must emit web vital events');
+assert.match(telemetry, /mxt_runtime_health/, 'Site health monitor must emit aggregate runtime health');
+assert.match(uptime, /\/api\/student\/progress/, 'Scheduled uptime checks must exercise the same-origin student API proxy');
+assert.match(uptime, /status.*401|!=.*401/, 'Scheduled API check must verify unauthenticated requests are rejected');
+assert.match(privacy, /page-loading and interaction timings, and aggregate technical error counts/, 'Privacy notice must disclose site-health analytics');
+assert.match(privacy, /student scores or raw browser error messages/, 'Privacy notice must state which sensitive learning/error content is excluded from custom telemetry');
+assert.doesNotMatch(telemetry, /error\.message|location\.href|input\.value/, 'Telemetry must not transmit error text, full URLs, or form values');
+assert.match(shared, /function initLessonReadingExperience\(\)/, 'Shared browser bundle must initialise the lesson reading experience');
+assert.match(shared, /lesson-reading-progress/, 'Lesson pages must receive a reading-progress indicator');
+assert.match(shared, /lesson-toc/, 'Lesson pages must receive a generated section navigator');
+assert.match(shared, /new IntersectionObserver/, 'Lesson section navigation must identify the active section');
+assert.match(lessonStyles, /\.lesson-toc\s*\{/, 'Lesson stylesheet must style the section navigator');
+assert.match(lessonStyles, /\.lesson-reading-progress\s*\{/, 'Lesson stylesheet must style reading progress');
+assert.match(lessonStyles, /@media\(max-width:760px\)[\s\S]*\.lesson-layout/, 'Lesson layout must adapt to phone screens');
+assert.match(lessonStyles, /\.qopt:focus-within/, 'Quiz answer controls must have a visible keyboard focus state');
+
+
+assert.match(homepage, /class="footer-legal"[\s\S]*privacy.html[\s\S]*terms.html/, 'Legal links must have a dedicated footer row');
+assert.match(homepage, /@media\(max-width:1080px\)[\s\S]*#navbar \.hamburger\{display:flex\}/, 'Homepage navigation must collapse before the desktop row becomes cramped');
+assert.match(homepage, /\.mobile-drawer\{display:block\}/, 'Homepage mobile drawer must become visible at compact widths');
+assert.match(styles, /@media\(max-width:1040px\)[\s\S]*#navbar \.hamburger\{display:flex\}/, 'Shared navigation must collapse before tablet-width crowding');
+assert.match(styles, /\.mobile-drawer\{display:block\}/, 'Shared mobile drawer must become visible at compact widths');
+assert.match(styles, /\.nav-links\{display:flex/, 'Desktop navigation must retain its full horizontal layout above the compact breakpoint');
+assert.match(styles, /\.hamburger\{display:none/, 'Hamburger must remain hidden in the normal desktop layout');
+assert.match(styles, /\.mobile-drawer\{display:none;[^}]*transform:translateX\(100%\)/, 'Closed mobile drawer must remain off-canvas');
+assert.match(styles, /\.mobile-drawer\.open\{transform:translateX\(0\)\}/, 'Open mobile drawer must slide into view');
+assert.match(styles, /@media\(max-width:1040px\)[\s\S]*#navbar \.nav-links\{display:none!important\}[\s\S]*#navbar \.hamburger\{display:flex\}/, 'Compact navigation must hide desktop links and show the menu toggle together');
+
+assert.match(homepage, /#back-top\{right:16px;left:auto/, 'Back-to-top control must not overlap footer text on mobile');
+assert.doesNotMatch(homepage, /<footer class="site-footer"><p>© 2026 Brendan Kirori/, 'Homepage must not render a duplicate copyright strip below the main footer');
+console.log('Browser resilience, navigation accessibility, favicon and privacy-safe telemetry checks passed.');
