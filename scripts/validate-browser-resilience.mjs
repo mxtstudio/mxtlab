@@ -32,6 +32,8 @@ function validateInlineScripts(html, filename) {
   }
 }
 
+validateInlineScripts('<script>const fixture = true;</script >', 'closing-tag-whitespace-fixture');
+
 function assertStorageCallsGuarded(source, filename) {
   const lines = source.split(/\r?\n/);
   const patterns = /(?:localStorage|sessionStorage)\.(?:getItem|setItem|removeItem)\s*\(/g;
