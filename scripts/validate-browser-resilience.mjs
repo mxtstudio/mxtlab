@@ -116,6 +116,12 @@ assert.match(homepage, /@media\(max-width:1080px\)[\s\S]*#navbar \.hamburger\{di
 assert.match(homepage, /\.mobile-drawer\{display:block\}/, 'Homepage mobile drawer must become visible at compact widths');
 assert.match(styles, /@media\(max-width:1040px\)[\s\S]*#navbar \.hamburger\{display:flex\}/, 'Shared navigation must collapse before tablet-width crowding');
 assert.match(styles, /\.mobile-drawer\{display:block\}/, 'Shared mobile drawer must become visible at compact widths');
+assert.match(styles, /\.nav-links\{display:flex/, 'Desktop navigation must retain its full horizontal layout above the compact breakpoint');
+assert.match(styles, /\.hamburger\{display:none/, 'Hamburger must remain hidden in the normal desktop layout');
+assert.match(styles, /\.mobile-drawer\{display:none;[^}]*transform:translateX\(100%\)/, 'Closed mobile drawer must remain off-canvas');
+assert.match(styles, /\.mobile-drawer\.open\{transform:translateX\(0\)\}/, 'Open mobile drawer must slide into view');
+assert.match(styles, /@media\(max-width:1040px\)[\s\S]*#navbar \.nav-links\{display:none!important\}[\s\S]*#navbar \.hamburger\{display:flex\}/, 'Compact navigation must hide desktop links and show the menu toggle together');
+
 assert.match(homepage, /#back-top\{right:16px;left:auto/, 'Back-to-top control must not overlap footer text on mobile');
 assert.doesNotMatch(homepage, /<footer class="site-footer"><p>© 2026 Brendan Kirori/, 'Homepage must not render a duplicate copyright strip below the main footer');
 console.log('Browser resilience, navigation accessibility, favicon and privacy-safe telemetry checks passed.');
