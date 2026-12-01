@@ -19,7 +19,7 @@ const [homepage, shared, styles, telemetry, subjects, subjectLearning, teacherGu
 
 function validateInlineScripts(html, filename) {
   let index = 0;
-  for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\\/script\\s*>/gi)) {
+  for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
     const attributes = match[1] || '';
     const source = match[2].trim();
     if (!source || /\bsrc\s*=/.test(attributes) ||
