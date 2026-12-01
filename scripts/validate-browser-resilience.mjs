@@ -75,7 +75,7 @@ assert.match(desktopNavigation, /Practice &amp; Quizzes/, 'Desktop navigation mu
 assert.doesNotMatch(desktopNavigation, /Grade 9 Agriculture|Grade 10 Agriculture|Grade 11 Agriculture|Grade 12 Agriculture/, 'Primary desktop navigation must not frame MXT Lab as Agriculture-only');
 assert.match(homepage, /Privacy policy/, 'Homepage footer must expose the privacy policy');
 assert.match(homepage, /Terms of use/, 'Homepage footer must expose the terms of use');
-assert.match(homepage, /footer-grid[\\s\\S]*Explore learning/, 'Homepage footer must group links around broad learning discovery');
+assert.match(homepage, /footer-grid[\s\S]*Explore learning/, 'Homepage footer must group links around broad learning discovery');
 assert.match(homepage, /--ink3:#626259/, 'Homepage muted text colour must meet stronger contrast against the light background');
 assert.match(styles, /--ink3:#626259/, 'Shared muted text colour must meet stronger contrast against the light background');
 assert.match(teacherCentre, /A dedicated workspace for teachers/, 'Teacher Centre must not be framed as Agriculture-only');
