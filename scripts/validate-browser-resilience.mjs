@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { Script } from 'node:vm';
 
-const [homepage, shared, styles, telemetry, subjects, subjectLearning, teacherGuides, teacherCentre, teacherCentreScript, uptime, privacy] = await Promise.all([
+const [homepage, shared, styles, telemetry, subjects, subjectLearning, teacherGuides, teacherCentre, teacherCentreScript, uptime, privacy, lessonStyles] = await Promise.all([
   readFile('index.html', 'utf8'),
   readFile('assets/js/main.js', 'utf8'),
   readFile('assets/css/style.css', 'utf8'),
@@ -14,6 +14,7 @@ const [homepage, shared, styles, telemetry, subjects, subjectLearning, teacherGu
   readFile('assets/js/teacher-centre.js', 'utf8'),
   readFile('.github/workflows/uptime.yml', 'utf8'),
   readFile('privacy.html', 'utf8'),
+  readFile('assets/css/lesson-enhance.css', 'utf8'),
 ]);
 
 function validateInlineScripts(html, filename) {
@@ -92,5 +93,13 @@ assert.match(uptime, /status.*401|!=.*401/, 'Scheduled API check must verify una
 assert.match(privacy, /page-loading and interaction timings, and aggregate technical error counts/, 'Privacy notice must disclose site-health analytics');
 assert.match(privacy, /student scores or raw browser error messages/, 'Privacy notice must state which sensitive learning/error content is excluded from custom telemetry');
 assert.doesNotMatch(telemetry, /error\.message|location\.href|input\.value/, 'Telemetry must not transmit error text, full URLs, or form values');
+assert.match(shared, /function initLessonReadingExperience\(\)/, 'Shared browser bundle must initialise the lesson reading experience');
+assert.match(shared, /lesson-reading-progress/, 'Lesson pages must receive a reading-progress indicator');
+assert.match(shared, /lesson-toc/, 'Lesson pages must receive a generated section navigator');
+assert.match(shared, /new IntersectionObserver/, 'Lesson section navigation must identify the active section');
+assert.match(lessonStyles, /\.lesson-toc\s*\{/, 'Lesson stylesheet must style the section navigator');
+assert.match(lessonStyles, /\.lesson-reading-progress\s*\{/, 'Lesson stylesheet must style reading progress');
+assert.match(lessonStyles, /@media\(max-width:760px\)[\s\S]*\.lesson-layout/, 'Lesson layout must adapt to phone screens');
+assert.match(lessonStyles, /\.qopt:focus-within/, 'Quiz answer controls must have a visible keyboard focus state');
 
 console.log('Browser resilience, navigation accessibility, favicon and privacy-safe telemetry checks passed.');
