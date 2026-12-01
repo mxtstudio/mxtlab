@@ -1068,6 +1068,38 @@ footer.mxt-footer{background:#20231f;color:#d0c8b8;padding:54px 0 28px;margin-to
 .mxt-footer .soc:hover,.mxt-footer .soc:focus-visible{background:#98432f;color:#fff}
 @media(max-width:768px){.mxt-footer{padding:38px 0 24px}.mxt-footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}.mxt-footer .footer-brand{grid-column:1/-1}.mxt-footer .footer-bottom{align-items:flex-start;text-align:left}.mxt-footer .socials{justify-content:flex-start}}
 @media(max-width:420px){.mxt-footer .footer-grid{grid-template-columns:1fr;gap:24px}.mxt-footer .footer-brand{grid-column:auto}.mxt-footer .footer-col a{padding:2px 0}}
+
+/* Final responsive navigation and footer pass. */
+@media(max-width:1080px){
+  #navbar .nav-links{display:none!important}
+  #navbar .hamburger{display:flex}
+  #navbar .theme-toggle,#navbar .btn-nav-cta,#navbar #google-signin{display:none!important}
+  #navbar .mobile-drawer{display:block}
+  #navbar .nav-wrap{gap:10px}
+}
+@media(max-width:760px){
+  .mxt-footer{padding:38px 0 86px!important}
+  .mxt-footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}
+  .mxt-footer .footer-brand{grid-column:1/-1}
+  .mxt-footer .fd{max-width:58ch}
+  .mxt-footer .footer-bottom{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:14px;line-height:1.65}
+  .mxt-footer .socials{justify-content:flex-start;gap:8px}
+  .mxt-footer .footer-legal{display:flex;flex-wrap:wrap;gap:10px 22px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:18px}
+  .mxt-footer .footer-legal a{color:#f0a58e;font-size:.82rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+  #back-top{right:16px;left:auto;bottom:16px}
+}
+@media(max-width:480px){
+  .mxt-footer .footer-grid{grid-template-columns:1fr;gap:22px}
+  .mxt-footer .footer-brand{grid-column:auto}
+  .mxt-footer .footer-col ul{gap:9px}
+  .mxt-footer .footer-col a{padding:2px 0}
+  .mxt-footer .footer-legal{gap:12px 20px}
+}
+@media(min-width:761px){
+  .mxt-footer .footer-legal{display:flex;justify-content:flex-end;gap:22px;padding:0 0 18px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:18px}
+  .mxt-footer .footer-legal a{color:#f0a58e;font-size:.78rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+}
+
 </style>
 </head>
 <body>
@@ -1234,7 +1266,7 @@ initReveal();return false">
         <a class="btn btn-ghost home-all-subjects" href="/subjects.html">View all subjects <span aria-hidden="true">→</span></a>
       </div>
       <div class="home-subject-grid">
-        <a class="home-subject-card home-subject-featured" href="/topics.html" data-reveal><span class="home-subject-icon" aria-hidden="true">🌱</span><span class="home-subject-kicker">Flagship learning area</span><h3>Agriculture</h3><p>Explore crops, animals, aquaculture, natural resource management and agribusiness across Grades 9–12.</p><span class="home-subject-link">Explore Agriculture <span aria-hidden="true">↗</span></span></a>
+        <a class="home-subject-card" href="/topics.html" data-reveal><span class="home-subject-icon" aria-hidden="true">🌱</span><span class="home-subject-kicker">Learning area</span><h3>Agriculture</h3><p>Explore crops, animals, aquaculture, natural resource management and agribusiness across Grades 9–12.</p><span class="home-subject-link">Explore Agriculture <span aria-hidden="true">↗</span></span></a>
         <a class="home-subject-card" href="/subject-learning.html?subject=Mathematics&amp;grade=9" data-reveal data-delay="1"><span class="home-subject-icon" aria-hidden="true">➗</span><span class="home-subject-kicker">Interactive learning</span><h3>Mathematics</h3><p>Build confidence in number, geometry, algebra, statistics and problem-solving.</p><span class="home-subject-link">Start Mathematics <span aria-hidden="true">↗</span></span></a>
         <a class="home-subject-card" href="/subject-learning.html?subject=Science&amp;grade=9" data-reveal data-delay="2"><span class="home-subject-icon" aria-hidden="true">🔬</span><span class="home-subject-kicker">Interactive learning</span><h3>Science</h3><p>Investigate life, matter, energy, Earth systems and scientific inquiry.</p><span class="home-subject-link">Start Science <span aria-hidden="true">↗</span></span></a>
         <a class="home-subject-card" href="/subject-learning.html?subject=English&amp;grade=9" data-reveal data-delay="3"><span class="home-subject-icon" aria-hidden="true">📖</span><span class="home-subject-kicker">Subject pathway</span><h3>English</h3><p>Strengthen reading, writing, speaking, listening and communication skills.</p><span class="home-subject-link">Explore English <span aria-hidden="true">↗</span></span></a>
@@ -1468,11 +1500,10 @@ initReveal();return false">
           <li><a href="/teacher-centre.html">For teachers</a></li>
           <li><a href="/about.html">About us</a></li>
           <li><a href="/contact.html">Contact</a></li>
-          <li><a href="/privacy.html">Privacy policy</a></li>
-          <li><a href="/terms.html">Terms of use</a></li>
         </ul>
       </div>
     </div>
+    <nav class="footer-legal" aria-label="Legal information"><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms of use</a></nav>
     <div class="footer-bottom">
       <div>© 2026 MXT Lab · PNG FIRST 🇵🇬 · Learning for Grades 9–12</div>
       <div class="socials">
