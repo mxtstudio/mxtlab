@@ -1100,6 +1100,32 @@ footer.mxt-footer{background:#20231f;color:#d0c8b8;padding:54px 0 28px;margin-to
   .mxt-footer .footer-legal a{color:#f0a58e;font-size:.78rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 }
 
+
+/* Homepage polish: clearer tablet composition and consistent subject pathways. */
+@media(max-width:900px){
+  .home-subject-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-auto-rows:minmax(0,auto);
+  }
+  .home-subject-card{min-height:205px}
+  .home-subject-featured{grid-row:auto}
+  .home-subject-card p{font-size:.88rem;line-height:1.68}
+}
+@media(max-width:760px){
+  .hero{padding:48px 0 40px}
+  .hero-grid{gap:24px}
+  .strand-cards{gap:10px}
+  .sc{min-height:166px;padding:14px}
+  .sc-desc{font-size:.75rem;line-height:1.58}
+  .home-subjects-heading{margin-bottom:22px}
+}
+@media(max-width:520px){
+  .home-subject-grid{grid-template-columns:1fr}
+  .home-subject-card{min-height:0}
+  .home-subject-featured{min-height:0}
+  .home-subject-card p{font-size:.9rem}
+}
+
 </style>
 </head>
 <body>
@@ -1267,7 +1293,7 @@ initReveal();return false">
       </div>
       <div class="home-subject-grid">
         <a class="home-subject-card" href="/topics.html" data-reveal><span class="home-subject-icon" aria-hidden="true">🌱</span><span class="home-subject-kicker">Learning area</span><h3>Agriculture</h3><p>Explore crops, animals, aquaculture, natural resource management and agribusiness across Grades 9–12.</p><span class="home-subject-link">Explore Agriculture <span aria-hidden="true">↗</span></span></a>
-        <a class="home-subject-card" href="/subject-learning.html?subject=Mathematics&amp;grade=9" data-reveal data-delay="1"><span class="home-subject-icon" aria-hidden="true">➗</span><span class="home-subject-kicker">Interactive learning</span><h3>Mathematics</h3><p>Build confidence in number, geometry, algebra, statistics and problem-solving.</p><span class="home-subject-link">Start Mathematics <span aria-hidden="true">↗</span></span></a>
+        <a class="home-subject-card" href="/subject-learning.html?subject=Mathematics&amp;grade=9" data-reveal data-delay="1"><span class="home-subject-icon" aria-hidden="true">➗</span><span class="home-subject-kicker">Subject pathway</span><h3>Mathematics</h3><p>Build confidence in number, geometry, algebra, statistics and problem-solving.</p><span class="home-subject-link">Start Mathematics <span aria-hidden="true">↗</span></span></a>
         <a class="home-subject-card" href="/subject-learning.html?subject=Science&amp;grade=9" data-reveal data-delay="2"><span class="home-subject-icon" aria-hidden="true">🔬</span><span class="home-subject-kicker">Interactive learning</span><h3>Science</h3><p>Investigate life, matter, energy, Earth systems and scientific inquiry.</p><span class="home-subject-link">Start Science <span aria-hidden="true">↗</span></span></a>
         <a class="home-subject-card" href="/subject-learning.html?subject=English&amp;grade=9" data-reveal data-delay="3"><span class="home-subject-icon" aria-hidden="true">📖</span><span class="home-subject-kicker">Subject pathway</span><h3>English</h3><p>Strengthen reading, writing, speaking, listening and communication skills.</p><span class="home-subject-link">Explore English <span aria-hidden="true">↗</span></span></a>
         <a class="home-subject-card" href="/subject-learning.html?subject=Business%20Studies&amp;grade=9" data-reveal data-delay="4"><span class="home-subject-icon" aria-hidden="true">📊</span><span class="home-subject-kicker">Subject pathway</span><h3>Business Studies</h3><p>Discover enterprise, financial literacy and practical business decisions.</p><span class="home-subject-link">Explore Business Studies <span aria-hidden="true">↗</span></span></a>
@@ -1361,11 +1387,11 @@ initReveal();return false">
     <div class="container">
       <div class="label" data-reveal>Our Approach</div>
       <h2 class="h-lg" data-reveal data-delay="1">Learning through <span class="serif">understanding</span></h2>
-      <p class="subtext" data-reveal data-delay="2">Agriculture is a practical subject. Our method is built around that reality — not just reading and memorising.</p>
+      <p class="subtext" data-reveal data-delay="2">Across every subject, we help learners move from curiosity to understanding through clear explanations, examples and opportunities to practise.</p>
       <div class="hiw-grid" data-reveal-group>
-        <article class="hiw-card" data-n="01" data-reveal data-delay="1"><div class="hiw-icon"></div><h3>Explore the Concept</h3><p>Each topic starts with a real farming question or problem. You think it through before we explain anything — building your own understanding first.</p></article>
-        <article class="hiw-card" data-n="02" data-reveal data-delay="2"><div class="hiw-icon"></div><h3>Work Through It</h3><p>Explanations, key terms, and practical examples help you work through the content step by step. You go at your own pace.</p></article>
-        <article class="hiw-card" data-n="03" data-reveal data-delay="3"><div class="hiw-icon"></div><h3>Check What You Know</h3><p>Quiz questions help you check your understanding before moving on — so nothing important gets missed.</p></article>
+        <article class="hiw-card" data-n="01" data-reveal data-delay="1"><div class="hiw-icon"></div><h3>Explore the Concept</h3><p>Start with a clear question, a new idea or a real-world challenge. Build curiosity and connect the topic to what you already know.</p></article>
+        <article class="hiw-card" data-n="02" data-reveal data-delay="2"><div class="hiw-icon"></div><h3>Work Through It</h3><p>Clear explanations, worked examples, diagrams and practical activities help you build understanding step by step, at your own pace.</p></article>
+        <article class="hiw-card" data-n="03" data-reveal data-delay="3"><div class="hiw-icon"></div><h3>Check What You Know</h3><p>Quizzes and review prompts help you check what you understand, identify gaps and decide what to revisit next.</p></article>
       </div>
     </div>
   </section>
