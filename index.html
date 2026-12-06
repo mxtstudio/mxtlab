@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
     <meta name="owner" content="Brendan Kirori" >
-  <script>if(localStorage.getItem('mxt-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
+  <script>(()=>{try{if(localStorage.getItem('mxt-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(_){/* Storage may be unavailable; keep the default light theme. */}})();</script>
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-57V6ZXCDK8"></script>
 <script>
@@ -14,12 +14,12 @@
 </script>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<meta name="description" content="MXT Lab is a PNG-first learning platform for Grades 9–12, connecting students and teachers with Agriculture, Mathematics, Science, subject pathways and curriculum resources."/>
+<meta name="description" content="MXT Lab is a PNG-first learning platform for Grades 9–12, connecting students and teachers with subject learning, practical activities and education resources."/>
 <meta name="robots" content="index, follow"/>
 <meta name="author" content="Brendan Kirori" >
     <meta name="copyright" content="© 2026 Brendan Kirori. All rights reserved." >
 <meta property="og:title" content="MXT Lab — PNG Secondary Education & Learning Resources"/>
-<meta property="og:description" content="Explore PNG Grade 9–12 subjects, interactive learning in Agriculture, Mathematics and Science, and curriculum-linked teacher resources."/>
+<meta property="og:description" content="Explore PNG Grade 9–12 subjects, learning activities and curriculum-linked resources for students and teachers."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://mxtlab.online/"/>
 <meta property="og:image" content="https://mxtlab.online/og-image.png"/>
@@ -28,10 +28,10 @@
 <meta property="og:site_name" content="MXT Lab"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="MXT Lab — PNG Secondary Learning Platform"/>
-<meta name="twitter:description" content="Explore PNG Grade 9–12 subjects, interactive learning in Agriculture, Mathematics and Science, and curriculum-linked teacher resources."/>
+<meta name="twitter:description" content="Explore PNG Grade 9–12 subjects, learning activities and curriculum-linked resources for students and teachers."/>
 <meta name="twitter:image" content="https://mxtlab.online/og-image.png"/>
 <link rel="canonical" href="https://mxtlab.online/"/>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23b65338'/><text y='.9em' font-size='72' x='12'></text></svg>"/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23b65338'/><path d='M25 76V24h12l13 20 13-20h12v52H62V46L50 64 38 46v30z' fill='white'/></svg>"/>
 <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png"/>
 <title>MXT Lab — PNG Grade 9–12 Learning Platform</title>
 <link rel="preload" as="image" href="Image/hero.webp" fetchpriority="high"/>
@@ -47,7 +47,7 @@
   "description": "A PNG-first secondary learning platform for Grades 9–12, with interactive subject learning, teacher resources and curriculum pathways.",
   "email": "mxtlab.png@gmail.com",
   "educationalLevel": ["Grade 9", "Grade 10", "Grade 11", "Grade 12"],
-  "teaches": ["Agriculture", "Mathematics", "Science", "Secondary education"],
+  "teaches": ["Agriculture", "Arts", "Business Studies", "English", "Mathematics", "Physical Education", "Science", "Social Science", "Technology and Industrial Arts", "Secondary education"],
   "audience": {
     "@type": "EducationalAudience",
     "educationalRole": "student",
@@ -58,11 +58,11 @@
 <style>
 :root{
   --bg:#f3eedf;--bg2:#e7dfce;--surface:#fff;
-  --ink:#252725;--ink2:#55564f;--ink3:#77776c;
-  --green:#b65338;--green-lt:#f5e4dc;--green-glow:rgba(182,83,56,.2);
-  --brown:#85866a;--brown-lt:#e9eadf;
-  --gold:#85866a;--gold-lt:#eeefe4;
-  --blue:#69766f;--blue-lt:#e8ece7;
+  --ink:#252725;--ink2:#4b4d46;--ink3:#626259;
+  --green:#98432f;--green-lt:#f5e4dc;--green-glow:rgba(182,83,56,.2);
+  --brown:#62634d;--brown-lt:#e9eadf;
+  --gold:#62634d;--gold-lt:#eeefe4;
+  --blue:#52645b;--blue-lt:#e8ece7;
   --border:rgba(0,0,0,.08);
   --shadow-sm:0 1px 3px rgba(0,0,0,.07);
   --shadow-md:0 4px 16px rgba(0,0,0,.08);
@@ -77,7 +77,8 @@
 [data-theme="dark"]{
   --bg:#211f1c;--bg2:#2b2925;--surface:#35312c;
   --ink:#f1ece2;--ink2:#c3b9a9;--ink3:#b2a58f;
-  --border:rgba(255,255,255,.08);
+  --green:#e08b70;--ink3:#b2a58f;--brown:#b7b99a;--gold:#b7b99a;--blue:#aabbb1;
+  --border:rgba(255,255,255,.12);
   --shadow-sm:0 1px 3px rgba(0,0,0,.3);
   --shadow-md:0 4px 16px rgba(0,0,0,.4);
   --shadow-lg:0 20px 48px rgba(0,0,0,.5);
@@ -967,6 +968,345 @@ body.adsense-active .ad-slot-label{display:none}
 .home-subject-bottom{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:16px;padding:17px 19px;border:1px solid var(--border);border-radius:13px;background:var(--surface)}.home-subject-bottom div{display:flex;flex-direction:column;gap:3px}.home-subject-bottom strong{font-size:.88rem}.home-subject-bottom span{font-size:.79rem;color:var(--ink2)}.home-subject-bottom>a{font-size:.8rem;font-weight:800;color:var(--green);white-space:nowrap}
 @media(max-width:760px){.home-subjects-heading{align-items:flex-start;flex-direction:column}.home-subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-subject-card{min-height:225px}.home-subject-bottom{align-items:flex-start;flex-direction:column}}
 @media(max-width:520px){.home-subject-grid{grid-template-columns:1fr}.home-subject-card{min-height:0}.home-subject-bottom>a{white-space:normal}}
+
+/* MXT LAB DESIGN REFINEMENT — research-informed, PNG-first */
+.hero::before{
+  background:linear-gradient(108deg,rgba(37,39,37,.90) 0%,rgba(73,49,39,.82) 58%,rgba(182,83,56,.48) 100%);
+}
+.hero-grid{
+  grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr);
+  gap:clamp(24px,4vw,56px);
+}
+.hero-visual{animation:none}
+.hero .subtext{max-width:60ch;line-height:1.72}
+.strand-cards{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.sc{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height:176px;
+  padding:17px;
+  border-radius:16px;
+  background:rgba(255,255,255,.97);
+  border-color:rgba(255,255,255,.65);
+}
+.sc-top{align-items:flex-start;gap:8px}
+.sc-desc{
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:3;
+  overflow:hidden;
+  color:#55564f;
+  line-height:1.55;
+}
+.sc-chips .chip:nth-child(n+4){display:none}
+.home-subject-grid{
+  grid-template-columns:minmax(0,1.12fr) repeat(2,minmax(0,1fr));
+  grid-auto-rows:minmax(190px,auto);
+  gap:16px;
+}
+.home-subject-card{
+  min-height:220px;
+  padding:24px;
+  border-radius:18px;
+}
+.home-subject-featured{
+  grid-row:span 2;
+  justify-content:flex-start;
+  background:#8f4633;
+}
+.home-subject-featured .home-subject-link{margin-top:auto}
+.home-subject-card:not(.home-subject-featured):hover{
+  border-color:rgba(182,83,56,.48);
+}
+.home-subjects-heading{margin-bottom:30px}
+.home-subjects-heading .subtext{max-width:66ch}
+.sec .subtext{max-width:66ch}
+#page-home .label{letter-spacing:.11em}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .hero-visual{max-width:760px;width:100%}
+  .home-subject-featured{grid-row:auto}
+}
+@media(max-width:600px){
+  .hero{padding:42px 0 34px}
+  .strand-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .sc{min-height:158px;padding:12px}
+  .sc-name{font-size:.82rem}
+  .sc-top{gap:5px}
+  .sc-top .chip{font-size:.59rem;padding:3px 7px}
+  .sc-desc{font-size:.7rem;-webkit-line-clamp:3}
+  .sc-chips{display:none}
+  .home-subject-grid{grid-template-columns:1fr;grid-auto-rows:auto}
+  .home-subject-card{min-height:0;padding:20px}
+  .home-subject-featured{grid-row:auto;min-height:210px}
+  .home-subjects-heading{gap:14px}
+}
+@media(max-width:360px){
+  .strand-cards{grid-template-columns:1fr}
+  .sc{min-height:0;gap:10px}
+}
+@media(hover:none){
+  .home-subject-card:hover,.sc:hover,.hiw-card:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-visual{animation:none}
+}
+
+/* MXT Lab footer and contrast refinement */
+footer.mxt-footer{background:#20231f;color:#d0c8b8;padding:54px 0 28px;margin-top:0}
+.mxt-footer .footer-grid{grid-template-columns:minmax(240px,1.5fr) repeat(2,minmax(150px,1fr));gap:clamp(24px,5vw,64px);padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:22px}
+.mxt-footer .fl{color:#fff}.mxt-footer .fl span{color:#e08b70}.mxt-footer .fd{color:#d0c8b8;font-size:.84rem;max-width:340px}
+.mxt-footer .footer-col h4{font-size:.88rem;color:#fff;margin-bottom:14px}
+.mxt-footer .footer-col ul{gap:10px}.mxt-footer .footer-col a{display:inline-block;color:#d0c8b8;font-size:.84rem;line-height:1.5;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px}
+.mxt-footer .footer-col a:hover,.mxt-footer .footer-col a:focus-visible{color:#fff;text-decoration-color:#e08b70}
+.mxt-footer .footer-bottom{color:#d0c8b8;font-size:.78rem}.mxt-footer .socials{gap:9px;flex-wrap:wrap}.mxt-footer .soc{width:36px;height:36px;color:#fff;background:rgba(255,255,255,.12);font-weight:700}
+.mxt-footer .soc:hover,.mxt-footer .soc:focus-visible{background:#98432f;color:#fff}
+@media(max-width:768px){.mxt-footer{padding:38px 0 24px}.mxt-footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}.mxt-footer .footer-brand{grid-column:1/-1}.mxt-footer .footer-bottom{align-items:flex-start;text-align:left}.mxt-footer .socials{justify-content:flex-start}}
+@media(max-width:420px){.mxt-footer .footer-grid{grid-template-columns:1fr;gap:24px}.mxt-footer .footer-brand{grid-column:auto}.mxt-footer .footer-col a{padding:2px 0}}
+
+/* Final responsive navigation and footer pass. */
+@media(max-width:1080px){
+  #navbar .nav-links{display:none!important}
+  #navbar .hamburger{display:flex}
+  #navbar .theme-toggle,#navbar .btn-nav-cta,#navbar #google-signin{display:none!important}
+  .mobile-drawer{display:block}
+  #navbar .nav-wrap{gap:10px}
+}
+@media(max-width:760px){
+  .mxt-footer{padding:38px 0 86px!important}
+  .mxt-footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}
+  .mxt-footer .footer-brand{grid-column:1/-1}
+  .mxt-footer .fd{max-width:58ch}
+  .mxt-footer .footer-bottom{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:14px;line-height:1.65}
+  .mxt-footer .socials{justify-content:flex-start;gap:8px}
+  .mxt-footer .footer-legal{display:flex;flex-wrap:wrap;gap:10px 22px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:18px}
+  .mxt-footer .footer-legal a{color:#f0a58e;font-size:.82rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+  #back-top{right:16px;left:auto;bottom:16px}
+}
+@media(max-width:480px){
+  .mxt-footer .footer-grid{grid-template-columns:1fr;gap:22px}
+  .mxt-footer .footer-brand{grid-column:auto}
+  .mxt-footer .footer-col ul{gap:9px}
+  .mxt-footer .footer-col a{padding:2px 0}
+  .mxt-footer .footer-legal{gap:12px 20px}
+}
+@media(min-width:761px){
+  .mxt-footer .footer-legal{display:flex;justify-content:flex-end;gap:22px;padding:0 0 18px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:18px}
+  .mxt-footer .footer-legal a{color:#f0a58e;font-size:.78rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+}
+
+
+/* Homepage polish: clearer tablet composition and consistent subject pathways. */
+@media(max-width:900px){
+  .home-subject-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-auto-rows:minmax(0,auto);
+  }
+  .home-subject-card{min-height:205px}
+  .home-subject-featured{grid-row:auto}
+  .home-subject-card p{font-size:.88rem;line-height:1.68}
+}
+@media(max-width:760px){
+  .hero{padding:48px 0 40px}
+  .hero-grid{gap:24px}
+  .strand-cards{gap:10px}
+  .sc{min-height:166px;padding:14px}
+  .sc-desc{font-size:.75rem;line-height:1.58}
+  .home-subjects-heading{margin-bottom:22px}
+}
+@media(max-width:520px){
+  .home-subject-grid{grid-template-columns:1fr}
+  .home-subject-card{min-height:0}
+  .home-subject-featured{min-height:0}
+  .home-subject-card p{font-size:.9rem}
+}
+
+
+/* Readability pass: prioritise strong contrast and comfortable mobile type. */
+#page-home .label,
+.home-subject-kicker{
+  color:#7e3525;
+  font-size:.74rem;
+  letter-spacing:.075em;
+}
+.hero .subtext{color:#fff;line-height:1.78}
+.hero .hero-note{color:rgba(255,255,255,.9);font-size:.82rem;line-height:1.65}
+.hero-badge{font-size:.8rem;color:#fff}
+.sc{color:#252725;background:#fff}
+.sc-name{color:#252725;font-size:.96rem}
+.sc-desc{color:#3f413c;font-size:.84rem;line-height:1.65}
+.sc .chip{font-size:.68rem;font-weight:700;color:#30332f}
+.sc .chip-g{background:#e2eddf;color:#244d2a}
+.sc .chip-go{background:#f3e8c9;color:#594514}
+.sc .chip-b{background:#e0ebf0;color:#24495b}
+.sc .chip-br{background:#eee2d9;color:#653d2c}
+.home-subject-card p{color:#3f413c;font-size:.94rem;line-height:1.72}
+.home-subject-kicker{font-size:.74rem}
+.home-subject-link,.home-subject-bottom>a{color:#853b29;font-size:.86rem}
+.home-subject-bottom strong{font-size:.94rem;color:#252725}
+.home-subject-bottom span{font-size:.88rem;line-height:1.6;color:#454740}
+#announce-bar{font-size:.86rem;line-height:1.5}
+@media(max-width:600px){
+  .hero .subtext{font-size:1rem;line-height:1.75}
+  .hero .hero-note{font-size:.82rem}
+  .hero-badge{font-size:.76rem}
+  .sc{min-height:176px;padding:14px}
+  .sc-name{font-size:.9rem}
+  .sc-top .chip{font-size:.66rem;padding:4px 8px}
+  .sc-desc{font-size:.82rem;line-height:1.62;-webkit-line-clamp:4}
+  .home-subject-card{padding:21px}
+  .home-subject-card h3{font-size:1.3rem}
+  .home-subject-card p{font-size:.96rem;line-height:1.72}
+  .home-subject-link{font-size:.88rem}
+  .home-subject-bottom span{font-size:.9rem}
+  #announce-bar{font-size:.78rem;padding:9px 34px 9px 12px}
+}
+
+/* Footer responsive alignment overrides */
+.mxt-footer .footer-grid{align-items:start}
+.mxt-footer .footer-legal{display:flex;justify-content:center;align-items:center;gap:28px;flex-wrap:wrap;padding:0 0 22px;margin:0 0 22px;border-bottom:1px solid rgba(255,255,255,.09)}
+.mxt-footer .footer-legal a{color:#e4a18e;font-weight:700;text-decoration:underline;text-underline-offset:3px;font-size:.88rem}
+.mxt-footer .footer-bottom{width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px}
+.mxt-footer .footer-bottom>div:first-child{max-width:620px;line-height:1.65}
+.mxt-footer .footer-bottom .socials{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.mxt-footer .soc{width:42px;height:42px;border-radius:11px;color:rgba(255,255,255,.82);background:rgba(255,255,255,.10)}
+.mxt-footer .soc svg{width:19px;height:19px}
+@media(max-width:768px){.mxt-footer{padding:42px 0 34px}.mxt-footer .footer-grid>div:first-child{grid-column:1/-1;text-align:center;display:flex;flex-direction:column;align-items:center}.mxt-footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;row-gap:28px}.mxt-footer .footer-brand{text-align:center;display:flex;flex-direction:column;align-items:center}.mxt-footer .fd{max-width:420px;margin:0 auto}.mxt-footer .footer-col{text-align:left;min-width:0}.mxt-footer .footer-legal{gap:24px;padding:18px 0 22px;margin:0 0 22px}.mxt-footer .footer-bottom{flex-direction:column;text-align:center;justify-content:center;gap:18px}.mxt-footer .footer-bottom>div:first-child{max-width:34rem;margin:0 auto}.mxt-footer .footer-bottom .socials{width:100%;justify-content:center}}
+@media(max-width:420px){.mxt-footer .footer-grid{column-gap:16px}.mxt-footer .soc{width:40px;height:40px}}
+
+/* Definitive homepage footer layout — overrides legacy footer rules above. */
+@media(max-width:760px){
+  .mxt-footer{padding:42px 0 36px!important}
+  .mxt-footer .footer-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px 22px!important}
+  .mxt-footer .footer-brand{grid-column:1/-1!important;display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important}
+  .mxt-footer .footer-brand .fl{margin-inline:auto}
+  .mxt-footer .footer-brand .fd{max-width:42ch!important;margin:0 auto!important;text-align:center!important}
+  .mxt-footer .footer-col{text-align:left!important;min-width:0}
+  .mxt-footer .footer-col h4{margin-bottom:12px}
+  .mxt-footer .footer-col ul{gap:10px}
+  .mxt-footer .footer-legal{justify-content:center!important;gap:14px 24px!important;padding:18px 0!important;margin:0 0 20px!important}
+  .mxt-footer .footer-bottom{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;gap:18px!important}
+  .mxt-footer .footer-bottom>div:first-child{max-width:42ch!important;margin:0 auto!important;text-align:center!important}
+  .mxt-footer .footer-bottom .socials{width:100%;display:flex!important;justify-content:center!important;align-items:center!important;gap:10px!important;flex-wrap:wrap}
+}
+@media(max-width:480px){
+  .mxt-footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px 16px!important}
+  .mxt-footer .footer-brand{grid-column:1/-1!important}
+  .mxt-footer .footer-col h4{font-size:.84rem}
+  .mxt-footer .footer-col a{font-size:.8rem;padding:1px 0}
+  .mxt-footer .soc{width:40px!important;height:40px!important}
+}
+
+</style>
+<style>
+/* Homepage footer: treat compact and zoomed phone viewports as mobile */
+@media(max-width:1100px){
+ .mxt-footer>.container{width:calc(100% - 40px);margin-inline:auto}
+ .mxt-footer .footer-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:26px 22px!important}
+ .mxt-footer .footer-brand{grid-column:1/-1!important;display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important}
+ .mxt-footer .footer-brand .fd{max-width:52ch!important;margin:13px auto 0!important;text-align:center!important}
+ .mxt-footer .footer-bottom{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;gap:18px!important}
+ .mxt-footer .footer-bottom>div:first-child{max-width:52ch;text-align:center!important}
+ .mxt-footer .socials{width:100%;display:flex!important;justify-content:center!important;gap:9px!important}
+}
+@media(max-width:760px){.mxt-footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.mxt-footer .footer-col a{overflow-wrap:anywhere}}
+@media(max-width:420px){.mxt-footer>.container{width:calc(100% - 32px)}.mxt-footer .footer-grid{column-gap:14px!important}.mxt-footer .footer-col a{font-size:.8rem}.mxt-footer .soc{width:38px;height:38px;flex-basis:38px}}
+</style><style>
+
+/* Final QA correction: predictable desktop footer and right-anchored navigation drawer */
+.mxt-footer>.container{width:min(1180px,calc(100% - 64px));margin-inline:auto}
+.mxt-footer .footer-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:30px!important;align-items:start!important}
+.mxt-footer .footer-brand{grid-column:1/-1!important;display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;max-width:680px;margin:0 auto 8px!important;min-width:0}
+.mxt-footer .footer-brand .fd{max-width:58ch!important;margin:14px auto 0!important;text-align:center!important}
+.mxt-footer .footer-col{min-width:0;text-align:left!important}
+.mxt-footer .footer-col ul{align-items:flex-start}
+.mxt-footer .footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.mxt-footer .footer-bottom .socials{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.mobile-drawer{
+  position:fixed!important;inset:auto 0 0 auto!important;top:var(--nav-h,72px)!important;
+  right:0!important;left:auto!important;width:min(390px,100vw)!important;max-width:100vw!important;
+  height:auto!important;max-height:calc(100dvh - var(--nav-h,72px))!important;
+  box-sizing:border-box!important;overflow-y:auto!important;overflow-x:hidden!important;
+  padding:24px clamp(18px,4vw,28px) 32px!important;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;z-index:1200!important;
+  box-shadow:-18px 12px 36px rgba(0,0,0,.16);
+}
+.mobile-drawer .mob-links,.mobile-drawer .mob-footer{width:100%;min-width:0;box-sizing:border-box}
+.mobile-drawer .mob-links{padding:0;margin:0}
+.mobile-drawer .mob-footer{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:24px}
+.mobile-drawer .mob-footer>*{width:100%;max-width:100%;min-width:0;box-sizing:border-box;white-space:normal}
+.mobile-drawer .google-signin-btn svg{flex:0 0 16px}
+@media(max-width:980px){
+  .mxt-footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px 24px!important}
+  .mxt-footer .footer-brand{grid-column:1/-1!important}
+  .mxt-footer .footer-bottom{flex-direction:column!important;align-items:center!important;text-align:center!important;gap:18px!important}
+  .mxt-footer .footer-bottom>div:first-child{max-width:58ch;margin-inline:auto;text-align:center!important}
+  .mxt-footer .footer-bottom .socials{width:100%;justify-content:center!important}
+}
+@media(max-width:680px){
+  .mxt-footer>.container{width:calc(100% - 40px)}
+  .mxt-footer .footer-grid{column-gap:18px!important;row-gap:26px!important}
+  .mxt-footer .footer-col a{overflow-wrap:anywhere}
+}
+@media(max-width:420px){
+  .mxt-footer>.container{width:calc(100% - 32px)}
+  .mxt-footer .footer-grid{column-gap:14px!important}
+  .mobile-drawer{width:100vw!important}
+}
+
+</style>
+<style id="balanced-discovery-design">
+
+/* Balanced discovery: swipeable subject shelf, without turning the whole site into a carousel */
+#secondary-subjects .home-subject-grid{
+  display:grid!important;
+  grid-auto-flow:column!important;
+  grid-auto-columns:minmax(260px,calc((100% - 32px)/3))!important;
+  grid-template-columns:none!important;
+  grid-template-rows:1fr!important;
+  gap:16px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  padding:4px 2px 18px!important;
+  scroll-snap-type:x mandatory;
+  scroll-padding-inline:2px;
+  overscroll-behavior-inline:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  scrollbar-color:var(--green) var(--bg2);
+}
+#secondary-subjects .home-subject-card{
+  min-width:0!important;
+  min-height:220px!important;
+  grid-row:auto!important;
+  scroll-snap-align:start;
+}
+#secondary-subjects .home-subject-grid:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+#secondary-subjects .home-subject-card:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+#secondary-subjects .home-subjects-heading::after{
+  content:"Swipe or scroll horizontally to explore subjects →";
+  display:block;
+  flex:0 0 100%;
+  margin-top:-12px;
+  color:var(--ink2);
+  font-size:.78rem;
+}
+@media(max-width:900px){
+  #secondary-subjects .home-subject-grid{grid-auto-columns:minmax(245px,calc((100% - 16px)/2))!important}
+}
+@media(max-width:600px){
+  #secondary-subjects .home-subject-grid{grid-auto-columns:minmax(78%,300px)!important;gap:12px!important}
+  #secondary-subjects .home-subject-card{min-height:205px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #secondary-subjects .home-subject-grid{scroll-behavior:auto}
+}
+
 </style>
 </head>
 <body>
@@ -996,25 +1336,10 @@ initReveal();return false">
       <span class="nav-badge">PNG Education</span>
     </a>
     <ul class="nav-links">
-      <li class="has-drop">
-        <a href="#" role="button" onclick="nav('modules');return false">Topics <span class="drop-arrow">▾</span></a>
-        <div class="dropdown">
-          <a href="#" role="button" onclick="setGrade(9);nav('modules');return false">Grade 9 Agriculture</a>
-          <a href="#" role="button" onclick="setGrade(10);nav('modules');return false">Grade 10 Agriculture</a>
-          <a href="#" role="button" onclick="setGrade(11);nav('modules');return false">Grade 11 Agriculture</a>
-          <a href="#" role="button" onclick="setGrade(12);nav('modules');return false">Grade 12 Agriculture</a>
-        </div>
-      </li>
       <li><a href="/subjects.html">Subjects</a></li>
-      <li><a href="/about.html">About</a></li>
-      <li><a href="/glossary.html">Glossary</a></li>
-      <li><a href="/resources.html">Resources</a></li>
+      <li><a href="/quiz.html">Practice &amp; Quizzes</a></li>
+      <li><a href="/resources.html">Study Resources</a></li>
       <li><a href="/teacher-guides.html">Teacher Guides</a></li>
-      <li><a href="/subjects.html">All Subjects</a></li>
-    <li><a href="/quiz.html">Quiz Hub</a></li>
-      <li><a href="/downloads.html">Revision Packs</a></li>
-      <li><a href="/careers.html">Careers</a></li>
-      <li><a href="/contact.html">Contact</a></li>
       <li><a href="/teacher-centre.html">For Teachers</a></li>
     </ul>
         <li data-nav-role="apply-teacher" style="display:none"><a href="/apply-teacher.html">Apply for Teacher Access</a></li>
@@ -1044,21 +1369,21 @@ initReveal();return false">
 </nav>
 
 <!-- MOBILE DRAWER -->
-<div class="mobile-drawer" id="mobile-drawer" role="navigation" aria-label="Mobile navigation">
+<div class="mobile-drawer" id="mobile-drawer" role="navigation" aria-label="Mobile navigation" aria-hidden="true" inert>
   <ul class="mob-links">
     <li><a href="#" role="button" onclick="nav('home');closeDrawer()">Home</a></li>
-    <div class="mob-label">Topics</div>
-    <li><a href="#" role="button" onclick="setGrade(9);nav('modules');closeDrawer()">Grade 9 Agriculture</a></li>
-    <li><a href="#" role="button" onclick="setGrade(10);nav('modules');closeDrawer()">Grade 10 Agriculture</a></li>
-    <li><a href="#" role="button" onclick="setGrade(11);nav('modules');closeDrawer()">Grade 11 Agriculture</a></li>
-    <li><a href="#" role="button" onclick="setGrade(12);nav('modules');closeDrawer()">Grade 12 Agriculture</a></li>
-    <li><a href="/quiz.html">Quiz Hub</a></li>
+    <li><a href="/subjects.html">Explore All Subjects</a></li>
+    <li class="mob-label">Learning</li>
+    <li><a href="/quiz.html">Practice &amp; Quizzes</a></li>
     <li><a href="/downloads.html">Revision Packs</a></li>
-    <li><a href="/resources.html">Resources</a></li>
-      <li><a href="/teacher-guides.html">Teacher Guides</a></li>
-    <li><a href="/about.html">About MXT Lab</a></li>
-    <li><a href="/teacher-centre.html">For Teachers</a></li>
+    <li><a href="/topics.html">Agriculture learning area</a></li>
+    <li class="mob-label">Resources &amp; support</li>
+    <li><a href="/resources.html">Study Resources</a></li>
+    <li><a href="/glossary.html">Glossary</a></li>
     <li><a href="/careers.html">Careers</a></li>
+    <li><a href="/teacher-guides.html">Teacher Guides</a></li>
+    <li><a href="/teacher-centre.html">For Teachers</a></li>
+    <li><a href="/about.html">About MXT Lab</a></li>
     <li><a href="/contact.html">Contact</a></li>
   </ul>
         <li data-nav-role="apply-teacher" style="display:none"><a href="/apply-teacher.html">Apply for Teacher Access</a></li>
@@ -1114,28 +1439,28 @@ initReveal();return false">
             <a href="#resources" style="color:var(--ink3);font-weight:500;display:inline-flex;align-items:center;gap:4px">↓ Resources</a>
           </div>
         </div>
-        <div class="hero-visual">
+        <div class="hero-visual" aria-label="Explore learning across subjects">
           <div class="strand-cards" style="margin-top:14px">
-            <div class="sc" onclick="setGrade(9);nav('modules')">
-              <div class="sc-top"><div class="sc-name">Grade 9 Agriculture</div><span class="chip chip-g">5 Strands</span></div>
-              <div class="sc-desc">Crops, Animals, Aquaculture, Natural Resource Management, and Agribusiness — foundations across all five areas.</div>
-              <div class="sc-chips"><span class="chip chip-g">Soil & Crops</span><span class="chip chip-g">Farm Animals</span><span class="chip chip-g">Fish Farming</span><span class="chip chip-b">Forestry</span><span class="chip chip-go">Agribusiness</span></div>
-            </div>
-            <div class="sc" onclick="setGrade(10);nav('modules')">
-              <div class="sc-top"><div class="sc-name">Grade 10 Agriculture</div><span class="chip chip-go">5 Strands</span></div>
-              <div class="sc-desc">Deeper study of crop production, animal physiology, capture fishery, tropical forestry, and agribusiness risk management.</div>
-              <div class="sc-chips"><span class="chip chip-g">Soil Improvement</span><span class="chip chip-g">Crop Classification</span><span class="chip chip-b">Capture Fishery</span><span class="chip chip-go">Risk Management</span></div>
-            </div>
-            <div class="sc" onclick="setGrade(11);nav('modules')">
-              <div class="sc-top"><div class="sc-name">Grade 11 Agriculture</div><span class="chip chip-b">5 Strands</span></div>
-              <div class="sc-desc">Soil nutrients, apiculture, fish species, forest products, and agribusiness financial management.</div>
-              <div class="sc-chips"><span class="chip chip-g">Aromatic Plants</span><span class="chip chip-g">Apiculture</span><span class="chip chip-b">Aquaculture</span><span class="chip chip-go">Finance</span></div>
-            </div>
-            <div class="sc" onclick="setGrade(12);nav('modules')">
-              <div class="sc-top"><div class="sc-name">Grade 12 Agriculture</div><span class="chip chip-br">5 Strands</span></div>
-              <div class="sc-desc">Soil topography, crop physiology, quality animal products, horticulture technology, and agribusiness capital management.</div>
-              <div class="sc-chips"><span class="chip chip-g">Crop Physiology</span><span class="chip chip-g">Horticulture</span><span class="chip chip-b">Quality Products</span><span class="chip chip-go">Capital</span></div>
-            </div>
+            <a class="sc" href="/subject-learning.html?subject=Mathematics&amp;grade=9">
+              <div class="sc-top"><div class="sc-name">Mathematics</div><span class="chip chip-g">Problem solving</span></div>
+              <div class="sc-desc">Build confidence with number, algebra, geometry, statistics and everyday mathematical thinking.</div>
+              <div class="sc-chips"><span class="chip chip-g">Number</span><span class="chip chip-g">Algebra</span><span class="chip chip-b">Geometry</span><span class="chip chip-go">Statistics</span></div>
+            </a>
+            <a class="sc" href="/subject-learning.html?subject=Science&amp;grade=9">
+              <div class="sc-top"><div class="sc-name">Science</div><span class="chip chip-go">Explore &amp; investigate</span></div>
+              <div class="sc-desc">Understand living systems, matter, energy and the natural world through scientific inquiry.</div>
+              <div class="sc-chips"><span class="chip chip-g">Biology</span><span class="chip chip-g">Chemistry</span><span class="chip chip-b">Physics</span><span class="chip chip-go">Earth systems</span></div>
+            </a>
+            <a class="sc" href="/subject-learning.html?subject=English&amp;grade=9">
+              <div class="sc-top"><div class="sc-name">English</div><span class="chip chip-b">Communication</span></div>
+              <div class="sc-desc">Develop strong reading, writing, speaking and listening skills for school and life.</div>
+              <div class="sc-chips"><span class="chip chip-g">Reading</span><span class="chip chip-g">Writing</span><span class="chip chip-b">Speaking</span><span class="chip chip-go">Language</span></div>
+            </a>
+            <a class="sc" href="/subject-learning.html?subject=Business%20Studies&amp;grade=9">
+              <div class="sc-top"><div class="sc-name">Business Studies</div><span class="chip chip-br">Enterprise</span></div>
+              <div class="sc-desc">Explore financial literacy, entrepreneurship, organisations and practical business decisions.</div>
+              <div class="sc-chips"><span class="chip chip-g">Enterprise</span><span class="chip chip-g">Finance</span><span class="chip chip-b">Markets</span><span class="chip chip-go">Planning</span></div>
+            </a>
           </div>
         </div>
       </div>
@@ -1148,8 +1473,8 @@ initReveal();return false">
         <a class="btn btn-ghost home-all-subjects" href="/subjects.html">View all subjects <span aria-hidden="true">→</span></a>
       </div>
       <div class="home-subject-grid">
-        <a class="home-subject-card home-subject-featured" href="/topics.html" data-reveal><span class="home-subject-icon" aria-hidden="true">🌱</span><span class="home-subject-kicker">Flagship learning area</span><h3>Agriculture</h3><p>Explore crops, animals, aquaculture, natural resource management and agribusiness across Grades 9–12.</p><span class="home-subject-link">Explore Agriculture <span aria-hidden="true">↗</span></span></a>
-        <a class="home-subject-card" href="/subject-learning.html?subject=Mathematics&amp;grade=9" data-reveal data-delay="1"><span class="home-subject-icon" aria-hidden="true">➗</span><span class="home-subject-kicker">Interactive learning</span><h3>Mathematics</h3><p>Build confidence in number, geometry, algebra, statistics and problem-solving.</p><span class="home-subject-link">Start Mathematics <span aria-hidden="true">↗</span></span></a>
+        <a class="home-subject-card" href="/topics.html" data-reveal><span class="home-subject-icon" aria-hidden="true">🌱</span><span class="home-subject-kicker">Learning area</span><h3>Agriculture</h3><p>Explore crops, animals, aquaculture, natural resource management and agribusiness across Grades 9–12.</p><span class="home-subject-link">Explore Agriculture <span aria-hidden="true">↗</span></span></a>
+        <a class="home-subject-card" href="/subject-learning.html?subject=Mathematics&amp;grade=9" data-reveal data-delay="1"><span class="home-subject-icon" aria-hidden="true">➗</span><span class="home-subject-kicker">Subject pathway</span><h3>Mathematics</h3><p>Build confidence in number, geometry, algebra, statistics and problem-solving.</p><span class="home-subject-link">Start Mathematics <span aria-hidden="true">↗</span></span></a>
         <a class="home-subject-card" href="/subject-learning.html?subject=Science&amp;grade=9" data-reveal data-delay="2"><span class="home-subject-icon" aria-hidden="true">🔬</span><span class="home-subject-kicker">Interactive learning</span><h3>Science</h3><p>Investigate life, matter, energy, Earth systems and scientific inquiry.</p><span class="home-subject-link">Start Science <span aria-hidden="true">↗</span></span></a>
         <a class="home-subject-card" href="/subject-learning.html?subject=English&amp;grade=9" data-reveal data-delay="3"><span class="home-subject-icon" aria-hidden="true">📖</span><span class="home-subject-kicker">Subject pathway</span><h3>English</h3><p>Strengthen reading, writing, speaking, listening and communication skills.</p><span class="home-subject-link">Explore English <span aria-hidden="true">↗</span></span></a>
         <a class="home-subject-card" href="/subject-learning.html?subject=Business%20Studies&amp;grade=9" data-reveal data-delay="4"><span class="home-subject-icon" aria-hidden="true">📊</span><span class="home-subject-kicker">Subject pathway</span><h3>Business Studies</h3><p>Discover enterprise, financial literacy and practical business decisions.</p><span class="home-subject-link">Explore Business Studies <span aria-hidden="true">↗</span></span></a>
@@ -1158,9 +1483,9 @@ initReveal();return false">
     </div>
   </section>
   <div class="container">
-      <div class="label" data-reveal>What You Will Study</div>
-      <h2 class="h-lg" data-reveal data-delay="1">5 Strands, all grades</h2>
-      <p class="subtext" data-reveal data-delay="2">Agriculture in Papua New Guinea is taught across five broad areas. MXT Lab covers all five for Grade 9, 10, 11 and 12.</p>
+      <div class="label" data-reveal>Agriculture learning area</div>
+      <h2 class="h-lg" data-reveal data-delay="1">Explore the five Agriculture strands</h2>
+      <p class="subtext" data-reveal data-delay="2">This is one detailed learning area within MXT Lab. Explore its five strands across Grades 9–12, or choose another subject from the full curriculum directory.</p>
       <div class="strands-grid" data-reveal-group>
         <div class="strand-card" data-reveal data-delay="1" onclick="setGrade(9);nav('modules')">
           <div class="strand-card-bg" style="background-image:url('Image/crops.webp')"></div>
@@ -1237,27 +1562,17 @@ initReveal();return false">
     </div>
   </section>
 
-  <section class="sec" id="secondary-subjects" style="background:var(--surface)">
-    <div class="container">
-      <div class="label" data-reveal>Beyond Agriculture</div>
-      <h2 class="h-lg" data-reveal data-delay="1">Explore PNG secondary <span class="serif">subjects</span></h2>
-      <p class="subtext" data-reveal data-delay="2">Find subject areas for Grades 9–12 and connect to official curriculum guide listings. Agriculture remains our flagship interactive learning area as the wider library grows.</p>
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:clamp(20px,4vw,30px);margin-top:24px">
-        <div><strong style="font-family:var(--font-disp);font-size:1.12rem">11 secondary subject areas</strong><p style="color:var(--ink2);font-size:.88rem;margin-top:6px">Browse the subject directory, select a grade and find available teacher-guide resources.</p></div>
-        <a class="btn btn-primary" href="/subjects.html">Explore All Subjects →</a>
-      </div>
-    </div>
-  </section>
+
 
   <section class="sec" id="how-it-works">
     <div class="container">
       <div class="label" data-reveal>Our Approach</div>
       <h2 class="h-lg" data-reveal data-delay="1">Learning through <span class="serif">understanding</span></h2>
-      <p class="subtext" data-reveal data-delay="2">Agriculture is a practical subject. Our method is built around that reality — not just reading and memorising.</p>
+      <p class="subtext" data-reveal data-delay="2">Across every subject, we help learners move from curiosity to understanding through clear explanations, examples and opportunities to practise.</p>
       <div class="hiw-grid" data-reveal-group>
-        <article class="hiw-card" data-n="01" data-reveal data-delay="1"><div class="hiw-icon"></div><h3>Explore the Concept</h3><p>Each topic starts with a real farming question or problem. You think it through before we explain anything — building your own understanding first.</p></article>
-        <article class="hiw-card" data-n="02" data-reveal data-delay="2"><div class="hiw-icon"></div><h3>Work Through It</h3><p>Explanations, key terms, and practical examples help you work through the content step by step. You go at your own pace.</p></article>
-        <article class="hiw-card" data-n="03" data-reveal data-delay="3"><div class="hiw-icon"></div><h3>Check What You Know</h3><p>Quiz questions help you check your understanding before moving on — so nothing important gets missed.</p></article>
+        <article class="hiw-card" data-n="01" data-reveal data-delay="1"><div class="hiw-icon"></div><h3>Explore the Concept</h3><p>Start with a clear question, a new idea or a real-world challenge. Build curiosity and connect the topic to what you already know.</p></article>
+        <article class="hiw-card" data-n="02" data-reveal data-delay="2"><div class="hiw-icon"></div><h3>Work Through It</h3><p>Clear explanations, worked examples, diagrams and practical activities help you build understanding step by step, at your own pace.</p></article>
+        <article class="hiw-card" data-n="03" data-reveal data-delay="3"><div class="hiw-icon"></div><h3>Check What You Know</h3><p>Quizzes and review prompts help you check what you understand, identify gaps and decide what to revisit next.</p></article>
       </div>
     </div>
   </section>
@@ -1275,9 +1590,9 @@ initReveal();return false">
   <section class="cta-sec">
     <div class="container" style="position:relative;z-index:1">
       <div class="label" style="color:rgba(255,255,255,.5)" data-reveal>Join MXT Lab</div>
-      <h2 class="h-lg" data-reveal data-delay="1">Ready to study Agriculture properly?</h2>
-      <p data-reveal data-delay="2">Free for all Grade 9, 10, 11 and 12 students in Papua New Guinea.</p>
-      <div data-reveal data-delay="3"><button class="btn-white" onclick="nav('modules')">Explore Topics →</button></div>
+      <h2 class="h-lg" data-reveal data-delay="1">Ready to explore what you can learn?</h2>
+      <p data-reveal data-delay="2">Free learning resources for Grade 9–12 students across Papua New Guinea.</p>
+      <div data-reveal data-delay="3"><a class="btn-white" href="/subjects.html">Explore all subjects →</a></div>
     </div>
   </section>
 </div>
@@ -1357,11 +1672,8 @@ initReveal();return false">
 
 </main>
 
-<footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <a class="fl" onclick="nav('home')">
+<footer class="mxt-footer" aria-label="Site footer"><div class="container"><div class="footer-grid">
+<div class="footer-brand"><a class="fl" href="/" aria-label="MXT Lab home">
           <svg width="22" height="22" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <rect width="28" height="28" rx="7" fill="#b65338"/>
             <path d="M14 22c0 0-7-4.5-7-9.5C7 9 10.134 7 14 7s7 2 7 5.5C21 17.5 14 22 14 22z" fill="#fff" opacity=".9"/>
@@ -1370,53 +1682,20 @@ initReveal();return false">
             <path d="M14 18 Q17 16 18 13" stroke="#b65338" stroke-width="1" stroke-linecap="round"/>
           </svg>
           MXT<span>Lab</span>
-        </a>
-        <p class="fd">A PNG-first secondary learning platform for Grades 9–12, connecting students and teachers with interactive subject learning, practical activities and curriculum-linked resources.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Topics</h4>
-        <ul>
-          <li><a href="#" role="button" onclick="setGrade(9);nav('modules')">Grade 9 Agriculture</a></li>
-          <li><a href="#" role="button" onclick="setGrade(10);nav('modules')">Grade 10 Agriculture</a></li>
-          <li><a href="#" role="button" onclick="setGrade(11);nav('modules')">Grade 11 Agriculture</a></li>
-          <li><a href="#" role="button" onclick="setGrade(12);nav('modules')">Grade 12 Agriculture</a></li>
-          <li><a href="/resources.html">Study Resources</a></li>
-          <li><a href="/teacher-guides.html">Secondary Teacher Guides</a></li>
-          <li><a href="/quiz.html">Quiz Hub</a></li>
-          <li><a href="/downloads.html">Revision Packs</a></li>
-          <li><a href="/careers.html">Careers</a></li>
-        </ul>
-        <li data-nav-role="apply-teacher" style="display:none"><a href="/apply-teacher.html">Apply for Teacher Access</a></li>
-        <li data-nav-role="teacher-dashboard" style="display:none"><a href="/teacher-dashboard.html">Teacher Dashboard</a></li>
-        <li data-nav-role="admin-dashboard" style="display:none"><a href="/admin-dashboard.html">Admin Dashboard</a></li>
-      </div>
-      <div class="footer-col">
-        <h4>MXT Lab</h4>
-        <ul>
-          <li><a href="/about.html">About Us</a></li>
-          <li><a href="/contact.html">Contact</a></li>
-            <li><a href="/teacher-centre.html">For Teachers</a></li>
-          <li><a href="/privacy.html">Privacy Policy</a></li>
-          <li><a href="/terms.html">Terms of Use</a></li>
-        </ul>
-        <li data-nav-role="apply-teacher" style="display:none"><a href="/apply-teacher.html">Apply for Teacher Access</a></li>
-        <li data-nav-role="teacher-dashboard" style="display:none"><a href="/teacher-dashboard.html">Teacher Dashboard</a></li>
-        <li data-nav-role="admin-dashboard" style="display:none"><a href="/admin-dashboard.html">Admin Dashboard</a></li>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div>© 2026 MXT Lab. Content aligned with the Papua New Guinea Grade 9–12 Agriculture curriculum.</div>
-      <div class="socials">
+        </a><p class="fd">A PNG-first learning and resource hub for Papua New Guinea. Explore subjects, build practical skills, and access useful resources for students and teachers.</p></div>
+<div class="footer-col"><h4>Explore</h4><ul><li><a href="/subjects.html">All subjects</a></li><li><a href="/topics.html">Agriculture learning area</a></li><li><a href="/resources.html">Study resources</a></li><li><a href="/quiz.html">Practice &amp; quizzes</a></li><li><a href="/downloads.html">Revision packs</a></li><li><a href="/glossary.html">Glossary</a></li><li><a href="/careers.html">Careers</a></li></ul></div>
+<div class="footer-col"><h4>For learners</h4><ul><li><a href="/subjects.html">Browse subjects</a></li><li><a href="/resources.html">Learning resources</a></li><li><a href="/quiz.html">Test your knowledge</a></li><li><a href="/downloads.html">Revision materials</a></li><li><a href="/careers.html">Career pathways</a></li></ul></div>
+<div class="footer-col"><h4>For educators</h4><ul><li><a href="/teacher-guides.html">Teacher guides</a></li><li><a href="/teacher-centre.html">Teacher centre</a></li><li><a href="/apply-teacher.html">Teacher access</a></li></ul></div>
+<div class="footer-col"><h4>MXT Lab</h4><ul><li><a href="/about.html">About us</a></li><li><a href="/contact.html">Contact</a></li></ul></div></div>
+<nav class="footer-legal" aria-label="Legal information"><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms of use</a></nav>
+<div class="footer-bottom"><div>© 2026 MXT Lab · PNG FIRST 🇵🇬 · Learning across subjects · Resources for students and teachers</div><div class="socials">
         <a class="soc" href="https://whatsapp.com/channel/0029VbCWBUbBA1ezAlkfJ928" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
         <a class="soc" href="https://www.facebook.com/profile.php?id=61576167391940" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
         <a class="soc" href="https://youtube.com/@mxtlab?si=pwye5W3cMl5h_ft5" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg></a>
         <a class="soc" href="https://vm.tiktok.com/ZS9YRsdqEWsQY-LfGx1/" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
         <a class="soc" href="https://www.instagram.com/mxtlabcreative?igsh=MXU3OTNueDZpYnBuag==" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
         <a class="soc" href="https://t.me/mxtcreativestudio" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
-      </div>
-    </div>
-  </div>
-</footer>
+      </div></div></div></footer>
 
 
 <button id="back-top" onclick="backToTop()">↑</button>
@@ -1757,7 +2036,7 @@ function setLogoColor(color){
   if(leaf2) leaf2.setAttribute('stroke', color);
   if(lab) lab.style.color = color;
   // Update favicon
-  const faviconSVG = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='${color}'/><text y='.9em' font-size='72' x='12'></text></svg>`;
+  const faviconSVG = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='${color}'/><path d='M25 76V24h12l13 20 13-20h12v52H62V46L50 64 38 46v30z' fill='white'/></svg>`;
   let link = document.querySelector("link[rel~='icon']");
   if(link) link.href = 'data:image/svg+xml,' + encodeURIComponent(faviconSVG);
 }
@@ -1870,12 +2149,27 @@ function closeSearch(){ document.getElementById('search-overlay').classList.remo
    ══════════════════════════════════════════ */
 const ham = document.getElementById('hamburger');
 const drawer = document.getElementById('mobile-drawer');
-ham.addEventListener('click',()=>{
-  ham.classList.toggle('open');
-  drawer.classList.toggle('open');
-  ham.setAttribute('aria-expanded', drawer.classList.contains('open'));
-});
-function closeDrawer(){ ham.classList.remove('open'); drawer.classList.remove('open'); ham.setAttribute('aria-expanded','false'); }
+if (ham && drawer) {
+  ham.addEventListener('click', () => {
+    ham.classList.toggle('open');
+    drawer.classList.toggle('open');
+    const isOpen = drawer.classList.contains('open');
+    ham.setAttribute('aria-expanded', String(isOpen));
+    drawer.setAttribute('aria-hidden', String(!isOpen));
+    drawer.inert = !isOpen;
+    document.body.classList.toggle('menu-open', isOpen);
+  });
+}
+function closeDrawer(){
+  if (!ham || !drawer) return;
+  ham.classList.remove('open');
+  drawer.classList.remove('open');
+  ham.setAttribute('aria-expanded', 'false');
+  drawer.setAttribute('aria-hidden', 'true');
+  drawer.inert = true;
+  document.body.classList.remove('menu-open');
+  if (document.activeElement && drawer.contains(document.activeElement)) ham.focus();
+}
 
 function filterCareers(strand, btn){
   document.querySelectorAll('#career-filter .cf-btn').forEach(b => b.classList.remove('active'));
@@ -1888,16 +2182,20 @@ function filterCareers(strand, btn){
 /* ══════════════════════════════════════════
    DARK MODE
    ══════════════════════════════════════════ */
-let dark=localStorage.getItem('mxt-theme')==='dark';
+let dark = false;
+try { dark = localStorage.getItem('mxt-theme') === 'dark'; } catch (_) { /* Storage can be disabled. */ }
 function applyTheme(){
   document.documentElement.setAttribute('data-theme',dark?'dark':'light');
-  document.getElementById('t-icon').textContent=dark?'':'';
-  document.getElementById('t-lbl').textContent=dark?'Light':'Dark';
-  localStorage.setItem('mxt-theme',dark?'dark':'light');
+  const themeIcon = document.getElementById('t-icon');
+  const themeLabel = document.getElementById('t-lbl');
+  if (themeIcon) themeIcon.textContent = '';
+  if (themeLabel) themeLabel.textContent = dark ? 'Light' : 'Dark';
+  try { localStorage.setItem('mxt-theme', dark ? 'dark' : 'light'); } catch (_) { /* Theme still applies for this page view. */ }
 }
 applyTheme();
-document.getElementById('theme-toggle').addEventListener('click',()=>{
-  dark=!dark;
+const themeToggle = document.getElementById('theme-toggle');
+if (themeToggle) themeToggle.addEventListener('click', () => {
+  dark = !dark;
   applyTheme();
 });
 
@@ -2001,12 +2299,20 @@ const _origNav = nav;
 /* ══════════════════════════════════════════
    PROGRESS TRACKING
    ══════════════════════════════════════════ */
-function getCompleted(){ try{ return JSON.parse(localStorage.getItem('mxt-completed')||'[]'); }catch(e){ return []; } }
+function getCompleted(){
+  try {
+    const value = JSON.parse(localStorage.getItem('mxt-completed') || '[]');
+    return Array.isArray(value) ? value.filter(id => typeof id === 'string') : [];
+  } catch (_) { return []; }
+}
 function isCompleted(id){ return getCompleted().includes(id); }
 function markComplete(id){
   if(!id) return;
   const c = getCompleted();
-  if(!c.includes(id)){ c.push(id); localStorage.setItem('mxt-completed',JSON.stringify(c)); }
+  if(!c.includes(id)){
+    c.push(id);
+    try { localStorage.setItem('mxt-completed', JSON.stringify(c)); } catch (_) { /* Keep progress available for this page view. */ }
+  }
   const btn = document.getElementById('complete-btn');
   if(btn){ btn.textContent='Completed'; btn.classList.add('done'); }
   // Update topic card if visible
@@ -2017,7 +2323,7 @@ function toggleComplete(id){
   const c = getCompleted();
   const idx = c.indexOf(id);
   if(idx===-1){ c.push(id); } else { c.splice(idx,1); }
-  localStorage.setItem('mxt-completed',JSON.stringify(c));
+  try { localStorage.setItem('mxt-completed', JSON.stringify(c)); } catch (_) { /* Progress remains in the current interaction only. */ }
   const btn = document.getElementById('complete-btn');
   const done = c.includes(id);
   if(btn){ btn.textContent=done?'Completed':'Mark as Complete'; btn.classList.toggle('done',done); }
@@ -2131,9 +2437,10 @@ nav('home');
 
 </script>
 
+<script defer src="/assets/js/site-health.js"></script>
 <script type="module" src="/assets/js/auth.js"></script>
 
 <!-- Adsterra Social Bar -->
-    <footer class="site-footer"><p>© 2026 Brendan Kirori. All rights reserved.</p></footer>
+
 </body>
 </html>

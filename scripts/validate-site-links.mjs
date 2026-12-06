@@ -76,10 +76,28 @@ const errors = [];
 let checkedReferences = 0;
 let checkedFragments = 0;
 
+function stripNonMarkupContent(source) {
+  return source
+    .replace(/(<script\b[^>]*>)[\s\S]*?(<\/script\s*>)/gi, '$1$2')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi, '');
+}
+
+const filteringFixture = stripNonMarkupContent(
+  "<script>const fakeMarkup = '<a href=\"/not-a-real-link\">';</script ><style>.fake { color: red; }</style >",
+);
+if (/<a\b/i.test(filteringFixture) || /<style\b/i.test(filteringFixture)) {
+  throw new Error('HTML validator must ignore markup-like strings in scripts and styles, including whitespace before closing brackets');
+}
+
+
 for (const htmlFile of htmlFiles) {
   const source = await readFile(path.join(ROOT, htmlFile), 'utf8');
-  const ids = new Set([...source.matchAll(/\bid\s*=\s*["']([^"']+)["']/gi)].map((match) => match[1]));
-  const tags = source.match(/<(?:a|script|link|img|source|video|audio|iframe)\b[^>]*>/gi) || [];
+  // Inline scripts often construct HTML fragments with string concatenation.
+  // Inspect script opening tags for src attributes, but do not mistake
+  // HTML-looking strings inside JavaScript or JSON-LD for rendered page links.
+  const markup = stripNonMarkupContent(source);
+  const ids = new Set([...markup.matchAll(/\bid\s*=\s*["']([^"']+)["']/gi)].map((match) => match[1]));
+  const tags = markup.match(/<(?:a|script|link|img|source|video|audio|iframe)\b[^>]*>/gi) || [];
 
   for (const tag of tags) {
     const tagName = (tag.match(/^<([a-z]+)/i) || [])[1]?.toLowerCase();
