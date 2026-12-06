@@ -1216,7 +1216,51 @@ footer.mxt-footer{background:#20231f;color:#d0c8b8;padding:54px 0 28px;margin-to
 }
 @media(max-width:760px){.mxt-footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.mxt-footer .footer-col a{overflow-wrap:anywhere}}
 @media(max-width:420px){.mxt-footer>.container{width:calc(100% - 32px)}.mxt-footer .footer-grid{column-gap:14px!important}.mxt-footer .footer-col a{font-size:.8rem}.mxt-footer .soc{width:38px;height:38px;flex-basis:38px}}
-</style></head>
+</style><style>
+
+/* Final QA correction: predictable desktop footer and right-anchored navigation drawer */
+.mxt-footer>.container{width:min(1180px,calc(100% - 64px));margin-inline:auto}
+.mxt-footer .footer-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:30px!important;align-items:start!important}
+.mxt-footer .footer-brand{grid-column:1/-1!important;display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;max-width:680px;margin:0 auto 8px!important;min-width:0}
+.mxt-footer .footer-brand .fd{max-width:58ch!important;margin:14px auto 0!important;text-align:center!important}
+.mxt-footer .footer-col{min-width:0;text-align:left!important}
+.mxt-footer .footer-col ul{align-items:flex-start}
+.mxt-footer .footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.mxt-footer .footer-bottom .socials{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.mobile-drawer{
+  position:fixed!important;inset:auto 0 0 auto!important;top:var(--nav-h,72px)!important;
+  right:0!important;left:auto!important;width:min(390px,100vw)!important;max-width:100vw!important;
+  height:auto!important;max-height:calc(100dvh - var(--nav-h,72px))!important;
+  box-sizing:border-box!important;overflow-y:auto!important;overflow-x:hidden!important;
+  padding:24px clamp(18px,4vw,28px) 32px!important;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;z-index:1200!important;
+  box-shadow:-18px 12px 36px rgba(0,0,0,.16);
+}
+.mobile-drawer .mob-links,.mobile-drawer .mob-footer{width:100%;min-width:0;box-sizing:border-box}
+.mobile-drawer .mob-links{padding:0;margin:0}
+.mobile-drawer .mob-footer{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:24px}
+.mobile-drawer .mob-footer>*{width:100%;max-width:100%;min-width:0;box-sizing:border-box;white-space:normal}
+.mobile-drawer .google-signin-btn svg{flex:0 0 16px}
+@media(max-width:980px){
+  .mxt-footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px 24px!important}
+  .mxt-footer .footer-brand{grid-column:1/-1!important}
+  .mxt-footer .footer-bottom{flex-direction:column!important;align-items:center!important;text-align:center!important;gap:18px!important}
+  .mxt-footer .footer-bottom>div:first-child{max-width:58ch;margin-inline:auto;text-align:center!important}
+  .mxt-footer .footer-bottom .socials{width:100%;justify-content:center!important}
+}
+@media(max-width:680px){
+  .mxt-footer>.container{width:calc(100% - 40px)}
+  .mxt-footer .footer-grid{column-gap:18px!important;row-gap:26px!important}
+  .mxt-footer .footer-col a{overflow-wrap:anywhere}
+}
+@media(max-width:420px){
+  .mxt-footer>.container{width:calc(100% - 32px)}
+  .mxt-footer .footer-grid{column-gap:14px!important}
+  .mobile-drawer{width:100vw!important}
+}
+
+</style>
+</head>
 <body>
 
 <canvas id="confetti-canvas"></canvas>
