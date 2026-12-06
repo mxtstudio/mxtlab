@@ -1260,6 +1260,54 @@ footer.mxt-footer{background:#20231f;color:#d0c8b8;padding:54px 0 28px;margin-to
 }
 
 </style>
+<style id="balanced-discovery-design">
+
+/* Balanced discovery: swipeable subject shelf, without turning the whole site into a carousel */
+#secondary-subjects .home-subject-grid{
+  display:grid!important;
+  grid-auto-flow:column!important;
+  grid-auto-columns:minmax(260px,calc((100% - 32px)/3))!important;
+  grid-template-columns:none!important;
+  grid-template-rows:1fr!important;
+  gap:16px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  padding:4px 2px 18px!important;
+  scroll-snap-type:x mandatory;
+  scroll-padding-inline:2px;
+  overscroll-behavior-inline:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  scrollbar-color:var(--green) var(--bg2);
+}
+#secondary-subjects .home-subject-card{
+  min-width:0!important;
+  min-height:220px!important;
+  grid-row:auto!important;
+  scroll-snap-align:start;
+}
+#secondary-subjects .home-subject-grid:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+#secondary-subjects .home-subject-card:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+#secondary-subjects .home-subjects-heading::after{
+  content:"Swipe or scroll horizontally to explore subjects →";
+  display:block;
+  flex:0 0 100%;
+  margin-top:-12px;
+  color:var(--ink2);
+  font-size:.78rem;
+}
+@media(max-width:900px){
+  #secondary-subjects .home-subject-grid{grid-auto-columns:minmax(245px,calc((100% - 16px)/2))!important}
+}
+@media(max-width:600px){
+  #secondary-subjects .home-subject-grid{grid-auto-columns:minmax(78%,300px)!important;gap:12px!important}
+  #secondary-subjects .home-subject-card{min-height:205px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #secondary-subjects .home-subject-grid{scroll-behavior:auto}
+}
+
+</style>
 </head>
 <body>
 
