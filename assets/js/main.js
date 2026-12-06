@@ -579,12 +579,30 @@ function closeSearch(){ document.getElementById('search-overlay').classList.remo
    ══════════════════════════════════════════ */
 const ham = document.getElementById('hamburger');
 const drawer = document.getElementById('mobile-drawer');
+function setDrawerOpen(open){
+  ham.classList.toggle('open', open);
+  drawer.classList.toggle('open', open);
+  ham.setAttribute('aria-expanded', String(open));
+  drawer.setAttribute('aria-hidden', String(!open));
+  drawer.toggleAttribute('inert', !open);
+  document.body.classList.toggle('menu-open', open);
+  if(open){
+    const firstLink = drawer.querySelector('a,button');
+    if(firstLink) firstLink.focus({preventScroll:true});
+  }else{
+    ham.focus({preventScroll:true});
+  }
+}
 ham.addEventListener('click',()=>{
-  ham.classList.toggle('open');
-  drawer.classList.toggle('open');
-  ham.setAttribute('aria-expanded', drawer.classList.contains('open'));
+  setDrawerOpen(!drawer.classList.contains('open'));
 });
-function closeDrawer(){ ham.classList.remove('open'); drawer.classList.remove('open'); ham.setAttribute('aria-expanded','false'); }
+function closeDrawer(){ setDrawerOpen(false); }
+document.addEventListener('keydown',event=>{
+  if(event.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
+});
+drawer.addEventListener('click',event=>{
+  if(event.target.closest('a')) closeDrawer();
+});
 
 function filterCareers(strand, btn){
   document.querySelectorAll('#career-filter .cf-btn').forEach(b => b.classList.remove('active'));
