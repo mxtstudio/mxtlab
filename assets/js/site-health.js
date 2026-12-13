@@ -2,8 +2,10 @@
  * MXT Lab lightweight site health and engagement telemetry.
  *
  * Sends aggregate Core Web Vitals and runtime-error counts to the existing
- * Google Analytics property. Does not collect form values, user identifiers,
- * full URLs, error messages, or query strings.
+ * Google Analytics property. These custom health events omit form values,
+ * user identifiers, URLs, query strings and raw error messages. Standard
+ * Google Analytics page-view collection is configured separately and may
+ * process page URLs and referrers as disclosed in the privacy notice.
  */
 (() => {
   'use strict';
