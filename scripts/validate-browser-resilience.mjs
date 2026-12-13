@@ -107,6 +107,10 @@ for (const [page, name] of [[subjects, 'subjects.html'], [subjectLearning, 'subj
 assert.match(telemetry, /G-57V6ZXCDK8/, 'Pages without the inline Google tag must initialise the existing GA4 property');
 assert.match(telemetry, /mxt_web_vital/, 'Site health monitor must emit web vital events');
 assert.match(telemetry, /mxt_runtime_health/, 'Site health monitor must emit aggregate runtime health');
+assert.match(privacy, /page URLs \(including query parameters where present\), page titles, referrer information/, 'Privacy notice must disclose standard Google Analytics URL and referrer collection');
+assert.match(telemetry, /custom health events omit form values/, 'Custom health telemetry must document its narrower data collection');
+assert.doesNotMatch(telemetry, /\n\s*trackCurrentPage\(\);\s*\n\}\)\(\);/, 'Initial page view must not be double-counted by the custom SPA event');
+
 assert.match(uptime, /\/api\/student\/progress/, 'Scheduled uptime checks must exercise the same-origin student API proxy');
 assert.match(uptime, /status.*401|!=.*401/, 'Scheduled API check must verify unauthenticated requests are rejected');
 assert.match(privacy, /page-loading and interaction timings, and aggregate technical error counts/, 'Privacy notice must disclose site-health analytics');
