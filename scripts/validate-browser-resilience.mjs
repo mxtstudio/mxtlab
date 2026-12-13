@@ -114,7 +114,7 @@ assert.doesNotMatch(telemetry, /\n\s*trackCurrentPage\(\);\s*\n\}\)\(\);/, 'Init
 assert.match(uptime, /\/api\/student\/progress/, 'Scheduled uptime checks must exercise the same-origin student API proxy');
 assert.match(uptime, /status.*401|!=.*401/, 'Scheduled API check must verify unauthenticated requests are rejected');
 assert.match(privacy, /page-loading and interaction timings/, 'Privacy notice must disclose site-health analytics');
-assert.match(privacy, /student scores or raw browser error messages/, 'Privacy notice must state which sensitive learning/error content is excluded from custom telemetry');
+assert.match(privacy, /student scores, URLs, query strings or raw browser error messages/, 'Privacy notice must state which sensitive learning/error content is excluded from custom telemetry');
 assert.doesNotMatch(telemetry, /error\.message|location\.href|input\.value/, 'Telemetry must not transmit error text, full URLs, or form values');
 assert.match(shared, /function initLessonReadingExperience\(\)/, 'Shared browser bundle must initialise the lesson reading experience');
 assert.match(shared, /lesson-reading-progress/, 'Lesson pages must receive a reading-progress indicator');
