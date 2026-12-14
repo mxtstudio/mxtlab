@@ -28,3 +28,32 @@ jobs:
 
       - name: Check www redirect
         run: curl --fail --silent --show-error --location --max-redirs 5 --output /dev/null https://www.mxtlab.online/
+
+      - name: Verify authenticated API proxy is reachable and protected
+        shell: bash
+        run: |
+          set -euo pipefail
+          status="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' --max-time 20 https://mxtlab.online/api/student/progress)"
+          if [[ "$status" != "401" ]]; then
+            echo "Expected unauthenticated API request to return 401; received $status"
+            exit 1
+          fi
+
+      - name: Check public learning routes and critical assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          for path in \
+            /subjects.html \
+            /subject-learning.html \
+            /teacher-guides.html \
+            /teacher-centre.html \
+            /topics.html \
+            /quiz.html \
+            /downloads.html \
+            /assets/css/style.css \
+            /assets/js/main.js \
+            /assets/js/site-health.js; do
+            echo "Checking https://mxtlab.online$path"
+            curl --fail --silent --show-error --location --max-redirs 5 --max-time 20 --output /dev/null "https://mxtlab.online$path"
+          done
