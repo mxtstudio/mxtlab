@@ -22,6 +22,8 @@ INSERT INTO public.profiles (id, role, school_id, department_id) VALUES
    '11111111-1111-4111-8111-111111111111', NULL),
   ('88888888-8888-4888-8888-888888888888', 'admin',
    '11111111-1111-4111-8111-111111111111', NULL),
+  ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'teacher',
+   '11111111-1111-4111-8111-111111111111', '33333333-3333-4333-8333-333333333333'),
   ('99999999-9999-4999-8999-999999999991', 'student',
    '11111111-1111-4111-8111-111111111111', NULL),
   ('99999999-9999-4999-8999-999999999992', 'student',
@@ -33,7 +35,9 @@ INSERT INTO public.department_roles (department_id, profile_id, role) VALUES
   ('33333333-3333-4333-8333-333333333333',
    '55555555-5555-4555-8555-555555555555', 'teacher'),
   ('33333333-3333-4333-8333-333333333333',
-   '66666666-6666-4666-8666-666666666666', 'teacher');
+   '66666666-6666-4666-8666-666666666666', 'teacher'),
+  ('33333333-3333-4333-8333-333333333333',
+   'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'hod');
 
 SET LOCAL ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub', '44444444-4444-4444-8444-444444444444', true);
@@ -196,6 +200,18 @@ BEGIN
   IF v_count <> 0 THEN RAISE EXCEPTION 'ADMIN_WITHOUT_MEMBERSHIP_READ_BEHAVIOR'; END IF;
 END;
 $admin$;
+
+-- A HOD with a matching teacher profile and explicit HOD membership is also authorized.
+SELECT set_config('request.jwt.claim.sub', 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', true);
+DO $hod$
+DECLARE v_count integer;
+BEGIN
+  SELECT count(*) INTO v_count FROM public.attendance_records;
+  IF v_count <> 1 THEN RAISE EXCEPTION 'HOD_CANNOT_READ_DEPARTMENT_ATTENDANCE'; END IF;
+  SELECT count(*) INTO v_count FROM public.behavior_notes;
+  IF v_count <> 1 THEN RAISE EXCEPTION 'HOD_CANNOT_READ_DEPARTMENT_BEHAVIOR'; END IF;
+END;
+$hod$;
 
 RESET ROLE;
 ROLLBACK;
