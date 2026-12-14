@@ -2,7 +2,7 @@
 -- This migration is forward-only. It does not rewrite existing student or teacher records.
 
 CREATE SCHEMA IF NOT EXISTS mxt_private;
-REVOKE ALL ON SCHEMA mxt_private FROM PUBLIC, anon;
+REVOKE ALL ON SCHEMA mxt_private FROM PUBLIC, anon, authenticated;
 GRANT USAGE ON SCHEMA mxt_private TO authenticated;
 
 CREATE OR REPLACE FUNCTION mxt_private.can_access_department_student_record(
@@ -60,7 +60,9 @@ END;
 $function$;
 
 REVOKE ALL ON FUNCTION mxt_private.prevent_attendance_recorder_change()
-  FROM PUBLIC, anon, authenticated;
+  FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION mxt_private.prevent_attendance_recorder_change()
+  TO authenticated;
 
 DROP TRIGGER IF EXISTS attendance_recorder_attribution_immutable
   ON public.attendance_records;
