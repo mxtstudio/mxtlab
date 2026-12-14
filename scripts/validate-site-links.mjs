@@ -92,6 +92,9 @@ if (/<a\b/i.test(filteringFixture) || /<style\b/i.test(filteringFixture)) {
 
 for (const htmlFile of htmlFiles) {
   const source = await readFile(path.join(ROOT, htmlFile), 'utf8');
+  if (source.includes('Brendan Kirori')) {
+    errors.push(htmlFile + ': personal attribution must not appear in public page source');
+  }
   // Inline scripts often construct HTML fragments with string concatenation.
   // Inspect script opening tags for src attributes, but do not mistake
   // HTML-looking strings inside JavaScript or JSON-LD for rendered page links.
