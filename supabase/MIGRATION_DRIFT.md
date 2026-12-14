@@ -23,7 +23,14 @@ The live database is operating with the current schema. This is a source-control
 - Client roles no longer have TRUNCATE/REFERENCES/TRIGGER privileges. Anonymous users are read-only on the public lesson/store catalogue; unused anonymous completion and internal curriculum/token/rate-limit tables are no longer directly exposed.
 - Future public-schema tables, sequences and functions created by `postgres` no longer inherit client grants by default. New migrations must explicitly grant only the required access.
 
-## Pending migration (not applied to production)\n\n- `20261215120000_harden_attendance_behavior_school_boundaries.sql` tightens attendance and behaviour record access by checking the actor's school, active department membership, student school, and recorder identity. It also prevents client-side reassignment of attendance recorder attribution.\n- The migration is recorded separately as pending and is not included in the live applied-migration ledger.\n- A disposable PostgreSQL 17 CI fixture and rollback-only regression script exercise valid same-school access, cross-school rejection, membership checks, recorder spoofing, update boundaries, and mismatched-school teacher denial.\n- Production application remains blocked until the migration tests pass and a safe database validation route is established.\n\n## Historical migration SQL still missing
+## Pending migration (not applied to production)
+
+- `20261215120000_harden_attendance_behavior_school_boundaries.sql` tightens attendance and behaviour record access by checking the actor's school, active department membership, student school, and recorder identity. It also prevents client-side reassignment of attendance recorder attribution.
+- The migration is recorded separately as pending and is not included in the live applied-migration ledger.
+- A disposable PostgreSQL 17 CI fixture and rollback-only regression script exercise valid same-school access, cross-school rejection, membership checks, recorder spoofing, update boundaries, and mismatched-school teacher denial.
+- Production application remains blocked until the migration tests pass and a safe database validation route is established.
+
+## Historical migration SQL still missing
 
 - `20260703165739_init_profiles_and_lesson_progress_v2.sql`
 - `20260703165911_harden_helper_functions_and_search_path.sql`
