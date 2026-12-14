@@ -84,6 +84,13 @@ BEGIN
     IF SQLSTATE <> '42501' THEN RAISE; END IF;
   END;
 
+  -- Same-department staff can correct attendance fields without changing recorder attribution.
+  UPDATE public.attendance_records
+     SET status = 'late'
+   WHERE student_id = '99999999-9999-4999-8999-999999999991'
+     AND record_date = DATE '2099-01-01';
+  IF NOT FOUND THEN RAISE EXCEPTION 'VALID_ATTENDANCE_UPDATE_WAS_NOT_ALLOWED'; END IF;
+
   -- Existing attendance can be corrected, but its recorder cannot be reassigned.
   BEGIN
     UPDATE public.attendance_records
