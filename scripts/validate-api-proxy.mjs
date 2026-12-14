@@ -7,7 +7,7 @@ const apiRewrites = (config.rewrites || []).filter((rewrite) => rewrite.source =
 assert.equal(apiRewrites.length, 1, 'Expected exactly one same-path API proxy rule');
 assert.equal(
   apiRewrites[0].destination,
-  'https://www.mxtlab.online/api/:path*',
+  'https://mxtlab-8e22.vercel.app/api/:path*',
   'API proxy must target the verified Next.js custom domain and preserve the API path',
 );
 assert.equal(
