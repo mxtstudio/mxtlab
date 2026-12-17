@@ -543,65 +543,84 @@ function buildSearchIndex(){
 }
 const SEARCH_INDEX = buildSearchIndex();
 
-document.getElementById('search-input').addEventListener('input', function(){
-  const q = this.value.toLowerCase().trim();
-  const results = q.length < 2
-    ? SEARCH_INDEX.slice(0,5)
-    : SEARCH_INDEX.filter(i=>i.title.toLowerCase().includes(q));
-  const el = document.getElementById('s-results');
-  if(!results.length){ el.innerHTML='<div style="padding:14px 16px;font-size:.84rem;color:var(--ink3)">No results found.</div>'; return; }
-  el.innerHTML = results.map(r=>`
-    <div class="sri" onclick="window.location='/lessons/${r.id}.html';closeSearch()">
-      <div class="sri-ic">${r.icon}</div>
-      <div><div class="sri-t">${r.title}</div><div class="sri-m">Grade ${r.grade} · ${r.meta.split('·')[1]||''}</div></div>
-    </div>
+const searchInput = document.getElementById('search-input');
+const searchResults = document.getElementById('s-results');
+const searchOverlay = document.getElementById('search-overlay');
+const searchTrigger = document.getElementById('search-trigger');
+const searchClose = document.getElementById('search-close');
+
+function renderSearchResults(items, showStrand = false) {
+  if (!searchResults) return;
+  if (!items.length) {
+    searchResults.textContent = 'No results found.';
+    return;
+  }
+  searchResults.innerHTML = items.map(item => `
+    <a class="sri" href="/lessons/${encodeURIComponent(item.id)}.html">
+      <div class="sri-ic">${item.icon || ''}</div>
+      <div><div class="sri-t">${item.title}</div><div class="sri-m">Grade ${item.grade}${showStrand ? ' · ' + (item.meta.split('·')[1] || '') : ''}</div></div>
+    </a>
   `).join('');
-});
+}
 
-// Populate default results
-document.getElementById('s-results').innerHTML = SEARCH_INDEX.slice(0,5).map(r=>`
-  <div class="sri" onclick="window.location='/lessons/${r.id}.html';closeSearch()">
-    <div class="sri-ic">${r.icon}</div>
-    <div><div class="sri-t">${r.title}</div><div class="sri-m">Grade ${r.grade}</div></div>
-  </div>
-`).join('');
-
-document.getElementById('search-trigger').addEventListener('click',()=>{
-  document.getElementById('search-overlay').classList.add('open');
-  setTimeout(()=>document.getElementById('search-input').focus(),100);
-});
-document.getElementById('search-close').addEventListener('click',closeSearch);
-document.getElementById('search-overlay').addEventListener('click',e=>{ if(e.target.id==='search-overlay') closeSearch(); });
-function closeSearch(){ document.getElementById('search-overlay').classList.remove('open'); }
+if (searchInput && searchResults) {
+  renderSearchResults(SEARCH_INDEX.slice(0, 5));
+  searchInput.addEventListener('input', function () {
+    const query = this.value.toLowerCase().trim();
+    const results = query.length < 2
+      ? SEARCH_INDEX.slice(0, 5)
+      : SEARCH_INDEX.filter(item => item.title.toLowerCase().includes(query));
+    renderSearchResults(results, query.length >= 2);
+  });
+}
+if (searchTrigger && searchOverlay) {
+  searchTrigger.addEventListener('click', () => {
+    searchOverlay.classList.add('open');
+    if (searchInput) setTimeout(() => searchInput.focus(), 100);
+  });
+}
+if (searchClose) searchClose.addEventListener('click', closeSearch);
+if (searchOverlay) {
+  searchOverlay.addEventListener('click', event => {
+    if (event.target === searchOverlay) closeSearch();
+  });
+}
+function closeSearch() {
+  if (searchOverlay) searchOverlay.classList.remove('open');
+}
 
 /* ══════════════════════════════════════════
    MOBILE MENU
    ══════════════════════════════════════════ */
 const ham = document.getElementById('hamburger');
 const drawer = document.getElementById('mobile-drawer');
-function setDrawerOpen(open){
+function setDrawerOpen(open) {
+  if (!ham || !drawer) return;
   ham.classList.toggle('open', open);
   drawer.classList.toggle('open', open);
   ham.setAttribute('aria-expanded', String(open));
   drawer.setAttribute('aria-hidden', String(!open));
   drawer.toggleAttribute('inert', !open);
   document.body.classList.toggle('menu-open', open);
-  if(open){
+  if (open) {
     const firstLink = drawer.querySelector('a,button');
-    if(firstLink) firstLink.focus({preventScroll:true});
-  }else{
-    ham.focus({preventScroll:true});
+    if (firstLink) firstLink.focus({ preventScroll: true });
+  } else {
+    ham.focus({ preventScroll: true });
   }
 }
-ham.addEventListener('click',()=>{
-  setDrawerOpen(!drawer.classList.contains('open'));
-});
-function closeDrawer(){ setDrawerOpen(false); }
-document.addEventListener('keydown',event=>{
-  if(event.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
-});
-drawer.addEventListener('click',event=>{
-  if(event.target.closest('a')) closeDrawer();
+if (ham && drawer) {
+  ham.addEventListener('click', () => setDrawerOpen(!drawer.classList.contains('open')));
+  drawer.addEventListener('click', event => {
+    if (event.target.closest('a')) setDrawerOpen(false);
+  });
+}
+function closeDrawer() { setDrawerOpen(false); }
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    closeSearch();
+    if (drawer && drawer.classList.contains('open')) closeDrawer();
+  }
 });
 
 function filterCareers(strand, btn){
@@ -635,16 +654,21 @@ if (themeToggle) themeToggle.addEventListener('click', () => {
 /* ══════════════════════════════════════════
    SCROLL
    ══════════════════════════════════════════ */
-window.addEventListener('scroll',()=>{
-  document.getElementById('navbar').classList.toggle('scrolled',scrollY>20);
-  document.getElementById('back-top').classList.toggle('visible',scrollY>300);
-});
+window.addEventListener('scroll', () => {
+  const navbar = document.getElementById('navbar');
+  const backTop = document.getElementById('back-top');
+  if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 20);
+  if (backTop) backTop.classList.toggle('visible', window.scrollY > 300);
+}, { passive: true });
 
 /* ══════════════════════════════════════════
    MISC
    ══════════════════════════════════════════ */
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeSearch(); closeDrawer(); } });
-document.getElementById('announce-close').addEventListener('click',()=>document.getElementById('announce-bar').style.display='none');
+const announceClose = document.getElementById('announce-close');
+if (announceClose) announceClose.addEventListener('click', () => {
+  const announceBar = document.getElementById('announce-bar');
+  if (announceBar) announceBar.hidden = true;
+});
 
 // Navbar glass effect on scroll
 (function(){
@@ -655,12 +679,15 @@ document.getElementById('announce-close').addEventListener('click',()=>document.
   onScroll();
 })();
 
-function toast(ic,msg){
-  document.getElementById('t-ic2').textContent=ic;
-  document.getElementById('t-msg2').textContent=msg;
-  const t=document.getElementById('toast');
-  t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),3200);
+function toast(ic, msg) {
+  const icon = document.getElementById('t-ic2');
+  const message = document.getElementById('t-msg2');
+  const toastEl = document.getElementById('toast');
+  if (icon) icon.textContent = ic;
+  if (message) message.textContent = msg;
+  if (!toastEl) return;
+  toastEl.classList.add('show');
+  setTimeout(() => toastEl.classList.remove('show'), 3200);
 }
 
 async function submitForm(){

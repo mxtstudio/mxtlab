@@ -81,6 +81,65 @@
       });
     }
 
+    // Public pages share one navigation structure. Keep the staff workspace
+    // isolated from public navigation and never duplicate IDs for role links.
+    if (!/\/teacher-os\.html$/i.test(window.location.pathname)) {
+      const publicLinks = [
+        ['/', 'Home'],
+        ['/subjects.html', 'Subjects'],
+        ['/resources.html', 'Study Resources'],
+        ['/quiz.html', 'Practice & Quizzes'],
+        ['/teacher-guides.html', 'Teacher Guides'],
+        ['/teacher-centre.html', 'For Teachers'],
+        ['/about.html', 'About']
+      ];
+      const roleLinks = [
+        ['apply-teacher', '/apply-teacher.html', 'Apply for Teacher Access'],
+        ['teacher-dashboard', '/teacher-dashboard.html', 'Teacher Workspace'],
+        ['admin-dashboard', '/admin-dashboard.html', 'Admin Dashboard']
+      ];
+      const buildLinkList = (list, mobile = false) => {
+        if (!list) return;
+        const fragment = document.createDocumentFragment();
+        publicLinks.forEach(([href, label]) => {
+          const item = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = href;
+          link.textContent = label;
+          if (window.location.pathname === href ||
+              (href === '/' && window.location.pathname === '/index.html')) {
+            link.setAttribute('aria-current', 'page');
+          }
+          item.appendChild(link);
+          fragment.appendChild(item);
+        });
+        roleLinks.forEach(([role, href, label]) => {
+          const item = document.createElement('li');
+          item.dataset.navRole = role;
+          item.style.display = 'none';
+          const link = document.createElement('a');
+          link.href = href;
+          link.textContent = label;
+          item.appendChild(link);
+          fragment.appendChild(item);
+        });
+        list.replaceChildren(fragment);
+        list.setAttribute('aria-label', mobile ? 'Mobile site links' : 'Main site links');
+      };
+      // Remove legacy role placeholders that were incorrectly placed beside a UL.
+      document.querySelectorAll('#navbar > .nav-wrap > li[data-nav-role], #mobile-drawer > li[data-nav-role]')
+        .forEach(item => item.remove());
+      buildLinkList(document.querySelector('#navbar .nav-links'));
+      buildLinkList(document.querySelector('#mobile-drawer .mob-links'), true);
+      const navBadge = document.querySelector('#navbar .nav-badge');
+      if (navBadge) navBadge.textContent = 'PNG Education';
+      const explore = document.querySelector('#navbar .btn-nav-cta');
+      if (explore) {
+        explore.href = '/subjects.html';
+        explore.textContent = 'Explore Subjects →';
+      }
+    }
+
     // The homepage's mobile primary action should lead to subject discovery,
     // not send every learner into the Agriculture topic browser.
     const mobileExplore = [...document.querySelectorAll('#mobile-drawer .mob-footer button')]
