@@ -4,14 +4,11 @@
     <meta name="author" content="MXT Lab" >
     <meta name="copyright" content="© 2026 MXT Lab. All rights reserved." >
     <meta name="owner" content="MXT Lab" >
-  <script>if(localStorage.getItem('mxt-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-57V6ZXCDK8"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-57V6ZXCDK8');</script>
+  <script>try{if(window.localStorage.getItem('mxt-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(_){}</script>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="MXT Lab Teacher OS — plan, submit, and review lesson plans across Science department subjects."/>
-  <meta name="robots" content="noindex, follow"/>
+  <meta name="description" content="Secure MXT Lab teacher workspace for authorised staff to manage lesson plans and department teaching workflows."/>
+  <meta name="robots" content="noindex,nofollow"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
   <title>Teacher OS — MXT Lab</title>
   <link rel="canonical" href="https://mxtlab.online/teacher-os.html"/>
@@ -92,7 +89,7 @@
 
   <div id="grain" aria-hidden="true"></div>
 
-  <nav id="navbar" aria-label="Main navigation">
+  <nav id="navbar" data-nav-scope="private" aria-label="Main navigation">
     <div class="nav-wrap">
       <a class="nav-logo" href="/">
         <svg class="logo-mark" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -118,9 +115,29 @@
           <img id="profile-avatar" alt="">
           <span id="profile-name"></span>
         </div>
+      
+        <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
       </div>
     </div>
   </nav>
+  <div id="mobile-drawer" class="mobile-drawer" role="navigation" aria-label="Mobile navigation" aria-hidden="true" inert>
+    <ul class="mob-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/teacher-centre.html">Teacher Centre</a></li>
+      <li><a href="/topics.html">Agriculture Topics</a></li>
+      <li><a href="/dashboard.html">My Dashboard</a></li>
+    </ul>
+    <div class="mob-footer">
+      <a href="/dashboard.html" id="mob-dashboard-link" class="btn-full" style="display:none">My Dashboard</a>
+      <button id="google-signin-mobile" class="btn-full google-signin-btn" data-auth-redirect="/teacher-os.html">Sign in with Google</button>
+      <div id="profile-badge-mobile" class="profile-badge">
+        <img id="profile-avatar-mobile" alt="">
+        <span id="profile-name-mobile"></span>
+      </div>
+      <button id="mob-signout" class="btn-full" style="display:none">Sign out</button>
+    </div>
+  </div>
+
 
   <main id="main">
     <div class="tos-wrap">
