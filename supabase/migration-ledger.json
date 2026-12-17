@@ -1,6 +1,6 @@
 {
   "project_id": "mqiwckclyohjdhjaoaor",
-  "captured_at": "2026-12-15",
+  "captured_at": "2026-12-17",
   "applied_migrations": [
     {
       "version": "20260703165739",
@@ -446,7 +446,7 @@
   "pending_migrations": [
     {
       "version": "20261215120000",
-      "name": "harden_attendance_behavior_school_boundaries"
+      "name": "harden_school_department_authorization_boundaries"
     }
   ]
 }

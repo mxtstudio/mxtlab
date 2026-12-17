@@ -3,7 +3,7 @@
 ## Live project snapshot
 
 - Project: `MXTLAB PROJECT`
-- Snapshot date: 15 December 2026
+- Snapshot date: 17 December 2026
 - Applied migrations in the live ledger: **110**
 - Active migration files: **23** (22 applied sources and 1 pending security migration)
 - Historical migration SQL files still missing from the repository: **88**
@@ -25,9 +25,10 @@ The live database is operating with the current schema. This is a source-control
 
 ## Pending migration (not applied to production)
 
-- `20261215120000_harden_attendance_behavior_school_boundaries.sql` tightens attendance and behaviour record access by checking the actor's school, active department membership, student school, and recorder identity. It also prevents client-side reassignment of attendance recorder attribution.
+- `20261215120000_harden_school_department_authorization_boundaries.sql` tightens attendance and behaviour record access by checking the actor's school, active department membership, student school, and recorder identity. It also prevents client-side reassignment of attendance recorder attribution.
 - The migration is recorded separately as pending and is not included in the live applied-migration ledger.
-- A disposable PostgreSQL 17 CI fixture and rollback-only regression script exercise valid same-school access, cross-school rejection, membership checks, recorder spoofing, update boundaries, and mismatched-school teacher denial.
+- It also hardens every review_lesson_plan overload and review_sap so HOD authority requires an active department, matching teacher profile school, matching profile department, and explicit HOD membership. SAP rows must match their department school.
+- A disposable PostgreSQL 17 CI fixture and rollback-only regression script exercise valid same-school access, cross-school rejection, membership checks, recorder spoofing, update boundaries, mismatched-school HOD denial, SAP school consistency, and all legacy review overloads.
 - Production application remains blocked until the migration tests pass and a safe database validation route is established.
 
 ## Historical migration SQL still missing

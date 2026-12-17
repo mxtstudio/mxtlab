@@ -35,9 +35,24 @@ INSERT INTO public.department_roles (department_id, profile_id, role) VALUES
   ('33333333-3333-4333-8333-333333333333',
    '55555555-5555-4555-8555-555555555555', 'teacher'),
   ('33333333-3333-4333-8333-333333333333',
-   '66666666-6666-4666-8666-666666666666', 'teacher'),
+   '66666666-6666-4666-8666-666666666666', 'hod'),
   ('33333333-3333-4333-8333-333333333333',
    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'hod');
+
+-- Synthetic review records include a HOD membership whose profile school is wrong.
+INSERT INTO public.lesson_plans (id, teacher_id, department_id, status) VALUES
+  ('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1', '44444444-4444-4444-8444-444444444444', '33333333-3333-4333-8333-333333333333', 'SUBMITTED'),
+  ('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb2', '44444444-4444-4444-8444-444444444444', '33333333-3333-4333-8333-333333333333', 'SUBMITTED'),
+  ('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb3', '44444444-4444-4444-8444-444444444444', '33333333-3333-4333-8333-333333333333', 'SUBMITTED'),
+  ('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb4', '44444444-4444-4444-8444-444444444444', '33333333-3333-4333-8333-333333333333', 'SUBMITTED'),
+  ('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb5', '44444444-4444-4444-8444-444444444444', '33333333-3333-4333-8333-333333333333', 'SUBMITTED'),
+  ('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb6', '44444444-4444-4444-8444-444444444444', '33333333-3333-4333-8333-333333333333', 'SUBMITTED'),
+  ('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb7', '44444444-4444-4444-8444-444444444444', '33333333-3333-4333-8333-333333333333', 'SUBMITTED');
+
+INSERT INTO public.saps (id, teacher_id, department_id, school_id, status) VALUES
+  ('cccccccc-cccc-4ccc-8ccc-ccccccccccc1', '44444444-4444-4444-8444-444444444444', '33333333-3333-4333-8333-333333333333', '11111111-1111-4111-8111-111111111111', 'submitted'),
+  ('cccccccc-cccc-4ccc-8ccc-ccccccccccc2', '44444444-4444-4444-8444-444444444444', '33333333-3333-4333-8333-333333333333', '11111111-1111-4111-8111-111111111111', 'submitted'),
+  ('cccccccc-cccc-4ccc-8ccc-ccccccccccc3', '44444444-4444-4444-8444-444444444444', '33333333-3333-4333-8333-333333333333', '22222222-2222-4222-8222-222222222222', 'submitted');
 
 SET LOCAL ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub', '44444444-4444-4444-8444-444444444444', true);
@@ -210,10 +225,97 @@ BEGIN
   IF v_count <> 1 THEN RAISE EXCEPTION 'HOD_CANNOT_READ_DEPARTMENT_ATTENDANCE'; END IF;
   SELECT count(*) INTO v_count FROM public.behavior_notes;
   IF v_count <> 1 THEN RAISE EXCEPTION 'HOD_CANNOT_READ_DEPARTMENT_BEHAVIOR'; END IF;
+
 END;
 $hod$;
+
+-- A HOD membership cannot override a mismatched profile school or department.
+SELECT set_config('request.jwt.claim.sub', '66666666-6666-4666-8666-666666666666', true);
+DO $review_denials$
+BEGIN
+  BEGIN
+    PERFORM public.review_lesson_plan(
+      'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1'::uuid, 'APPROVED'::text, 'denial test'
+    );
+    RAISE EXCEPTION 'CROSS_SCHOOL_HOD_TEXT_REVIEW_WAS_NOT_REJECTED';
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLSTATE = 'P0001' AND SQLERRM = 'CROSS_SCHOOL_HOD_TEXT_REVIEW_WAS_NOT_REJECTED' THEN RAISE; END IF;
+    IF SQLSTATE <> '42501' THEN RAISE; END IF;
+  END;
+
+  BEGIN
+    PERFORM public.review_lesson_plan(
+      'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb3'::uuid,
+      'APPROVED'::public.lesson_plan_status, 'denial test'
+    );
+    RAISE EXCEPTION 'CROSS_SCHOOL_HOD_ENUM_REVIEW_WAS_NOT_REJECTED';
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLSTATE = 'P0001' AND SQLERRM = 'CROSS_SCHOOL_HOD_ENUM_REVIEW_WAS_NOT_REJECTED' THEN RAISE; END IF;
+    IF SQLSTATE <> '42501' THEN RAISE; END IF;
+  END;
+
+  BEGIN
+    PERFORM public.review_lesson_plan(
+      'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb5'::uuid, true, 'denial test'
+    );
+    RAISE EXCEPTION 'CROSS_SCHOOL_HOD_BOOLEAN_REVIEW_WAS_NOT_REJECTED';
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLSTATE = 'P0001' AND SQLERRM = 'CROSS_SCHOOL_HOD_BOOLEAN_REVIEW_WAS_NOT_REJECTED' THEN RAISE; END IF;
+    IF SQLSTATE <> '42501' THEN RAISE; END IF;
+  END;
+
+  BEGIN
+    PERFORM public.review_sap('cccccccc-cccc-4ccc-8ccc-ccccccccccc1'::uuid, true);
+    RAISE EXCEPTION 'CROSS_SCHOOL_HOD_SAP_REVIEW_WAS_NOT_REJECTED';
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLSTATE = 'P0001' AND SQLERRM = 'CROSS_SCHOOL_HOD_SAP_REVIEW_WAS_NOT_REJECTED' THEN RAISE; END IF;
+    IF SQLSTATE <> '42501' THEN RAISE; END IF;
+  END;
+END;
+$review_denials$;
+
+-- A properly assigned HOD retains the existing review workflow.
+SELECT set_config('request.jwt.claim.sub', 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', true);
+DO $sap_school_denial$
+BEGIN
+  BEGIN
+    PERFORM public.review_sap('cccccccc-cccc-4ccc-8ccc-ccccccccccc3'::uuid, true);
+    RAISE EXCEPTION 'MISMATCHED_SAP_SCHOOL_WAS_NOT_REJECTED';
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLSTATE = 'P0001' AND SQLERRM = 'MISMATCHED_SAP_SCHOOL_WAS_NOT_REJECTED' THEN RAISE; END IF;
+    IF SQLSTATE <> '42501' THEN RAISE; END IF;
+  END;
+END;
+$sap_school_denial$;
+SELECT public.review_lesson_plan(
+  'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb2'::uuid, 'APPROVED'::text, 'valid HOD'
+);
+SELECT public.review_lesson_plan(
+  'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb4'::uuid,
+  'APPROVED'::public.lesson_plan_status, 'valid HOD'
+);
+SELECT public.review_lesson_plan(
+  'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb6'::uuid, true, 'valid HOD'
+);
+SELECT public.review_sap('cccccccc-cccc-4ccc-8ccc-ccccccccccc2'::uuid, true);
+
+DO $review_success$
+DECLARE v_count integer;
+BEGIN
+  SELECT count(*) INTO v_count FROM public.lesson_plans WHERE status = 'APPROVED';
+  IF v_count <> 3 THEN RAISE EXCEPTION 'VALID_HOD_REVIEW_OVERLOADS_FAILED: %', v_count; END IF;
+  SELECT count(*) INTO v_count FROM public.saps WHERE status = 'approved';
+  IF v_count <> 1 THEN RAISE EXCEPTION 'VALID_HOD_SAP_REVIEW_FAILED: %', v_count; END IF;
+END;
+$review_success$;
+
+-- The existing administrator path remains available on the legacy text overload.
+SELECT set_config('request.jwt.claim.sub', '88888888-8888-4888-8888-888888888888', true);
+SELECT public.review_lesson_plan(
+  'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb7'::uuid, 'APPROVED'::text, 'valid admin'
+);
 
 RESET ROLE;
 ROLLBACK;
 
-SELECT 'Attendance and behaviour school, department, membership, recorder and update-boundary tests passed; all test data rolled back.' AS result;
+SELECT 'Attendance, behaviour, HOD review, school-boundary, recorder and update-boundary tests passed; all test data rolled back.' AS result;

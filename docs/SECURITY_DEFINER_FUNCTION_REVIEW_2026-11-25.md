@@ -88,3 +88,17 @@ Leaked-password protection should be enabled after reviewing its authentication 
 
 - Added `admin_assign_teacher_to_department`, a SECURITY DEFINER RPC that requires an administrator and only assigns an existing teacher profile. It may align the selected teacher's school to the chosen department and appoint the HOD; anon EXECUTE is revoked.
 - Department assignment now rejects student-to-teacher promotion, restricts HODs to assigning approved teachers in their own school, and preserves the teacher role when a department membership is removed.
+
+
+## Live recheck — 2026-12-17
+
+A read-only recheck of the active Supabase project confirmed:
+
+- attendance_records and behavior_notes remain empty; the earlier authorization finding concerns future writes, not evidence of a student-record disclosure.
+- Their existing policies only compared the record department to the caller profile department. They did not independently require an active department, matching actor/student school, an approved teacher membership, or recorded_by = auth.uid().
+- The exposed review_sap function and all three review_lesson_plan overloads used department HOD membership or department-head identity without consistently checking the actor profile's role, school, and active department. The live membership snapshot contains one school-mismatched non-HOD teacher membership and no school-mismatched HOD membership. This is a boundary-hardening issue; the snapshot did not show a mismatched HOD currently exercising review access.
+- The pending forward-only migration now applies one shared non-exposed HOD predicate to every review overload, checks the SAP row school against its active department, and adds regression coverage for cross-school HOD denial while preserving valid HOD and administrator workflows.
+- Security Advisor reports 27 authenticated-executable SECURITY DEFINER signatures, 51 authenticated-visible public tables in the GraphQL schema, three anon-visible public tables, and leaked-password protection disabled. These are review signals, not proof that every object is exploitable: RLS and per-function authorization remain relevant. No broad revocation of authenticated access was made.
+- The live function ACL check found no anon EXECUTE grants among the reviewed public SECURITY DEFINER functions. The new migration is not applied to production.
+
+Leaked-password protection remains a separate Auth configuration task. It must be enabled through the Supabase Auth settings after reviewing the expected sign-in impact; it is not changed by this SQL migration.

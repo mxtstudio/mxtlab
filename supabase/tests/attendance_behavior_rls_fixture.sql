@@ -71,3 +71,66 @@ ALTER TABLE public.behavior_notes ENABLE ROW LEVEL SECURITY;
 GRANT SELECT, INSERT, UPDATE
   ON public.attendance_records, public.behavior_notes
   TO authenticated;
+
+-- Minimal fixture objects for testing the HOD review RPC boundaries.
+CREATE TYPE public.lesson_plan_status AS ENUM
+  ('DRAFT', 'SUBMITTED', 'APPROVED', 'REJECTED', 'ARCHIVED');
+
+CREATE TABLE public.lesson_plans (
+  id uuid PRIMARY KEY,
+  teacher_id uuid NOT NULL,
+  department_id uuid NOT NULL REFERENCES public.departments(id),
+  status public.lesson_plan_status NOT NULL DEFAULT 'DRAFT',
+  hod_review_notes text,
+  reviewed_by uuid,
+  reviewed_at timestamptz
+);
+
+CREATE TABLE public.saps (
+  id uuid PRIMARY KEY,
+  teacher_id uuid NOT NULL,
+  department_id uuid NOT NULL REFERENCES public.departments(id),
+  school_id uuid NOT NULL REFERENCES public.schools(id),
+  status text NOT NULL,
+  approved_at timestamptz,
+  approved_by uuid
+);
+
+CREATE TABLE public.notifications (
+  user_id uuid NOT NULL,
+  type text NOT NULL,
+  title text NOT NULL,
+  body text,
+  data jsonb NOT NULL
+);
+
+CREATE OR REPLACE FUNCTION public.current_role_is_admin()
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+  SELECT EXISTS (
+    SELECT 1 FROM public.profiles
+     WHERE id = (SELECT auth.uid()) AND role = 'admin'
+  );
+$function$;
+
+CREATE OR REPLACE FUNCTION public.log_audit_event(
+  p_user_id uuid,
+  p_school_id uuid,
+  p_action text,
+  p_table_name text,
+  p_record_id uuid,
+  p_old_data jsonb,
+  p_new_data jsonb,
+  p_severity text
+)
+RETURNS void
+LANGUAGE plpgsql
+AS $function$
+BEGIN
+  RETURN;
+END;
+$function$;
