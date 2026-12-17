@@ -1,6 +1,6 @@
 {
   "project_id": "mqiwckclyohjdhjaoaor",
-  "captured_at": "2026-11-26",
+  "captured_at": "2026-12-17",
   "applied_migrations": [
     {
       "version": "20260703165739",
@@ -441,6 +441,12 @@
     {
       "version": "20261129010546",
       "name": "restrict_department_assignment_to_approved_teachers"
+    }
+  ],
+  "pending_migrations": [
+    {
+      "version": "20261215120000",
+      "name": "harden_school_department_authorization_boundaries"
     }
   ]
 }
