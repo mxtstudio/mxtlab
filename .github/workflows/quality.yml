@@ -115,7 +115,7 @@ jobs:
       - name: Apply attendance and behaviour authorization migration
         env:
           PGPASSWORD: postgres
-        run: psql --host 127.0.0.1 --username postgres --dbname mxtlab_test --set ON_ERROR_STOP=1 --file supabase/migrations/20261215120000_harden_attendance_behavior_school_boundaries.sql
+        run: psql --host 127.0.0.1 --username postgres --dbname mxtlab_test --set ON_ERROR_STOP=1 --file supabase/migrations/20261215120000_harden_school_department_authorization_boundaries.sql
 
       - name: Run rollback-only authorization regression tests
         env:
