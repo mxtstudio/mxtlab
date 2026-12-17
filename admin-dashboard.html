@@ -6,14 +6,15 @@
     <meta name="owner" content="MXT Lab" >
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
+  <meta name="robots" content="noindex,nofollow"/>
   <title>Admin Dashboard – MXT Lab</title>
+  <meta name="description" content="Restricted MXT Lab administration workspace."/>
   <link rel="stylesheet" href="/assets/css/style.css" />
   <script type="module" src="/assets/js/auth.js"></script>
   <script type="module" src="/assets/js/admin-dashboard.js"></script>
 </head>
 <body>
-  <nav id="navbar"><!-- Simplified navigation as in other pages -->
+  <nav id="navbar" data-nav-scope="private"><!-- Simplified navigation as in other pages -->
     <div class="nav-wrap">
       <a class="nav-logo" href="/">
         <svg class="logo-mark" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect id="logo-bg" width="28" height="28" rx="7" fill="#3a7d2c"/></svg>
@@ -27,7 +28,26 @@
         <button class="nav-icon-btn" id="google-signin" aria-label="Sign in with Google">Sign in</button>
         <div id="profile-badge" class="profile-badge" style="display:none"><img id="profile-avatar" alt="" /><span id="profile-name"></span></div>
       </div>
+    
+        <butto
+  <div id="mobile-drawer" class="mobile-drawer" role="navigation" aria-label="Mobile navigation" aria-hidden="true" inert>
+    <ul class="mob-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/admin-dashboard.html">Admin Dashboard</a></li>
+    <li><a href="/teacher-centre.html">For Teachers</a></li>
+    </ul>
+    <div class="mob-footer">
+      <a href="/dashboard.html" id="mob-dashboard-link" class="btn-full" style="display:none">My Dashboard</a>
+      <button id="google-signin-mobile" class="btn-full google-signin-btn">Sign in with Google</button>
+      <div id="profile-badge-mobile" class="profile-badge">
+        <img id="profile-avatar-mobile" alt="">
+        <span id="profile-name-mobile"></span>
+      </div>
+      <button id="mob-signout" class="btn-full" style="display:none">Sign out</button>
     </div>
+  </div>
+n class="hamburger" id="hamburger" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+      </div>
   </nav>
 
   <main class="page active" style="max-width:1000px;margin:auto;padding:20px;">
@@ -42,5 +62,6 @@
     </section>
   </main>
     <footer class="site-footer"><p>© 2026 MXT Lab. All rights reserved.</p></footer>
+  <script src="/assets/js/site-health.js" defer></script>
 </body>
 </html>

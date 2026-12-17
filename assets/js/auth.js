@@ -140,6 +140,15 @@ supabase.auth.getSession().then(({ data: { session } }) => {
   updateNavForRole(session);
 });
 
+// The shared public navigation is normalized after the legacy page bundle loads.
+// Re-read the current session when that happens so role-specific links stay correct.
+window.addEventListener('mxt:public-nav-ready', () => {
+  supabase.auth.getSession().then(({ data: { session } }) => {
+    renderAuthUI(session);
+    updateNavForRole(session);
+  });
+});
+
 // Wire sign‑in buttons.
 ['google-signin', 'google-signin-mobile'].forEach((id) => {
   const btn = document.getElementById(id);

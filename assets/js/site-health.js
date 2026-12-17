@@ -52,6 +52,38 @@
       }
     });
 
+    // Bind the standard drawer on legacy account pages that do not load main.js.
+    const standardToggle = document.getElementById('hamburger');
+    const standardDrawer = document.getElementById('mobile-drawer');
+    if (standardToggle && standardDrawer && standardToggle.dataset.menuBound !== 'true') {
+      const setStandardMenu = open => {
+        standardToggle.classList.toggle('open', open);
+        standardDrawer.classList.toggle('open', open);
+        standardToggle.setAttribute('aria-expanded', String(open));
+        standardDrawer.setAttribute('aria-hidden', String(!open));
+        standardDrawer.inert = !open;
+        document.body.classList.toggle('menu-open', open);
+        if (open) {
+          const first = standardDrawer.querySelector('a,button');
+          if (first) first.focus({ preventScroll: true });
+        } else if (document.activeElement !== standardToggle) {
+          standardToggle.focus({ preventScroll: true });
+        }
+      };
+      standardToggle.dataset.menuBound = 'true';
+      standardToggle.addEventListener('click', () => {
+        setStandardMenu(standardToggle.getAttribute('aria-expanded') !== 'true');
+      });
+      standardDrawer.addEventListener('click', event => {
+        if (event.target.closest('a')) setStandardMenu(false);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && standardToggle.getAttribute('aria-expanded') === 'true') {
+          setStandardMenu(false);
+        }
+      });
+    }
+
     // The teacher-guide page had two competing click handlers on one button.
     // Replace the button to discard both, then attach one authoritative handler.
     const oldGuideToggle = document.getElementById('library-menu-toggle');
@@ -83,7 +115,8 @@
 
     // Public pages share one navigation structure. Keep the staff workspace
     // isolated from public navigation and never duplicate IDs for role links.
-    if (!/\/teacher-os\.html$/i.test(window.location.pathname)) {
+    if (!/\/teacher-os\.html$/i.test(window.location.pathname) &&
+        !document.querySelector('#navbar[data-nav-scope="private"]')) {
       const publicLinks = [
         ['/', 'Home'],
         ['/subjects.html', 'Subjects'],
@@ -133,6 +166,7 @@
       buildLinkList(document.querySelector('#mobile-drawer .mob-links'), true);
       const navBadge = document.querySelector('#navbar .nav-badge');
       if (navBadge) navBadge.textContent = 'PNG Education';
+      window.dispatchEvent(new CustomEvent('mxt:public-nav-ready'));
       const explore = document.querySelector('#navbar .btn-nav-cta');
       if (explore) {
         explore.href = '/subjects.html';

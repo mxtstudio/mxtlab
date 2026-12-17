@@ -610,6 +610,7 @@ function setDrawerOpen(open) {
   }
 }
 if (ham && drawer) {
+  ham.dataset.menuBound = 'true';
   ham.addEventListener('click', () => setDrawerOpen(!drawer.classList.contains('open')));
   drawer.addEventListener('click', event => {
     if (event.target.closest('a')) setDrawerOpen(false);
