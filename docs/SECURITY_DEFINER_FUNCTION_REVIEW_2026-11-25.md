@@ -102,3 +102,16 @@ A read-only recheck of the active Supabase project confirmed:
 - The live function ACL check found no anon EXECUTE grants among the reviewed public SECURITY DEFINER functions. The new migration is not applied to production.
 
 Leaked-password protection remains a separate Auth configuration task. It must be enabled through the Supabase Auth settings after reviewing the expected sign-in impact; it is not changed by this SQL migration.
+
+## Advisor disposition — 2026-12-17
+
+The remaining Security Advisor warnings were checked against live grants and RLS rather than mass-revoked:
+
+- All 51 public-schema objects visible to authenticated users have RLS enabled and at least one policy. No authenticated-visible public object in this inventory lacked RLS.
+- The three anon-visible public objects are the public lesson catalogue and store category/product catalogue. Each has RLS enabled and a policy; these are intentional public-read surfaces.
+- The 21 RLS-enabled/no-policy findings are deny-all objects: 17 tables in the non-exposed districtos schema and four internal public tables (anon_lesson_completions, curriculum_chunks, curriculum_documents, teacher_api_keys). None grants SELECT to anon or authenticated. Do not add permissive policies just to silence the lint.
+- The pg_net extension is installed in public and reports extrelocatable = false. It cannot be moved with a simple ALTER EXTENSION SET SCHEMA. Dropping/recreating it could disrupt database HTTP hooks, so the warning is documented rather than changed without a dependency inventory and maintenance plan.
+- Security Advisor returned no performance or health issues at the time of this recheck.
+- The remaining 27 authenticated-executable SECURITY DEFINER signatures are application RPCs already reviewed for caller scoping; do not revoke them indiscriminately. Keep the private-schema HOD helper non-exposed and preserve explicit authorization checks in each RPC.
+
+The only remaining configuration item that needs an administrator action in Supabase Studio is enabling leaked-password protection under Authentication settings. No available project-management action in this workflow exposes that Auth setting, and it has not been changed.
