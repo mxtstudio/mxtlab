@@ -8,6 +8,100 @@
  * process page URLs and referrers as disclosed in the privacy notice.
  */
 (() => {
+
+  // Normalize legacy public-page markup so older routes share the same
+  // footer, navigation and keyboard behaviour as the refreshed entry pages.
+  function normalizeSharedShell() {
+    // Remove only the redundant copyright strip when a full footer already exists.
+    const hasContentFooter = [...document.querySelectorAll('footer')]
+      .some(footer => !footer.classList.contains('site-footer'));
+    if (hasContentFooter) {
+      document.querySelectorAll('footer.site-footer').forEach(footer => {
+        if (/all rights reserved/i.test(footer.textContent || '')) footer.remove();
+      });
+    }
+
+    // The subject pathway used the legacy compact footer class.
+    const legacyFooter = document.querySelector('footer.foot');
+    if (legacyFooter) {
+      legacyFooter.classList.add('site-footer');
+      legacyFooter.style.marginTop = '0';
+    }
+
+    // Keep role-based links inside their semantic navigation lists.
+    const desktopList = document.querySelector('#navbar .nav-links');
+    document.querySelectorAll('#navbar > .nav-wrap > li[data-nav-role]').forEach(item => {
+      if (desktopList && item.parentElement !== desktopList) desktopList.append(item);
+    });
+    const mobileList = document.querySelector('#mobile-drawer .mob-links');
+    document.querySelectorAll('#mobile-drawer > li[data-nav-role]').forEach(item => {
+      if (mobileList && item.parentElement !== mobileList) mobileList.append(item);
+    });
+
+    // Closed lesson drawers must not expose off-screen links to keyboard users.
+    document.querySelectorAll('.mobile-drawer').forEach(drawer => {
+      const toggle = drawer.id
+        ? document.querySelector('[aria-controls="' + drawer.id + '"]')
+        : null;
+      const open = drawer.classList.contains('open') ||
+        (toggle && toggle.getAttribute('aria-expanded') === 'true');
+      if (!open) {
+        drawer.setAttribute('aria-hidden', 'true');
+        drawer.inert = true;
+        if (toggle) toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // The teacher-guide page had two competing click handlers on one button.
+    // Replace the button to discard both, then attach one authoritative handler.
+    const oldGuideToggle = document.getElementById('library-menu-toggle');
+    const guideLinks = document.getElementById('library-mobile-links');
+    if (oldGuideToggle && guideLinks) {
+      const guideToggle = oldGuideToggle.cloneNode(true);
+      oldGuideToggle.replaceWith(guideToggle);
+      const setGuideMenu = open => {
+        guideLinks.hidden = !open;
+        guideLinks.inert = !open;
+        guideLinks.setAttribute('aria-hidden', String(!open));
+        guideToggle.setAttribute('aria-expanded', String(open));
+        document.body.classList.toggle('menu-open', open);
+        if (!open && guideLinks.contains(document.activeElement)) guideToggle.focus();
+      };
+      setGuideMenu(false);
+      guideToggle.addEventListener('click', () => {
+        setGuideMenu(guideToggle.getAttribute('aria-expanded') !== 'true');
+      });
+      guideLinks.addEventListener('click', event => {
+        if (event.target.closest('a')) setGuideMenu(false);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && guideToggle.getAttribute('aria-expanded') === 'true') {
+          setGuideMenu(false);
+        }
+      });
+    }
+
+    // The homepage's mobile primary action should lead to subject discovery,
+    // not send every learner into the Agriculture topic browser.
+    const mobileExplore = [...document.querySelectorAll('#mobile-drawer .mob-footer button')]
+      .find(button => /explore topics/i.test(button.textContent || ''));
+    if (mobileExplore) {
+      mobileExplore.textContent = 'Explore Subjects →';
+      mobileExplore.removeAttribute('onclick');
+      mobileExplore.addEventListener('click', () => {
+        window.location.href = '/subjects.html';
+      });
+    }
+
+    const heroNote = document.querySelector('#page-home .hero-note');
+    if (heroNote && /all available lessons are complete/i.test(heroNote.textContent || '')) {
+      heroNote.textContent =
+        'Agriculture currently has the deepest interactive lesson library; other subject pathways are expanding.';
+    }
+  }
+
+  normalizeSharedShell();
+
   'use strict';
 
   // Reuse the site's existing GA4 property; initialise it only on pages that
@@ -157,7 +251,7 @@
     const active = document.querySelector('.page.active');
     const pathParts = window.location.pathname.split('/').filter(Boolean);
     const routeName = pathParts.length
-      ? pathParts.slice(-2).join('_').replace(/\\.html$/i, '')
+      ? pathParts.slice(-2).join('_').replace(/\.html$/i, '')
       : 'home';
     const pageName = active && active.id
       ? active.id.replace(/^page-/, '').slice(0, 40)
