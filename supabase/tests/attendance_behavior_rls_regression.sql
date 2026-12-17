@@ -311,6 +311,45 @@ BEGIN
 END;
 $review_success$;
 
+-- Every legacy review overload must reject a second decision after submission is resolved.
+SET LOCAL ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub', 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', true);
+DO $review_state_guard$
+BEGIN
+  BEGIN
+    PERFORM public.review_lesson_plan(
+      'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb2'::uuid, 'REJECTED'::text, 'repeat review'
+    );
+    RAISE EXCEPTION 'TEXT_REVIEW_ALLOWED_SECOND_DECISION';
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLSTATE = 'P0001' AND SQLERRM = 'TEXT_REVIEW_ALLOWED_SECOND_DECISION' THEN RAISE; END IF;
+    IF SQLSTATE <> '22023' THEN RAISE; END IF;
+  END;
+
+  BEGIN
+    PERFORM public.review_lesson_plan(
+      'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb4'::uuid,
+      'REJECTED'::public.lesson_plan_status, 'repeat review'
+    );
+    RAISE EXCEPTION 'ENUM_REVIEW_ALLOWED_SECOND_DECISION';
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLSTATE = 'P0001' AND SQLERRM = 'ENUM_REVIEW_ALLOWED_SECOND_DECISION' THEN RAISE; END IF;
+    IF SQLSTATE <> '22023' THEN RAISE; END IF;
+  END;
+
+  BEGIN
+    PERFORM public.review_lesson_plan(
+      'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb6'::uuid, false, 'repeat review'
+    );
+    RAISE EXCEPTION 'BOOLEAN_REVIEW_ALLOWED_SECOND_DECISION';
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLSTATE = 'P0001' AND SQLERRM = 'BOOLEAN_REVIEW_ALLOWED_SECOND_DECISION' THEN RAISE; END IF;
+    IF SQLSTATE <> '22023' THEN RAISE; END IF;
+  END;
+END;
+$review_state_guard$;
+RESET ROLE;
+
 -- The existing administrator path remains available on the legacy text overload.
 SET LOCAL ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub', '88888888-8888-4888-8888-888888888888', true);
