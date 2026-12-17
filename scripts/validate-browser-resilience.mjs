@@ -153,32 +153,26 @@ for (const privatePage of ['teacher-os.html', 'dashboard.html', 'student-dashboa
 }
 
 assert.match(telemetry, /privateRoute[\s\S]{0,240}if \(privateRoute\) return/, 'Site telemetry must exit on private account and staff routes');
-const homePage = allHtml.get('index.html');
 const aboutPage = allHtml.get('about.html');
 const termsPage = allHtml.get('terms.html');
-const privacyPage = allHtml.get('privacy.html');
 const contactPage = allHtml.get('contact.html');
-const subjectsPage = allHtml.get('subjects.html');
-const subjectPathway = allHtml.get('subject-learning.html');
-const teacherCentreScript = await readFile('assets/js/teacher-centre.js', 'utf8');
-const styleSheet = await readFile('assets/css/style.css', 'utf8');
 
-assert.ok(!/AdSense|adsense-active/i.test(homePage), 'Homepage ad labels must match the active ad provider');
-assert.ok(homePage.includes('<span class="home-subject-kicker">Starter pathway</span><h3>Mathematics</h3>'), 'Mathematics must be described as a starter pathway');
-assert.ok(homePage.includes('<span class="home-subject-kicker">Starter pathway</span><h3>Science</h3>'), 'Science must be described as a starter pathway');
-assert.ok(subjectPathway.includes('These starter pathways are being developed against PNG curriculum documents'), 'Starter subject pathways must disclose their curriculum-development status');
+assert.ok(!/AdSense|adsense-active/i.test(homepage), 'Homepage ad labels must match the active ad provider');
+assert.ok(homepage.includes('<span class="home-subject-kicker">Starter pathway</span><h3>Mathematics</h3>'), 'Mathematics must be described as a starter pathway');
+assert.ok(homepage.includes('<span class="home-subject-kicker">Starter pathway</span><h3>Science</h3>'), 'Science must be described as a starter pathway');
+assert.ok(subjectLearning.includes('These starter pathways are being developed against PNG curriculum documents'), 'Starter subject pathways must disclose their curriculum-development status');
 assert.ok(!/No sign-up required|No subscriptions, no sign-up/i.test(aboutPage), 'About page must describe account-only features accurately');
 assert.ok(/saved progress|teacher application/i.test(aboutPage), 'About page must explain why some features require sign-in');
 assert.ok(/teacher applications|approved teacher tools/i.test(termsPage), 'Terms must cover account and teacher access');
 assert.ok(termsPage.includes('Last updated: 17 December 2026'), 'Terms date must match the current revision');
-assert.ok(privacyPage.includes('Supabase') && privacyPage.includes('Adsterra'), 'Privacy policy must name current data and advertising providers');
-assert.ok(privacyPage.includes('Last updated: 17 December 2026'), 'Privacy policy date must match the current revision');
+assert.ok(privacy.includes('Supabase') && privacy.includes('Adsterra'), 'Privacy policy must name current data and advertising providers');
+assert.ok(privacy.includes('Last updated: 17 December 2026'), 'Privacy policy date must match the current revision');
 assert.ok(contactPage.includes('action="https://formspree.io/f/mojbeweo"'), 'Contact form action must match the configured Formspree endpoint');
 assert.ok(!contactPage.includes('formspree.io/f/mxtlab'), 'Retired contact form endpoint must not remain');
 assert.ok(teacherCentreScript.includes("mobileDrawer.addEventListener('click'"), 'Teacher centre mobile links must use delegated click handling');
-assert.ok(subjectsPage.includes("mobileLinks.addEventListener('click'"), 'Subjects mobile links must use delegated click handling');
+assert.ok(subjects.includes("mobileLinks.addEventListener('click'"), 'Subjects mobile links must use delegated click handling');
 assert.ok(telemetry.includes('buildAnchorMenu') && telemetry.includes('teacher-mobile-drawer'), 'Custom public mobile menus must use the shared link builder');
-assert.ok(styleSheet.includes(':not(:has(#teacher-menu-toggle))'), 'Teacher-centre navigation must not be forced into the legacy horizontal menu');
+assert.ok(styles.includes(':not(:has(#teacher-menu-toggle))'), 'Teacher-centre navigation must not be forced into the legacy horizontal menu');
 
 for (const [filename, page] of allHtml) {
   if (filename.startsWith('lessons/')) {
