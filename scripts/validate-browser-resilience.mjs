@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
+import { join, relative } from 'node:path';
 import { Script } from 'node:vm';
 
 const [homepage, shared, styles, telemetry, subjects, subjectLearning, teacherGuides, teacherCentre, teacherCentreScript, uptime, privacy, lessonStyles] = await Promise.all([
@@ -16,6 +17,20 @@ const [homepage, shared, styles, telemetry, subjects, subjectLearning, teacherGu
   readFile('privacy.html', 'utf8'),
   readFile('assets/css/lesson-enhance.css', 'utf8'),
 ]);
+
+async function collectHtmlFiles(directory = '.') {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const files = [];
+  for (const entry of entries) {
+    if (entry.isDirectory()) {
+      if (['.git', 'node_modules', '.vercel', 'coverage', 'dist'].includes(entry.name)) continue;
+      files.push(...await collectHtmlFiles(join(directory, entry.name)));
+    } else if (entry.isFile() && entry.name.toLowerCase().endsWith('.html')) {
+      files.push(join(directory, entry.name));
+    }
+  }
+  return files;
+}
 
 function validateInlineScripts(html, filename) {
   let index = 0;
@@ -116,6 +131,29 @@ assert.match(uptime, /status.*401|!=.*401/, 'Scheduled API check must verify una
 assert.match(privacy, /page-loading and interaction timings/, 'Privacy notice must disclose site-health analytics');
 assert.match(privacy, /student scores, URLs, query strings or raw browser error messages/, 'Privacy notice must state which sensitive learning/error content is excluded from custom telemetry');
 assert.doesNotMatch(telemetry, /error\.message|location\.href|input\.value/, 'Telemetry must not transmit error text, full URLs, or form values');
+const allHtmlFiles = await collectHtmlFiles();
+const allHtml = new Map();
+for (const filename of allHtmlFiles) {
+  const page = await readFile(filename, 'utf8');
+  const label = relative('.', filename).replaceAll('\\', '/');
+  allHtml.set(label, page);
+  validateInlineScripts(page, label);
+  assertStorageCallsGuarded(page, label);
+  const footerCount = [...page.matchAll(/<footer\b/gi)].length;
+  assert.ok(footerCount <= 1, label + ': pages must not render duplicate footer elements');
+}
+
+for (const privatePage of ['teacher-os.html', 'dashboard.html', 'student-dashboard.html', 'admin-dashboard.html']) {
+  const page = allHtml.get(privatePage);
+  assert.ok(page, privatePage + ': private route must exist');
+  assert.match(page, /name=["']robots["'][^>]*noindex\s*,\s*nofollow/i, privatePage + ': private route must be noindex,nofollow');
+  assert.doesNotMatch(page, /googletagmanager\.com\/gtag|gtag\(['"]config['"]/, privatePage + ': private account activity must not be sent to GA4');
+  assert.match(page, /id=["']hamburger["']/, privatePage + ': private route must have a mobile navigation toggle');
+  assert.match(page, /id=["']mobile-drawer["'][\s\S]*?aria-hidden=["']true["'][\s\S]*?inert/, privatePage + ': mobile drawer must start inaccessible while closed');
+}
+
+assert.match(telemetry, /privateRoute[\s\S]{0,240}if \(privateRoute\) return/, 'Site telemetry must exit on private account and staff routes');
+
 assert.match(shared, /function initLessonReadingExperience\(\)/, 'Shared browser bundle must initialise the lesson reading experience');
 assert.match(shared, /lesson-reading-progress/, 'Lesson pages must receive a reading-progress indicator');
 assert.match(shared, /lesson-toc/, 'Lesson pages must receive a generated section navigator');
