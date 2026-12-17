@@ -86,11 +86,11 @@
     const mobileExplore = [...document.querySelectorAll('#mobile-drawer .mob-footer button')]
       .find(button => /explore topics/i.test(button.textContent || ''));
     if (mobileExplore) {
-      mobileExplore.textContent = 'Explore Subjects →';
-      mobileExplore.removeAttribute('onclick');
-      mobileExplore.addEventListener('click', () => {
-        window.location.href = '/subjects.html';
-      });
+      const subjectLink = document.createElement('a');
+      subjectLink.className = mobileExplore.className;
+      subjectLink.href = '/subjects.html';
+      subjectLink.textContent = 'Explore Subjects →';
+      mobileExplore.replaceWith(subjectLink);
     }
 
     const heroNote = document.querySelector('#page-home .hero-note');
