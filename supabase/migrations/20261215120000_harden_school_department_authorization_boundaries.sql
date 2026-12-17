@@ -105,6 +105,10 @@ BEGIN
     RAISE EXCEPTION 'Lesson plan not found' USING ERRCODE = 'P0002';
   END IF;
 
+  IF v_plan.status <> 'SUBMITTED' THEN
+    RAISE EXCEPTION 'Lesson plan is not awaiting review' USING ERRCODE = '22023';
+  END IF;
+
   IF NOT public.current_role_is_admin()
      AND NOT mxt_private.can_review_department(v_plan.department_id) THEN
     RAISE EXCEPTION 'Not authorized to review this department lesson plan'
@@ -150,6 +154,10 @@ BEGIN
    FOR UPDATE;
   IF NOT FOUND THEN
     RAISE EXCEPTION 'Lesson plan not found' USING ERRCODE = 'P0002';
+  END IF;
+
+  IF v_plan.status <> 'SUBMITTED' THEN
+    RAISE EXCEPTION 'Lesson plan is not awaiting review' USING ERRCODE = '22023';
   END IF;
 
   IF NOT public.current_role_is_admin()
