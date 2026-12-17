@@ -195,6 +195,11 @@
 
   normalizeSharedShell();
 
+  // Never send account, student or staff-workspace activity to GA4.
+  const privateRoute = /^\/(?:teacher-os|dashboard|student-dashboard|admin-dashboard)\.html$/i
+    .test(window.location.pathname);
+  if (privateRoute) return;
+
   'use strict';
 
   // Reuse the site's existing GA4 property; initialise it only on pages that
