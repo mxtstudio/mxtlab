@@ -60,6 +60,23 @@ for (let i = 0; i < urls.length; i += 1) {
   }
 }
 
+// Keep homepage organization metadata aligned with the live subject directory.
+const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const subjectsPage = fs.readFileSync(path.join(root, 'subjects.html'), 'utf8');
+const organizationJsonLd = [...homepage.matchAll(/<script\\b[^>]*type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)]
+  .map((match) => {
+    try { return JSON.parse(match[1]); } catch { return null; }
+  })
+  .find((entry) => entry?.['@type'] === 'EducationalOrganization');
+const structuredSubjects = organizationJsonLd?.teaches;
+const directorySubjects = [...subjectsPage.matchAll(/<article\\b[^>]*class=["'][^"']*subject-card[^"']*["'][^>]*data-subject=["']([^"']+)["']/gi)]
+  .map((match) => match[1]);
+if (!Array.isArray(structuredSubjects)) {
+  errors.push('homepage EducationalOrganization schema must list its subject areas');
+} else if (JSON.stringify([...structuredSubjects].sort()) !== JSON.stringify([...directorySubjects].sort())) {
+  errors.push('homepage structured-data subject areas must match the subject directory');
+}
+
 const noindexPages = [
   'admin-dashboard.html',
   'apply-teacher.html',
