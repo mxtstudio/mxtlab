@@ -299,6 +299,8 @@ SELECT public.review_lesson_plan(
 );
 SELECT public.review_sap('cccccccc-cccc-4ccc-8ccc-ccccccccccc2'::uuid, true);
 
+-- Inspect the results as the fixture owner, not as the restricted authenticated role.
+RESET ROLE;
 DO $review_success$
 DECLARE v_count integer;
 BEGIN
@@ -310,6 +312,7 @@ END;
 $review_success$;
 
 -- The existing administrator path remains available on the legacy text overload.
+SET LOCAL ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub', '88888888-8888-4888-8888-888888888888', true);
 SELECT public.review_lesson_plan(
   'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb7'::uuid, 'APPROVED'::text, 'valid admin'
