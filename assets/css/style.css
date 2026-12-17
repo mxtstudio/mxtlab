@@ -1245,3 +1245,33 @@ footer:not(.mxt-footer):has(.footer-grid) .soc svg{width:19px;height:19px}
   .mxt-footer .footer-grid{column-gap:14px!important}
   .mobile-drawer{width:100vw!important}
 }
+
+
+/* Preserve usable navigation on pages that predate the shared mobile drawer. */
+@media (max-width: 1040px) {
+  #navbar:not(:has(.hamburger)):not(:has(.subjects-menu-toggle)):not(:has(.library-nav-toggle)) .nav-links {
+    display: flex !important;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: calc(100vw - 150px);
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  #navbar:not(:has(.hamburger)):not(:has(.subjects-menu-toggle)):not(:has(.library-nav-toggle)) .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+  #navbar:not(:has(.hamburger)):not(:has(.subjects-menu-toggle)):not(:has(.library-nav-toggle)) .nav-links a {
+    flex: 0 0 auto;
+    padding: 7px 9px;
+    font-size: .76rem;
+    white-space: nowrap;
+  }
+  #navbar:not(:has(.hamburger)):not(:has(.subjects-menu-toggle)):not(:has(.library-nav-toggle)) .nav-wrap {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+}
