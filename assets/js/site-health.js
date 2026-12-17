@@ -163,12 +163,51 @@
       document.querySelectorAll('#navbar > .nav-wrap > li[data-nav-role], #mobile-drawer > li[data-nav-role]')
         .forEach(item => item.remove());
       buildLinkList(document.querySelector('#navbar .nav-links'));
-      buildLinkList(document.querySelector('#mobile-drawer .mob-links'), true);
+      buildLinkList(document.querySelector('#mobile-drawer .mob-links, #teacher-mobile-drawer .mob-links'), true);
+
+      const buildAnchorMenu = (container, extraLinks = []) => {
+        if (!container) return;
+        const fragment = document.createDocumentFragment();
+        [...publicLinks, ...extraLinks].forEach(([href, label]) => {
+          const link = document.createElement('a');
+          link.href = href;
+          link.textContent = label;
+          link.style.display = 'block';
+          link.style.padding = '9px 4px';
+          if (window.location.pathname === href ||
+              (href === '/' && window.location.pathname === '/index.html')) {
+            link.setAttribute('aria-current', 'page');
+          }
+          fragment.appendChild(link);
+        });
+        roleLinks.forEach(([role, href, label]) => {
+          const item = document.createElement('div');
+          item.dataset.navRole = role;
+          item.style.display = 'none';
+          const link = document.createElement('a');
+          link.href = href;
+          link.textContent = label;
+          link.style.display = 'block';
+          link.style.padding = '9px 4px';
+          item.appendChild(link);
+          fragment.appendChild(item);
+        });
+        container.replaceChildren(fragment);
+        container.setAttribute('aria-label', 'Mobile site links');
+      };
+      buildAnchorMenu(document.getElementById('subjects-mobile-links'), [
+        ['/topics.html', 'Agriculture learning area']
+      ]);
+      buildAnchorMenu(document.getElementById('library-mobile-links'));
+
       const navBadge = document.querySelector('#navbar .nav-badge');
       if (navBadge) navBadge.textContent = 'PNG Education';
       window.dispatchEvent(new CustomEvent('mxt:public-nav-ready'));
       const explore = document.querySelector('#navbar .btn-nav-cta');
-      if (explore) {
+      if (explore && (
+        /explore (?:topics|agriculture)/i.test(explore.textContent || '') ||
+        /\/topics\.html(?:$|[?#])/i.test(explore.getAttribute('href') || '')
+      )) {
         explore.href = '/subjects.html';
         explore.textContent = 'Explore Subjects →';
       }

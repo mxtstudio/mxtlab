@@ -1152,16 +1152,16 @@ footer:not(.mxt-footer):has(.footer-grid) .soc svg{width:19px;height:19px}
   #navbar .hamburger{display:flex}
   #navbar .theme-toggle,#navbar .btn-nav-cta,#navbar #google-signin{display:none!important}
   .mobile-drawer{display:block}
-  #navbar:not(:has(.hamburger)):not(:has(.subjects-menu-toggle)):not(:has(.library-nav-toggle)) .nav-links{
+  #navbar:not(:has(.hamburger)):not(:has(.subjects-menu-toggle)):not(:has(.library-nav-toggle)):not(:has(#teacher-menu-toggle)):not(:has(#subjects-menu-toggle)):not(:has(#library-menu-toggle)) .nav-links{
     display:flex!important;flex:1 1 auto;min-width:0;max-width:calc(100vw - 150px);
     overflow-x:auto;overflow-y:hidden;white-space:nowrap;overscroll-behavior-inline:contain;
     scrollbar-width:none;-webkit-overflow-scrolling:touch;
   }
-  #navbar:not(:has(.hamburger)):not(:has(.subjects-menu-toggle)):not(:has(.library-nav-toggle)) .nav-links::-webkit-scrollbar{display:none}
-  #navbar:not(:has(.hamburger)):not(:has(.subjects-menu-toggle)):not(:has(.library-nav-toggle)) .nav-links a{
+  #navbar:not(:has(.hamburger)):not(:has(.subjects-menu-toggle)):not(:has(.library-nav-toggle)):not(:has(#teacher-menu-toggle)):not(:has(#subjects-menu-toggle)):not(:has(#library-menu-toggle)) .nav-links::-webkit-scrollbar{display:none}
+  #navbar:not(:has(.hamburger)):not(:has(.subjects-menu-toggle)):not(:has(.library-nav-toggle)):not(:has(#teacher-menu-toggle)):not(:has(#subjects-menu-toggle)):not(:has(#library-menu-toggle)) .nav-links a{
     flex:0 0 auto;padding:7px 9px;font-size:.76rem;white-space:nowrap;
   }
-  #navbar:not(:has(.hamburger)):not(:has(.subjects-menu-toggle)):not(:has(.library-nav-toggle)) .nav-wrap{gap:8px;padding-inline:12px}
+  #navbar:not(:has(.hamburger)):not(:has(.subjects-menu-toggle)):not(:has(.library-nav-toggle)):not(:has(#teacher-menu-toggle)):not(:has(#subjects-menu-toggle)):not(:has(#library-menu-toggle)) .nav-wrap{gap:8px;padding-inline:12px}
 }
 @media(max-width:980px){
   .mxt-footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px 24px!important}

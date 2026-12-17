@@ -32,8 +32,8 @@ if (menuToggle && mobileDrawer) {
     document.body.classList.toggle('menu-open', isOpen);
   });
 
-  mobileDrawer.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', closeMobileMenu);
+  mobileDrawer.addEventListener('click', (event) => {
+    if (event.target.closest('a')) closeMobileMenu();
   });
 
   document.addEventListener('keydown', (event) => {

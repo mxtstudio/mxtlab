@@ -184,7 +184,9 @@
           mobileLinks.inert = !open;
           document.body.classList.toggle('menu-open', open);
         });
-        mobileLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+        mobileLinks.addEventListener('click', event => {
+          if (event.target.closest('a')) closeMenu();
+        });
         document.addEventListener('keydown', event => {
           if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') closeMenu();
         });
