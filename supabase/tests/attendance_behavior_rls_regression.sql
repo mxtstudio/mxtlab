@@ -5,7 +5,8 @@ BEGIN;
 
 INSERT INTO public.schools (id, name) VALUES
   ('11111111-1111-4111-8111-111111111111', 'Test School A'),
-  ('22222222-2222-4222-8222-222222222222', 'Test School B');
+  ('22222222-2222-4222-8222-222222222222', 'Test School B'),
+  ('00000000-0000-0000-0000-000000000001', 'Global teacher placeholder');
 
 INSERT INTO public.departments (id, school_id, is_active)
 VALUES ('33333333-3333-4333-8333-333333333333',
@@ -24,6 +25,8 @@ INSERT INTO public.profiles (id, role, school_id, department_id) VALUES
    '11111111-1111-4111-8111-111111111111', NULL),
   ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'teacher',
    '11111111-1111-4111-8111-111111111111', '33333333-3333-4333-8333-333333333333'),
+  ('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', 'teacher',
+   '00000000-0000-0000-0000-000000000001', '33333333-3333-4333-8333-333333333333'),
   ('99999999-9999-4999-8999-999999999991', 'student',
    '11111111-1111-4111-8111-111111111111', NULL),
   ('99999999-9999-4999-8999-999999999992', 'student',
@@ -37,7 +40,9 @@ INSERT INTO public.department_roles (department_id, profile_id, role) VALUES
   ('33333333-3333-4333-8333-333333333333',
    '66666666-6666-4666-8666-666666666666', 'hod'),
   ('33333333-3333-4333-8333-333333333333',
-   'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'hod');
+   'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'hod'),
+  ('33333333-3333-4333-8333-333333333333',
+   'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', 'teacher');
 
 -- Synthetic review records include a HOD membership whose profile school is wrong.
 INSERT INTO public.lesson_plans (id, teacher_id, department_id, status) VALUES
@@ -216,15 +221,69 @@ BEGIN
 END;
 $admin$;
 
+-- The designated placeholder-school teacher is allowed only through an explicit
+-- active department assignment and membership; cross-school students remain blocked.
+SELECT set_config('request.jwt.claim.sub', 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', true);
+INSERT INTO public.attendance_records (
+  student_id, department_id, record_date, status, recorded_by
+) VALUES (
+  '99999999-9999-4999-8999-999999999991',
+  '33333333-3333-4333-8333-333333333333',
+  DATE '2099-01-04', 'present',
+  'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'
+);
+DO $sentinel_membership$
+BEGIN
+  BEGIN
+    INSERT INTO public.attendance_records (
+      student_id, department_id, record_date, status, recorded_by
+    ) VALUES (
+      '99999999-9999-4999-8999-999999999992',
+      '33333333-3333-4333-8333-333333333333',
+      DATE '2099-01-05', 'present',
+      'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'
+    );
+    RAISE EXCEPTION 'SENTINEL_TEACHER_CROSS_SCHOOL_ATTENDANCE_WAS_NOT_REJECTED';
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLSTATE = 'P0001' AND SQLERRM = 'SENTINEL_TEACHER_CROSS_SCHOOL_ATTENDANCE_WAS_NOT_REJECTED' THEN RAISE; END IF;
+    IF SQLSTATE <> '42501' THEN RAISE; END IF;
+  END;
+
+  INSERT INTO public.behavior_notes (
+    student_id, department_id, note, category, recorded_by
+  ) VALUES (
+    '99999999-9999-4999-8999-999999999991',
+    '33333333-3333-4333-8333-333333333333',
+    'Sentinel teacher valid same-department note', 'positive',
+    'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'
+  );
+
+  BEGIN
+    INSERT INTO public.behavior_notes (
+      student_id, department_id, note, category, recorded_by
+    ) VALUES (
+      '99999999-9999-4999-8999-999999999992',
+      '33333333-3333-4333-8333-333333333333',
+      'Sentinel teacher cross-school note', 'neutral',
+      'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'
+    );
+    RAISE EXCEPTION 'SENTINEL_TEACHER_CROSS_SCHOOL_BEHAVIOR_WAS_NOT_REJECTED';
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLSTATE = 'P0001' AND SQLERRM = 'SENTINEL_TEACHER_CROSS_SCHOOL_BEHAVIOR_WAS_NOT_REJECTED' THEN RAISE; END IF;
+    IF SQLSTATE <> '42501' THEN RAISE; END IF;
+  END;
+END;
+$sentinel_membership$;
+
 -- A HOD with a matching teacher profile and explicit HOD membership is also authorized.
 SELECT set_config('request.jwt.claim.sub', 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', true);
 DO $hod$
 DECLARE v_count integer;
 BEGIN
   SELECT count(*) INTO v_count FROM public.attendance_records;
-  IF v_count <> 1 THEN RAISE EXCEPTION 'HOD_CANNOT_READ_DEPARTMENT_ATTENDANCE'; END IF;
+  IF v_count <> 2 THEN RAISE EXCEPTION 'HOD_CANNOT_READ_DEPARTMENT_ATTENDANCE'; END IF;
   SELECT count(*) INTO v_count FROM public.behavior_notes;
-  IF v_count <> 1 THEN RAISE EXCEPTION 'HOD_CANNOT_READ_DEPARTMENT_BEHAVIOR'; END IF;
+  IF v_count <> 2 THEN RAISE EXCEPTION 'HOD_CANNOT_READ_DEPARTMENT_BEHAVIOR'; END IF;
 
 END;
 $hod$;
