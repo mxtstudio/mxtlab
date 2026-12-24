@@ -2,6 +2,7 @@ name: Project quality checks
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
   push:
     branches: [main]
@@ -80,3 +81,47 @@ jobs:
       - name: Audit all MCP dependencies
         working-directory: dept-os-mcp
         run: npm audit --audit-level=high
+
+  database-authorization:
+    name: Attendance and behaviour RLS regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: mxtlab_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d mxtlab_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+
+      - name: Create disposable Supabase-compatible schema fixture
+        env:
+          PGPASSWORD: postgres
+        run: psql --host 127.0.0.1 --username postgres --dbname mxtlab_test --set ON_ERROR_STOP=1 --file supabase/tests/attendance_behavior_rls_fixture.sql
+
+      - name: Apply attendance and behaviour authorization migration
+        env:
+          PGPASSWORD: postgres
+        run: psql --host 127.0.0.1 --username postgres --dbname mxtlab_test --set ON_ERROR_STOP=1 --file supabase/migrations/20261215120000_harden_school_department_authorization_boundaries.sql
+
+      - name: Run rollback-only authorization regression tests
+        env:
+          PGPASSWORD: postgres
+        run: psql --host 127.0.0.1 --username postgres --dbname mxtlab_test --set ON_ERROR_STOP=1 --file supabase/tests/attendance_behavior_rls_regression.sql
+

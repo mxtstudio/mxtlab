@@ -3,9 +3,9 @@
 ## Live project snapshot
 
 - Project: `MXTLAB PROJECT`
-- Snapshot date: 29 November 2026
+- Snapshot date: 17 December 2026
 - Applied migrations in the live ledger: **110**
-- Active migration files after reconciliation: **22**
+- Active migration files: **23** (22 applied sources and 1 pending security migration)
 - Historical migration SQL files still missing from the repository: **88**
 
 The live database is operating with the current schema. This is a source-control reproducibility issue, not a claim that live objects are missing.
@@ -15,13 +15,21 @@ The live database is operating with the current schema. This is a source-control
 - Four historical files now use their exact remote ledger versions.
 - Thirteen November 2026 security/performance migrations now use their exact applied versions.
 - `20261031000000_curriculum_and_progress.sql` is archived because its version is absent from the live ledger and it overlaps curriculum/progress objects represented by the later roster-model migration.
-- `migration-ledger.json` records all 108 live version/name pairs.
+- `migration-ledger.json` records all 110 applied live version/name pairs and keeps unapplied work in a separate `pending_migrations` list.
 - Five 29 November forward-only authorization migrations were added with exact live versions: department assignment and dormant messaging hardening, teacher-request decision hardening, and HOD-scoped department-member listing.
-- `validate-migrations.mjs` and CI fail if an active migration filename is missing from or mismatched with the applied live ledger.
+- `validate-migrations.mjs` and CI validate exact filenames against either the applied ledger or an explicit pending entry; a pending migration is never counted as applied.
 - Department resource uploads are private, limited to 10 MB and approved document/image types, scoped to department staff and uploader folders. A temporary legacy-path policy preserves compatibility until the matching frontend is released.
 - Account-linked lesson/practice progress is visible to a teacher only when the student is explicitly linked to that teacher, not merely because both accounts belong to the same school.
 - Client roles no longer have TRUNCATE/REFERENCES/TRIGGER privileges. Anonymous users are read-only on the public lesson/store catalogue; unused anonymous completion and internal curriculum/token/rate-limit tables are no longer directly exposed.
 - Future public-schema tables, sequences and functions created by `postgres` no longer inherit client grants by default. New migrations must explicitly grant only the required access.
+
+## Pending migration (not applied to production)
+
+- `20261215120000_harden_school_department_authorization_boundaries.sql` tightens attendance and behaviour record access by checking the actor's school, active department membership, student school, and recorder identity. It also prevents client-side reassignment of attendance recorder attribution.
+- The migration is recorded separately as pending and is not included in the live applied-migration ledger.
+- It also hardens every review_lesson_plan overload and review_sap so HOD authority requires an active department, matching teacher profile school, matching profile department, and explicit HOD membership. SAP rows must match their department school.
+- A disposable PostgreSQL 17 CI fixture and rollback-only regression script exercise valid same-school access, cross-school rejection, membership checks, recorder spoofing, update boundaries, mismatched-school HOD denial, SAP school consistency, and all legacy review overloads.
+- Production application remains blocked until the migration tests pass and a safe database validation route is established.
 
 ## Historical migration SQL still missing
 
@@ -122,4 +130,4 @@ Do not create empty placeholder migrations or guess historical SQL. For the live
 
 ## Required follow-up
 
-Recover the missing historical migration files, reconstruct a verified baseline if originals cannot be recovered, then validate a clean local reset and a disposable-project migration replay.
+Recover the missing historical migration files, reconstruct a verified baseline if originals cannot be recovered, then validate a clean local reset and a disposable-project migration replay. The current pending attendance/behaviour migration must remain unapplied to production until its isolated regression checks and deployment path are approved.

@@ -88,3 +88,30 @@ Leaked-password protection should be enabled after reviewing its authentication 
 
 - Added `admin_assign_teacher_to_department`, a SECURITY DEFINER RPC that requires an administrator and only assigns an existing teacher profile. It may align the selected teacher's school to the chosen department and appoint the HOD; anon EXECUTE is revoked.
 - Department assignment now rejects student-to-teacher promotion, restricts HODs to assigning approved teachers in their own school, and preserves the teacher role when a department membership is removed.
+
+
+## Live recheck — 2026-12-17
+
+A read-only recheck of the active Supabase project confirmed:
+
+- attendance_records and behavior_notes remain empty; the earlier authorization finding concerns future writes, not evidence of a student-record disclosure.
+- Their existing policies only compared the record department to the caller profile department. They did not independently require an active department, matching actor/student school, an approved teacher membership, or recorded_by = auth.uid().
+- The exposed review_sap function and all three review_lesson_plan overloads used department HOD membership or department-head identity without consistently checking the actor profile's role, school, and active department. The live membership snapshot contains one school-mismatched non-HOD teacher membership and no school-mismatched HOD membership. This is a boundary-hardening issue; the snapshot did not show a mismatched HOD currently exercising review access.
+- The pending forward-only migration now applies one shared non-exposed HOD predicate to every review overload, checks the SAP row school against its active department, and adds regression coverage for cross-school HOD denial while preserving valid HOD and administrator workflows.
+- Security Advisor reports 27 authenticated-executable SECURITY DEFINER signatures, 51 authenticated-visible public tables in the GraphQL schema, three anon-visible public tables, and leaked-password protection disabled. These are review signals, not proof that every object is exploitable: RLS and per-function authorization remain relevant. No broad revocation of authenticated access was made.
+- The live function ACL check found no anon EXECUTE grants among the reviewed public SECURITY DEFINER functions. The new migration is not applied to production.
+
+Leaked-password protection remains a separate Auth configuration task. It must be enabled through the Supabase Auth settings after reviewing the expected sign-in impact; it is not changed by this SQL migration.
+
+## Advisor disposition — 2026-12-17
+
+The remaining Security Advisor warnings were checked against live grants and RLS rather than mass-revoked:
+
+- All 51 public-schema objects visible to authenticated users have RLS enabled and at least one policy. No authenticated-visible public object in this inventory lacked RLS.
+- The three anon-visible public objects are the public lesson catalogue and store category/product catalogue. Each has RLS enabled and a policy; these are intentional public-read surfaces.
+- The 21 RLS-enabled/no-policy findings are deny-all objects: 17 tables in the non-exposed districtos schema and four internal public tables (anon_lesson_completions, curriculum_chunks, curriculum_documents, teacher_api_keys). None grants SELECT to anon or authenticated. Do not add permissive policies just to silence the lint.
+- The pg_net extension is installed in public and reports extrelocatable = false. It cannot be moved with a simple ALTER EXTENSION SET SCHEMA. Dropping/recreating it could disrupt database HTTP hooks, so the warning is documented rather than changed without a dependency inventory and maintenance plan.
+- Security Advisor returned no performance or health issues at the time of this recheck.
+- The remaining 27 authenticated-executable SECURITY DEFINER signatures are application RPCs already reviewed for caller scoping; do not revoke them indiscriminately. Keep the private-schema HOD helper non-exposed and preserve explicit authorization checks in each RPC.
+
+The only remaining configuration item that needs an administrator action in Supabase Studio is enabling leaked-password protection under Authentication settings. No available project-management action in this workflow exposes that Auth setting, and it has not been changed.
