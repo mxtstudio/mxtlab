@@ -53,6 +53,24 @@ ALTER TABLE public.departments
   ADD CONSTRAINT departments_head_of_department_id_fkey
   FOREIGN KEY (head_of_department_id) REFERENCES public.profiles(id);
 
+CREATE TABLE public.license_keys (
+  key text PRIMARY KEY,
+  profile_id uuid REFERENCES public.profiles(id) ON DELETE SET NULL,
+  tier text NOT NULL CHECK (tier IN ('pro', 'school')),
+  issued_at timestamptz NOT NULL DEFAULT now(),
+  expires_at timestamptz,
+  activated_at timestamptz,
+  is_active boolean NOT NULL DEFAULT true
+);
+ALTER TABLE public.license_keys ENABLE ROW LEVEL SECURITY;
+GRANT SELECT, UPDATE ON public.license_keys TO authenticated;
+CREATE POLICY "Users can view their own license key"
+  ON public.license_keys FOR SELECT TO public
+  USING ((SELECT auth.uid()) = profile_id);
+CREATE POLICY "Users can update their own license key"
+  ON public.license_keys FOR UPDATE TO public
+  USING ((SELECT auth.uid()) = profile_id);
+
 CREATE TABLE public.department_roles (
   department_id uuid NOT NULL REFERENCES public.departments(id),
   profile_id uuid NOT NULL REFERENCES public.profiles(id),
