@@ -25,15 +25,51 @@ CREATE TABLE public.schools (
 CREATE TABLE public.departments (
   id uuid PRIMARY KEY,
   school_id uuid NOT NULL REFERENCES public.schools(id),
-  is_active boolean NOT NULL DEFAULT true
+  name text NOT NULL DEFAULT 'Test Department',
+  display_name text,
+  head_of_department_id uuid,
+  description text,
+  is_active boolean NOT NULL DEFAULT true,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  health_score numeric,
+  health_updated_at timestamptz
 );
 
 CREATE TABLE public.profiles (
   id uuid PRIMARY KEY,
   role text NOT NULL,
+  full_name text,
+  grade_level text,
   school_id uuid REFERENCES public.schools(id),
-  department_id uuid REFERENCES public.departments(id)
+  department_id uuid REFERENCES public.departments(id),
+  subjects text[],
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  current_streak integer NOT NULL DEFAULT 0,
+  longest_streak integer NOT NULL DEFAULT 0,
+  last_activity_date date
 );
+ALTER TABLE public.departments
+  ADD CONSTRAINT departments_head_of_department_id_fkey
+  FOREIGN KEY (head_of_department_id) REFERENCES public.profiles(id);
+
+CREATE TABLE public.license_keys (
+  key text PRIMARY KEY,
+  profile_id uuid REFERENCES public.profiles(id) ON DELETE SET NULL,
+  tier text NOT NULL CHECK (tier IN ('pro', 'school')),
+  issued_at timestamptz NOT NULL DEFAULT now(),
+  expires_at timestamptz,
+  activated_at timestamptz,
+  is_active boolean NOT NULL DEFAULT true
+);
+ALTER TABLE public.license_keys ENABLE ROW LEVEL SECURITY;
+GRANT SELECT, UPDATE ON public.license_keys TO authenticated;
+CREATE POLICY "Users can view their own license key"
+  ON public.license_keys FOR SELECT TO public
+  USING ((SELECT auth.uid()) = profile_id);
+CREATE POLICY "Users can update their own license key"
+  ON public.license_keys FOR UPDATE TO public
+  USING ((SELECT auth.uid()) = profile_id);
 
 CREATE TABLE public.department_roles (
   department_id uuid NOT NULL REFERENCES public.departments(id),
@@ -135,6 +171,30 @@ BEGIN
 END;
 $function$;
 
+-- Baseline profile/department policies mirror the live policies being hardened.
+ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.departments ENABLE ROW LEVEL SECURITY;
+GRANT SELECT, UPDATE ON public.profiles, public.departments TO authenticated;
+
+CREATE POLICY profiles_select_fixture
+  ON public.profiles FOR SELECT TO authenticated USING (true);
+CREATE POLICY departments_select_fixture
+  ON public.departments FOR SELECT TO authenticated USING (true);
+CREATE POLICY profiles_update_merged
+  ON public.profiles FOR UPDATE TO public
+  USING (public.current_role_is_admin() OR (SELECT auth.uid()) = id)
+  WITH CHECK (
+    public.current_role_is_admin()
+    OR (
+      (SELECT auth.uid()) = id
+      AND role = (SELECT p.role FROM public.profiles p WHERE p.id = (SELECT auth.uid()))
+      AND NOT (school_id IS DISTINCT FROM
+        (SELECT p.school_id FROM public.profiles p WHERE p.id = (SELECT auth.uid())))
+    )
+  );
+CREATE POLICY "hod or admin updates department"
+  ON public.departments FOR UPDATE TO authenticated
+  USING (head_of_department_id = (SELECT auth.uid()) OR public.current_role_is_admin());
 
 -- Minimal teacher-request fixture for school/department insert-policy regression.
 CREATE TABLE public.teacher_requests (
