@@ -34,7 +34,7 @@ async function collectHtmlFiles(directory = '.') {
 
 function validateInlineScripts(html, filename) {
   let index = 0;
-  for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
+  for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)) {
     const attributes = match[1] || '';
     const source = match[2].trim();
     if (!source || /\bsrc\s*=/.test(attributes) ||
@@ -48,6 +48,7 @@ function validateInlineScripts(html, filename) {
 }
 
 validateInlineScripts('<script>const fixture = true;</script >', 'closing-tag-whitespace-fixture');
+validateInlineScripts('<script>const fixture = true;</script\t\n bar>', 'closing-tag-extended-whitespace-fixture');
 
 function assertStorageCallsGuarded(source, filename) {
   const lines = source.split(/\r?\n/);
