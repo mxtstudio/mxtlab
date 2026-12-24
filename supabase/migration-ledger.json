@@ -447,6 +447,10 @@
     {
       "version": "20261215120000",
       "name": "harden_school_department_authorization_boundaries"
+    },
+    {
+      "version": "20261225120000",
+      "name": "fix_teacher_request_school_scope_policy"
     }
   ]
 }

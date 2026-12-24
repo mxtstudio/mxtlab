@@ -357,6 +357,65 @@ SELECT public.review_lesson_plan(
   'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb7'::uuid, 'APPROVED'::text, 'valid admin'
 );
 
+-- Leave the authenticated admin context before seeding cross-school fixture data.
+RESET ROLE;
+
+-- Seed the second school's department as the fixture owner before applying the
+-- authenticated role; the authenticated test actor must not be able to create departments.
+INSERT INTO public.departments (id, school_id, is_active)
+VALUES ('33333333-3333-4333-8333-333333333334',
+        '22222222-2222-4222-8222-222222222222', true);
+
+-- Teacher-request INSERT must bind both school and department to the selected department.
+SET LOCAL ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub', '44444444-4444-4444-8444-444444444444', true);
+
+INSERT INTO public.teacher_requests (requested_by, school_id, department_id)
+VALUES ('44444444-4444-4444-8444-444444444444',
+        '11111111-1111-4111-8111-111111111111',
+        '33333333-3333-4333-8333-333333333333');
+
+DO $teacher_request_scope$
+BEGIN
+  -- A teacher cannot create a request that targets a different school.
+  BEGIN
+    INSERT INTO public.teacher_requests (requested_by, school_id, department_id)
+    VALUES ('44444444-4444-4444-8444-444444444444',
+            '22222222-2222-4222-8222-222222222222',
+            '33333333-3333-4333-8333-333333333334');
+    RAISE EXCEPTION 'CROSS_SCHOOL_TEACHER_REQUEST_WAS_NOT_REJECTED';
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLSTATE = 'P0001' AND SQLERRM = 'CROSS_SCHOOL_TEACHER_REQUEST_WAS_NOT_REJECTED' THEN RAISE; END IF;
+    IF SQLSTATE <> '42501' THEN RAISE; END IF;
+  END;
+
+  -- A request cannot claim the actor's school while targeting another school's department.
+  BEGIN
+    INSERT INTO public.teacher_requests (requested_by, school_id, department_id)
+    VALUES ('44444444-4444-4444-8444-444444444444',
+            '11111111-1111-4111-8111-111111111111',
+            '33333333-3333-4333-8333-333333333334');
+    RAISE EXCEPTION 'MISMATCHED_DEPARTMENT_TEACHER_REQUEST_WAS_NOT_REJECTED';
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLSTATE = 'P0001' AND SQLERRM = 'MISMATCHED_DEPARTMENT_TEACHER_REQUEST_WAS_NOT_REJECTED' THEN RAISE; END IF;
+    IF SQLSTATE <> '42501' THEN RAISE; END IF;
+  END;
+
+  -- An administrator cannot submit a teacher's department request.
+  PERFORM set_config('request.jwt.claim.sub', '88888888-8888-4888-8888-888888888888', true);
+  BEGIN
+    INSERT INTO public.teacher_requests (requested_by, school_id, department_id)
+    VALUES ('88888888-8888-4888-8888-888888888888',
+            '11111111-1111-4111-8111-111111111111',
+            '33333333-3333-4333-8333-333333333333');
+    RAISE EXCEPTION 'ADMIN_TEACHER_REQUEST_WAS_NOT_REJECTED';
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLSTATE = 'P0001' AND SQLERRM = 'ADMIN_TEACHER_REQUEST_WAS_NOT_REJECTED' THEN RAISE; END IF;
+    IF SQLSTATE <> '42501' THEN RAISE; END IF;
+  END;
+END;
+$teacher_request_scope$;
+
 RESET ROLE;
 ROLLBACK;
 

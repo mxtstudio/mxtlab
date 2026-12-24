@@ -134,3 +134,21 @@ BEGIN
   RETURN;
 END;
 $function$;
+
+
+-- Minimal teacher-request fixture for school/department insert-policy regression.
+CREATE TABLE public.teacher_requests (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  requested_by uuid NOT NULL REFERENCES public.profiles(id),
+  school_id uuid NOT NULL REFERENCES public.schools(id),
+  department_id uuid NOT NULL REFERENCES public.departments(id),
+  status text NOT NULL DEFAULT 'pending',
+  hod_id uuid REFERENCES public.profiles(id),
+  hod_feedback text,
+  hod_decided_at timestamptz
+);
+ALTER TABLE public.teacher_requests ENABLE ROW LEVEL SECURITY;
+GRANT INSERT ON public.teacher_requests TO authenticated;
+
+-- Match production grants needed by policy subqueries in the teacher-request checks.
+GRANT SELECT ON public.profiles, public.departments TO authenticated;
