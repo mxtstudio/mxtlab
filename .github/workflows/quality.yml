@@ -120,6 +120,11 @@ jobs:
           PGPASSWORD: postgres
         run: psql --host 127.0.0.1 --username postgres --dbname mxtlab_test --set ON_ERROR_STOP=1 --file supabase/migrations/20261215120000_harden_school_department_authorization_boundaries.sql
 
+      - name: Apply teacher-request school-scope policy migration
+        env:
+          PGPASSWORD: postgres
+        run: psql --host 127.0.0.1 --username postgres --dbname mxtlab_test --set ON_ERROR_STOP=1 --file supabase/migrations/20261225120000_fix_teacher_request_school_scope_policy.sql
+
       - name: Run rollback-only authorization regression tests
         env:
           PGPASSWORD: postgres
