@@ -87,3 +87,11 @@ CREATE TRIGGER guard_hod_department_control_fields
 BEFORE UPDATE ON public.departments
 FOR EACH ROW
 EXECUTE FUNCTION mxt_private.guard_hod_department_update();
+
+-- License entitlements are server-managed. No client code currently depends on
+-- direct authenticated updates, and a caller must not be able to upgrade or
+-- extend their own key by changing tier, expiry, or activation state.
+DROP POLICY IF EXISTS "Users can update their own license key"
+  ON public.license_keys;
+REVOKE UPDATE ON TABLE public.license_keys
+  FROM PUBLIC, anon, authenticated;
