@@ -455,6 +455,10 @@
     {
       "version": "20261225130000",
       "name": "lock_profile_and_department_self_service_fields"
+    },
+    {
+      "version": "20261225140000",
+      "name": "allow_sentinel_teacher_explicit_department_membership"
     }
   ]
 }
