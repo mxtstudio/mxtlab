@@ -149,3 +149,6 @@ CREATE TABLE public.teacher_requests (
 );
 ALTER TABLE public.teacher_requests ENABLE ROW LEVEL SECURITY;
 GRANT INSERT ON public.teacher_requests TO authenticated;
+
+-- Match production grants needed by policy subqueries in the teacher-request checks.
+GRANT SELECT ON public.profiles, public.departments TO authenticated;
