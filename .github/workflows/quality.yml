@@ -130,6 +130,11 @@ jobs:
           PGPASSWORD: postgres
         run: psql --host 127.0.0.1 --username postgres --dbname mxtlab_test --set ON_ERROR_STOP=1 --file supabase/migrations/20261225130000_lock_profile_and_department_self_service_fields.sql
 
+      - name: Apply explicit sentinel department membership migration
+        env:
+          PGPASSWORD: postgres
+        run: psql --host 127.0.0.1 --username postgres --dbname mxtlab_test --set ON_ERROR_STOP=1 --file supabase/migrations/20261225140000_allow_sentinel_teacher_explicit_department_membership.sql
+
       - name: Run rollback-only attendance and behaviour authorization tests
         env:
           PGPASSWORD: postgres
