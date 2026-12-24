@@ -357,6 +357,8 @@ SELECT public.review_lesson_plan(
   'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb7'::uuid, 'APPROVED'::text, 'valid admin'
 );
 
+-- Leave the authenticated admin context before seeding cross-school fixture data.
+RESET ROLE;
 
 -- Seed the second school's department as the fixture owner before applying the
 -- authenticated role; the authenticated test actor must not be able to create departments.
