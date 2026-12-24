@@ -53,7 +53,7 @@ WITH CHECK (
 );
 
 CREATE SCHEMA IF NOT EXISTS mxt_private;
-REVOKE ALL ON SCHEMA mxt_private FROM PUBLIC, anon, authenticated;
+REVOKE CREATE ON SCHEMA mxt_private FROM PUBLIC, anon, authenticated;
 GRANT USAGE ON SCHEMA mxt_private TO authenticated;
 
 CREATE OR REPLACE FUNCTION mxt_private.guard_hod_department_update()
