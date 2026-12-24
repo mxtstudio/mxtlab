@@ -358,12 +358,15 @@ SELECT public.review_lesson_plan(
 );
 
 
--- Teacher-request INSERT must bind both school and department to the selected department.
-SET LOCAL ROLE authenticated;
-SELECT set_config('request.jwt.claim.sub', '44444444-4444-4444-8444-444444444444', true);
+-- Seed the second school's department as the fixture owner before applying the
+-- authenticated role; the authenticated test actor must not be able to create departments.
 INSERT INTO public.departments (id, school_id, is_active)
 VALUES ('33333333-3333-4333-8333-333333333334',
         '22222222-2222-4222-8222-222222222222', true);
+
+-- Teacher-request INSERT must bind both school and department to the selected department.
+SET LOCAL ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub', '44444444-4444-4444-8444-444444444444', true);
 
 INSERT INTO public.teacher_requests (requested_by, school_id, department_id)
 VALUES ('44444444-4444-4444-8444-444444444444',
