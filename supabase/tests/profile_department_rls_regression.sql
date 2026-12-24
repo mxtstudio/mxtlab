@@ -26,8 +26,43 @@ UPDATE public.profiles
    SET department_id = '33333333-3333-4333-8333-333333333333'
  WHERE id = '44444444-4444-4444-8444-444444444444';
 
+INSERT INTO public.license_keys (key, profile_id, tier, issued_at, expires_at, is_active)
+VALUES ('MXT-TEST-LICENSE-001', '44444444-4444-4444-8444-444444444444',
+        'pro', now(), now() + interval '30 days', true);
+
 SET LOCAL ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub', '44444444-4444-4444-8444-444444444444', true);
+
+-- A user can read their own entitlement but cannot mutate the license table directly.
+DO $license_entitlement_guard$
+DECLARE v_count integer;
+BEGIN
+  SELECT count(*) INTO v_count FROM public.license_keys
+   WHERE profile_id = '44444444-4444-4444-8444-444444444444';
+  IF v_count <> 1 THEN RAISE EXCEPTION 'OWNER_CANNOT_READ_OWN_LICENSE_KEY'; END IF;
+
+  BEGIN
+    UPDATE public.license_keys SET tier = 'school'
+     WHERE key = 'MXT-TEST-LICENSE-001';
+    RAISE EXCEPTION 'SELF_SERVICE_LICENSE_TIER_CHANGE_WAS_NOT_REJECTED';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+
+  BEGIN
+    UPDATE public.license_keys SET expires_at = now() + interval '10 years'
+     WHERE key = 'MXT-TEST-LICENSE-001';
+    RAISE EXCEPTION 'SELF_SERVICE_LICENSE_EXPIRY_CHANGE_WAS_NOT_REJECTED';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+
+  BEGIN
+    UPDATE public.license_keys SET is_active = true
+     WHERE key = 'MXT-TEST-LICENSE-001';
+    RAISE EXCEPTION 'SELF_SERVICE_LICENSE_ACTIVATION_CHANGE_WAS_NOT_REJECTED';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+END;
+$license_entitlement_guard$;
 
 -- A teacher can edit ordinary profile details.
 UPDATE public.profiles
