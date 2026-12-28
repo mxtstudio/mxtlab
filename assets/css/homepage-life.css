@@ -1,0 +1,67 @@
+/* MXT Lab — living homepage layer. Scoped to the home page; no global component rewrites. */
+#page-home .home-life-section{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(52px,7vw,88px) 0;
+  background:linear-gradient(180deg,#eee8d9 0%,#f7f3ea 100%);
+  border-top:1px solid rgba(70,65,52,.08);
+  border-bottom:1px solid rgba(70,65,52,.08);
+}
+#page-home .home-life-section::before{
+  content:"";position:absolute;z-index:-1;width:420px;height:420px;right:-160px;top:-190px;
+  border:1px solid rgba(152,67,47,.14);border-radius:50%;
+  box-shadow:0 0 0 34px rgba(152,67,47,.025),0 0 0 72px rgba(152,67,47,.02);
+}
+#page-home .home-life-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:30px}
+#page-home .home-life-head .subtext{max-width:620px;margin-top:12px}
+#page-home .home-life-grid{display:grid;grid-template-columns:1.18fr 1fr 1fr;gap:16px;align-items:stretch}
+#page-home .home-life-card{
+  min-width:0;overflow:hidden;display:flex;flex-direction:column;
+  border:1px solid rgba(53,49,40,.11);border-radius:18px;background:#fff;
+  box-shadow:0 8px 26px rgba(49,43,31,.055);
+  transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease;
+}
+#page-home .home-life-card:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(49,43,31,.12);border-color:rgba(152,67,47,.3)}
+#page-home .home-life-image{height:190px;overflow:hidden;background:#d9d4c5;position:relative}
+#page-home .home-life-card:first-child .home-life-image{height:230px}
+#page-home .home-life-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+#page-home .home-life-card:hover .home-life-image img{transform:scale(1.045)}
+#page-home .home-life-copy{padding:21px 22px 23px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+#page-home .home-life-kicker{font-size:.67rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#98432f;margin-bottom:8px}
+#page-home .home-life-copy h3{font-size:clamp(1.12rem,1.8vw,1.42rem);line-height:1.2;margin-bottom:9px;color:#282923}
+#page-home .home-life-copy p{font-size:.88rem;line-height:1.7;color:#56574f;margin-bottom:17px}
+#page-home .home-life-link{margin-top:auto;display:inline-flex;align-items:center;gap:7px;color:#853b29;font-size:.82rem;font-weight:800}
+#page-home .home-life-link:hover{text-decoration:underline;text-underline-offset:4px}
+#page-home .home-subject-card{position:relative;overflow:hidden}
+#page-home .home-subject-card::after{
+  content:"";position:absolute;width:112px;height:112px;right:-35px;bottom:-45px;border-radius:50%;
+  border:1px solid rgba(152,67,47,.12);box-shadow:0 0 0 15px rgba(152,67,47,.025);
+  pointer-events:none;
+}
+#page-home .home-subject-featured::after{border-color:rgba(255,255,255,.22);box-shadow:0 0 0 15px rgba(255,255,255,.045)}
+#page-home .home-subject-icon{width:50px;height:50px;border-radius:15px}
+#page-home .home-subject-card h3{letter-spacing:-.035em}
+#page-home .home-subject-card:not(.home-subject-featured){background:linear-gradient(155deg,#fff 0%,#f7f4ec 100%)}
+#page-home .home-subject-card:not(.home-subject-featured):hover{background:#fff}
+#page-home .strands-grid .strand-card{min-height:300px}
+#page-home .strand-card-content{padding:22px}
+#page-home .strand-card h3{font-size:1.16rem}
+#page-home .strand-card p{font-size:.82rem;line-height:1.65}
+@media(max-width:900px){
+  #page-home .home-life-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #page-home .home-life-card:first-child{grid-column:1/-1}
+  #page-home .home-life-card:first-child .home-life-image{height:260px}
+}
+@media(max-width:600px){
+  #page-home .home-life-section{padding:48px 0}
+  #page-home .home-life-head{align-items:flex-start;flex-direction:column;gap:16px;margin-bottom:22px}
+  #page-home .home-life-grid{grid-template-columns:1fr;gap:13px}
+  #page-home .home-life-card:first-child{grid-column:auto}
+  #page-home .home-life-image,#page-home .home-life-card:first-child .home-life-image{height:205px}
+  #page-home .home-life-copy{padding:18px 19px 20px}
+  #page-home .home-life-copy h3{font-size:1.25rem}
+  #page-home .home-life-copy p{font-size:.9rem}
+  #page-home .strands-grid .strand-card{min-height:250px}
+}
+@media(prefers-reduced-motion:reduce){
+  #page-home .home-life-card,#page-home .home-life-image img{transition:none}
+}
