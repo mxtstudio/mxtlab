@@ -110,3 +110,9 @@
  #page-home .hero-story-footer{font-size:.62rem}
 }
 @media(prefers-reduced-motion:reduce){#page-home .hero-photo img{transition:none}}
+
+/* Content-first safety net: homepage content must remain visible if reveal JS is delayed or unavailable. */
+#page-home [data-reveal]{
+  opacity:1!important;
+  transform:none!important;
+}
