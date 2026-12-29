@@ -169,6 +169,7 @@
           <button class="tos-tab" data-tab="queue" id="tos-tab-queue" style="display:none">Approval queue</button>
           <button class="tos-tab" data-tab="resources">Resources</button>
           <button class="tos-tab" data-tab="results">Results</button>
+          <button class="tos-tab" data-tab="tools">Teaching tools</button>
           <button class="tos-tab" data-tab="curriculum">Curriculum</button>
           <button class="tos-tab" data-tab="admin" id="tos-tab-admin" style="display:none">Admin</button>
         </nav>
@@ -177,6 +178,7 @@
         <div id="tos-panel-queue" style="display:none"></div>
         <div id="tos-panel-resources" style="display:none"></div>
         <div id="tos-panel-results" style="display:none"></div>
+        <div id="tos-panel-tools" style="display:none"></div>
         <div id="tos-panel-curriculum" style="display:none"></div>
         <div id="tos-panel-admin" style="display:none"></div>
       </div>
@@ -187,6 +189,7 @@
   <script type="module" src="/assets/js/auth.js"></script>
   <script type="module">
     import { supabase, getCurrentUserProfile, signInWithGoogle } from '/assets/js/auth.js';
+    import { renderProductivityTools } from '/assets/js/teacher-productivity.js';
 
     const SUBJECTS = ['Agriculture', 'Maths', 'PD', 'Physics', 'Biology', 'Chemistry', 'TIA'];
     const STRANDS = ['CROPS', 'ANIMALS', 'AQUACULTURE', 'NATURAL_RESOURCES', 'AGRIBUSINESS'];
@@ -899,8 +902,8 @@
         document.getElementById('tos-tab-admin').style.display = 'inline-block';
       }
 
-      const panels = { mine: 'tos-panel-mine', queue: 'tos-panel-queue', resources: 'tos-panel-resources', results: 'tos-panel-results', curriculum: 'tos-panel-curriculum', admin: 'tos-panel-admin' };
-      const renderers = { mine: renderMine, queue: renderQueue, resources: renderResources, results: renderResults, curriculum: renderCurriculum, admin: renderAdmin };
+      const panels = { mine: 'tos-panel-mine', queue: 'tos-panel-queue', resources: 'tos-panel-resources', results: 'tos-panel-results', tools: 'tos-panel-tools', curriculum: 'tos-panel-curriculum', admin: 'tos-panel-admin' };
+      const renderers = { mine: renderMine, queue: renderQueue, resources: renderResources, results: renderResults, tools: () => renderProductivityTools(document.getElementById('tos-panel-tools'), { department: department?.display_name || 'Department' }), curriculum: renderCurriculum, admin: renderAdmin };
 
       document.querySelectorAll('.tos-tab').forEach(tab => {
         tab.onclick = () => {
