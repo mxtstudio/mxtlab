@@ -25,7 +25,10 @@ export function renderProductivityTools(panel, context = {}) {
       @media print{
         body.tp-printing *{visibility:hidden!important}
         body.tp-printing #tp-print-area,body.tp-printing #tp-print-area *{visibility:visible!important}
-        body.tp-printing #tp-print-area{position:absolute;inset:0;width:100%;max-width:none;margin:0;padding:12mm;box-sizing:border-box;border:0}
+        body.tp-printing #tp-print-area{display:block!important;position:absolute;inset:0;width:100%;max-width:none;margin:0;padding:12mm;box-sizing:border-box;border:0}
+        body.tp-printing-guide *{visibility:hidden!important}
+        body.tp-printing-guide #tp-teacher-print-area,body.tp-printing-guide #tp-teacher-print-area *{visibility:visible!important}
+        body.tp-printing-guide #tp-teacher-print-area{display:block!important;position:absolute;inset:0;width:100%;max-width:none;margin:0;padding:12mm;box-sizing:border-box;border:0}
         @page{size:A4;margin:12mm}
       }
     </style>
@@ -39,10 +42,12 @@ export function renderProductivityTools(panel, context = {}) {
       <div id="tp-preview" class="tp-preview" aria-live="polite">Complete the fields and choose Preview document.</div>
     </section>
     <div id="tp-print-area" hidden></div>
+    <div id="tp-teacher-print-area" hidden></div>
   `;
   const formHost = panel.querySelector('#tp-tool-form');
   const preview = panel.querySelector('#tp-preview');
   const printArea = panel.querySelector('#tp-print-area');
+  const teacherPrintArea = panel.querySelector('#tp-teacher-print-area');
   let activeTool = 'lesson';
 
   function renderForm() {
@@ -74,6 +79,15 @@ export function renderProductivityTools(panel, context = {}) {
         <div class="tp-actions"><button class="tp-btn tp-btn-primary" type="submit">Preview document</button><button class="tp-btn" type="reset">Clear fields</button></div>
         <p class="tp-note">Use curriculum outcomes and school assessment requirements to verify the content before issuing it to learners.</p>
       </form>`;
+    formHost.querySelector('#tp-form').addEventListener('reset', () => {
+      window.setTimeout(() => {
+        printArea.hidden = true;
+        printArea.innerHTML = '';
+        teacherPrintArea.hidden = true;
+        teacherPrintArea.innerHTML = '';
+        preview.textContent = 'Complete the fields and choose Preview document.';
+      }, 0);
+    });
     formHost.querySelector('#tp-form').addEventListener('submit', event => {
       event.preventDefault();
       const data = Object.fromEntries(new FormData(event.currentTarget).entries());
@@ -83,22 +97,37 @@ export function renderProductivityTools(panel, context = {}) {
       if (isLesson) {
         body = list('Learning objectives', lines(data.objectives)) + list('Teaching and learning materials', lines(data.materials)) + (data.activities ? `<h2>Lesson sequence and activities</h2><p>${esc(data.activities).replace(/\n/g,'<br>')}</p>` : '') + (data.checking ? `<h2>Assessment for learning</h2><p>${esc(data.checking).replace(/\n/g,'<br>')}</p>` : '') + (data.homework ? `<h2>Homework / follow-up</h2><p>${esc(data.homework).replace(/\n/g,'<br>')}</p>` : '');
       } else {
-        body = `<p><strong>Instructions:</strong> ${esc(data.instructions)}</p><p><strong>Total marks:</strong> ${esc(data.marks)}</p><ol>${lines(data.questions).map(q => `<li>${esc(q)}</li>`).join('')}</ol>` + (data.marking ? `<hr><h2>Teacher marking guide</h2><p>${esc(data.marking).replace(/\n/g,'<br>')}</p>` : '');
+        body = `<p><strong>Instructions:</strong> ${esc(data.instructions)}</p><p><strong>Total marks:</strong> ${esc(data.marks)}</p><ol>${lines(data.questions).map(q => `<li>${esc(q)}</li>`).join('')}</ol>`;
       }
       printArea.innerHTML = `<article class="tp-output">${header}${body}<p style="margin-top:28px;font-size:11px;color:#555">Prepared with MXT Lab · Review and adapt to the approved school curriculum.</p></article>`;
       printArea.hidden = false;
-      preview.innerHTML = `<h3>Document preview ready</h3><p>${esc(data.title || 'Untitled document')} · ${esc(data.grade)} · ${esc(data.subject)}</p><div class="tp-actions"><button type="button" class="tp-btn tp-btn-primary" id="tp-print">Print / Save as PDF</button></div>`;
+      const hasTeacherGuide = !isLesson && Boolean(String(data.marking || '').trim());
+      teacherPrintArea.innerHTML = hasTeacherGuide
+        ? `<article class="tp-output"><h1>Teacher copy — marking guide</h1>${header.replace('<h1>', '<h2>').replace('</h1>', '</h2>')}<h2>Expected answers and marking guidance</h2><p>${esc(data.marking).replace(/\n/g,'<br>')}</p><p style="margin-top:28px;font-size:11px;color:#555">Confidential teacher reference · Do not distribute with the student paper.</p></article>`
+        : '';
+      teacherPrintArea.hidden = !hasTeacherGuide;
+      preview.innerHTML = `<h3>Document preview ready</h3><p>${esc(data.title || 'Untitled document')} · ${esc(data.grade)} · ${esc(data.subject)}</p><div class="tp-actions"><button type="button" class="tp-btn tp-btn-primary" id="tp-print">Print student document</button>${hasTeacherGuide ? '<button type="button" class="tp-btn" id="tp-print-guide">Print teacher marking guide</button>' : ''}</div>`;
       preview.querySelector('#tp-print').addEventListener('click', () => {
         document.body.classList.add('tp-printing');
         window.print();
         window.setTimeout(() => document.body.classList.remove('tp-printing'), 500);
       });
+      if (hasTeacherGuide) {
+        preview.querySelector('#tp-print-guide').addEventListener('click', () => {
+          document.body.classList.add('tp-printing-guide');
+          window.print();
+          window.setTimeout(() => document.body.classList.remove('tp-printing-guide'), 500);
+        });
+      }
     });
   }
   panel.querySelectorAll('[data-tool]').forEach(button => button.addEventListener('click', () => {
     activeTool = button.dataset.tool;
     panel.querySelectorAll('[data-tool]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
     printArea.hidden = true;
+    printArea.innerHTML = '';
+    teacherPrintArea.hidden = true;
+    teacherPrintArea.innerHTML = '';
     preview.textContent = 'Complete the fields and choose Preview document.';
     renderForm();
   }));
