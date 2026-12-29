@@ -3,10 +3,10 @@
 ## Live project snapshot
 
 - Project: `MXTLAB PROJECT`
-- Snapshot date: 17 December 2026
-- Applied migrations in the live ledger: **110**
-- Active migration files: **23** (22 applied sources and 1 pending security migration)
-- Historical migration SQL files still missing from the repository: **88**
+- Snapshot date: 28 December 2026
+- Applied migrations in the live ledger: **114**
+- Active migration files: **22** (all 22 source files correspond to applied ledger entries)
+- Historical migration SQL files still missing from the repository: **92**
 
 The live database is operating with the current schema. This is a source-control reproducibility issue, not a claim that live objects are missing.
 
@@ -23,13 +23,18 @@ The live database is operating with the current schema. This is a source-control
 - Client roles no longer have TRUNCATE/REFERENCES/TRIGGER privileges. Anonymous users are read-only on the public lesson/store catalogue; unused anonymous completion and internal curriculum/token/rate-limit tables are no longer directly exposed.
 - Future public-schema tables, sequences and functions created by `postgres` no longer inherit client grants by default. New migrations must explicitly grant only the required access.
 
-## Pending migration (not applied to production)
+## Authorization migration regression fixtures
 
-- `20261215120000_harden_school_department_authorization_boundaries.sql` tightens attendance and behaviour record access by checking the actor's school, active department membership, student school, and recorder identity. It also prevents client-side reassignment of attendance recorder attribution.
-- The migration is recorded separately as pending and is not included in the live applied-migration ledger.
-- It also hardens every review_lesson_plan overload and review_sap so HOD authority requires an active department, matching teacher profile school, matching profile department, and explicit HOD membership. SAP rows must match their department school.
-- A disposable PostgreSQL 17 CI fixture and rollback-only regression script exercise valid same-school access, cross-school rejection, membership checks, recorder spoofing, update boundaries, mismatched-school HOD denial, SAP school consistency, and all legacy review overloads.
-- Production application remains blocked until the migration tests pass and a safe database validation route is established.
+Four earlier SQL revisions are retained under `supabase/tests/fixtures/authorization-migrations/` for the disposable PostgreSQL authorization regression workflow only. They are not active Supabase migrations and must not be pushed to the production database.
+
+The live ledger records the corresponding later applied migration versions:
+
+- `20261215120000_harden_school_department_authorization_boundaries.sql` → applied version `20261228003922`
+- `20261225120000_fix_teacher_request_school_scope_policy.sql` → applied version `20261228003924`
+- `20261225130000_lock_profile_and_department_self_service_fields.sql` → applied version `20261228003926`
+- `20261225140000_allow_sentinel_teacher_explicit_department_membership.sql` → applied version `20261228003928`
+
+The fixture copies are applied only to a disposable PostgreSQL 17 CI database and then exercised by rollback-only authorization tests. The production migration ledger remains authoritative; the fixture files are deliberately kept outside `supabase/migrations/` so they cannot be mistaken for unapplied production migrations.
 
 ## Historical migration SQL still missing
 
