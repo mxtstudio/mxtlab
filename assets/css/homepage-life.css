@@ -66,6 +66,13 @@
   #page-home .home-life-card,#page-home .home-life-image img{transition:none}
 }
 
+/* Secondary subject links keep the visual hero representative of the full learning platform. */
+#page-home .hero-learning-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#page-home .hero-learning-links .sc{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 12px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(255,255,255,.09);color:#fff;font-size:.75rem;font-weight:700;text-decoration:none;backdrop-filter:blur(8px)}
+#page-home .hero-learning-links .sc:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.55)}
+#page-home .hero-learning-links .sc:focus-visible{outline:3px solid #f1c9b8;outline-offset:3px}
+@media(max-width:600px){#page-home .hero-learning-links{gap:6px}#page-home .hero-learning-links .sc{min-height:34px;padding:6px 10px;font-size:.72rem}}
+
 /* HERO STORY — photography and purposeful copy replace the stack of text cards. */
 #page-home .hero{padding:clamp(58px,7vw,88px) 0 clamp(54px,6vw,76px);background-position:center 42%}
 #page-home .hero::before{background:linear-gradient(105deg,rgba(8,20,12,.91) 0%,rgba(12,29,17,.78) 54%,rgba(12,29,17,.48) 100%)}
