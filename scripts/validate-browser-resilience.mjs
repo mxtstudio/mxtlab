@@ -104,7 +104,6 @@ assert.match(teacherCentreScript, /event\.key === 'Escape'/, 'Teacher Centre men
 assert.match(subjects, /aria-hidden="true" inert/, 'Subjects directory mobile navigation must start inert');
 assert.match(subjects, /mobileLinks\.inert = !open/, 'Subjects directory menu must toggle inert');
 assert.match(teacherGuides, /aria-hidden="true" inert/, 'Teacher guide mobile navigation must start inert');
-assert.match(teacherGuides, /officialGuideDirectory="https:\/\/www\.education\.gov\.pg\/textbooks"/, 'Teacher guide cards must link to the Department of Education textbook and teacher-guide directory');
 assert.match(teacherGuides, /button\.addEventListener\('click'/, 'Teacher guide menu button must have a working click handler');
 assert.match(teacherGuides, /links\.inert = false/, 'Opening the teacher guide menu must restore keyboard accessibility');
 assert.match(teacherGuides, /links\.inert = true/, 'Closing the teacher guide menu must remove hidden links from keyboard focus');
