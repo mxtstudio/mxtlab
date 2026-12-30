@@ -48,7 +48,7 @@ function databaseFailure(operation: string, error: { message?: string; code?: st
 
 export async function GET(request: Request): Promise<Response> {
   const authHeader = request.headers.get('authorization');
-  const match = authHeader?.match(/^Bearer\\s+(.+)$/i);
+  const match = authHeader?.match(/^Bearer\s+(.+)$/i);
   if (!match) return unauthorized();
   const userId = await verifySupabaseAccessToken(match[1].trim());
   if (!userId) return unauthorized();
