@@ -30,33 +30,44 @@ async function verifySupabaseAccessToken(token: string): Promise<string | null> 
 }
 
 function unauthorized(): Response {
-  return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401, headers: { 'content-type': 'application/json' } });
+  return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401, headers: { 'content-type': 'application/json', 'cache-control': 'private, no-store' } });
+}
+
+function databaseFailure(operation: string, error: { message?: string; code?: string }): Response {
+  // Keep database diagnostics in server logs; never expose schema/query details to callers.
+  console.error('[curriculum/subjects] database operation failed', {
+    operation,
+    code: error.code ?? 'unknown',
+    message: error.message ?? 'No database error message supplied',
+  });
+  return new Response(JSON.stringify({ error: 'Unable to load curriculum data' }), {
+    status: 500,
+    headers: { 'content-type': 'application/json', 'cache-control': 'private, no-store' },
+  });
 }
 
 export async function GET(request: Request): Promise<Response> {
   const authHeader = request.headers.get('authorization');
-  const match = authHeader?.match(/^Bearer\s+(.+)$/i);
+  const match = authHeader?.match(/^Bearer\\s+(.+)$/i);
   if (!match) return unauthorized();
   const userId = await verifySupabaseAccessToken(match[1].trim());
   if (!userId) return unauthorized();
 
-  // Run inside async local storage for consistency (not strictly needed here)
   return authContext.run({ userId }, async () => {
     const supabase = getServiceClient();
     const { data: subjects, error: subErr } = await supabase.from('subjects').select('*');
-    if (subErr) return new Response(JSON.stringify({ error: subErr.message }), { status: 500 });
+    if (subErr) return databaseFailure('subjects', subErr);
     const { data: strands, error: strandErr } = await supabase.from('strands').select('*');
-    if (strandErr) return new Response(JSON.stringify({ error: strandErr.message }), { status: 500 });
+    if (strandErr) return databaseFailure('strands', strandErr);
     const { data: units, error: unitErr } = await supabase.from('units').select('*');
-    if (unitErr) return new Response(JSON.stringify({ error: unitErr.message }), { status: 500 });
+    if (unitErr) return databaseFailure('units', unitErr);
     const { data: standards, error: stdErr } = await supabase.from('content_standards').select('*');
-    if (stdErr) return new Response(JSON.stringify({ error: stdErr.message }), { status: 500 });
+    if (stdErr) return databaseFailure('content_standards', stdErr);
     const { data: benchmarks, error: bmErr } = await supabase.from('benchmarks').select('*');
-    if (bmErr) return new Response(JSON.stringify({ error: bmErr.message }), { status: 500 });
+    if (bmErr) return databaseFailure('benchmarks', bmErr);
     const { data: topics, error: topErr } = await supabase.from('topics').select('*');
-    if (topErr) return new Response(JSON.stringify({ error: topErr.message }), { status: 500 });
+    if (topErr) return databaseFailure('topics', topErr);
 
-    // Simple nesting algorithm
     const topicsByBenchmark = topics.reduce((acc, t) => {
       (acc[t.benchmark_id] = acc[t.benchmark_id] || []).push(t);
       return acc;
@@ -69,7 +80,7 @@ export async function GET(request: Request): Promise<Response> {
 
     return new Response(JSON.stringify({ curriculum: subjectsNested }), {
       status: 200,
-      headers: { 'content-type': 'application/json' },
+      headers: { 'content-type': 'application/json', 'cache-control': 'private, no-store' },
     });
   });
 }
