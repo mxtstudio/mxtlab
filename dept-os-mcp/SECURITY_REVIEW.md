@@ -1,14 +1,32 @@
-# MCP Security Review — Multi-user release gate
+# MCP Security Review — historical baseline and current release gate
 
-Last reviewed: 2026-10-24
+Last reviewed: 2026-12-30
 
-## Current status
+> **Historical note:** The detailed findings below were recorded on 2026-10-24. They describe the unauthenticated demonstration implementation that existed at that time. They are not a description of the current `main` branch. The MCP service has since gained per-user Supabase bearer-token validation and request-scoped identity. Do not use the historical statements below as current implementation facts.
 
-**Not ready for multi-user or public production use.** This review describes repository code, not the live Vercel configuration or the current Supabase database state.
+## Current verified repository position
 
-The MCP route on `main` accepts requests without application-level user authentication, uses a Supabase service-role client that bypasses Row Level Security (RLS), and assigns every save and retrieval to `DEMO_TEACHER_ID`. The dashboard page also uses the service-role key and the same demo ID. It is therefore a single-account demonstration, not a secure teacher dashboard.
+- The MCP route validates an individual Supabase access token and derives request identity from the verified user.
+- The curriculum and student-progress API routes require bearer-token authentication.
+- The legacy teacher dashboard remains closed pending its own server-side session authentication.
+- Service-role database operations bypass RLS, so every operation must continue to enforce explicit ownership predicates.
+- Automated tests cover route-level authentication and isolation using an in-memory Supabase substitute; they do not validate live Supabase Auth, production RLS, or a deployed preview.
+- Complete OAuth discovery/authorization-server support for remote MCP clients remains outstanding.
 
-This branch adds bounded input validation, generic database error messages, narrower database selects, and disables verbose adapter logs. These are defensive improvements only. They do not fix the lack of verified per-user authentication or the hardcoded demo identity.
+## Current multi-user release gate
+
+1. Test with two real accounts in an isolated Supabase preview project.
+2. Confirm each account can access only its own records, including under manipulated IDs and concurrent requests.
+3. Inspect actual production RLS policies and grants; do not infer their correctness from service-role route tests.
+4. Keep `SUPABASE_SERVICE_ROLE_KEY` server-side and out of client bundles, logs, and source control.
+5. Keep raw database diagnostics out of client responses.
+6. Add and verify rate limiting and abuse monitoring.
+7. Do not reopen the legacy dashboard until its own authentication and ownership checks pass.
+8. Do not apply schema changes as part of this code-only security review.
+
+## Historical review — 2026-10-24
+
+The following section is retained as an audit trail of the earlier demonstration implementation. Its original recommendations remain useful as general controls, but statements about the unauthenticated route and shared demo identity are historical and have been superseded by the current status above.
 
 ## Required before inviting teachers
 

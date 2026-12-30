@@ -1,32 +1,38 @@
-# Authenticated MCP implementation – Current Status
+# MCP authentication implementation — current status
 
-## Overview
+Last reviewed: 2026-12-30
 
-The MCP service (`dept-os-mcp`) now enforces per‑user authentication for all public endpoints using Supabase OAuth bearer tokens. The server validates the token via Supabase Auth, ensures the corresponding `profiles.id` exists, and then runs request‑scoped logic with that identity.
+## Current implementation
 
-## Implemented Features
+The MCP service (`dept-os-mcp`) requires an individual Supabase access token in the `Authorization: Bearer <token>` header. The server validates the token with Supabase Auth, confirms that the matching `profiles.id` exists, and establishes request-scoped identity for the request.
 
-- **Token verification** – `verifySupabaseAccessToken` validates the `Authorization: Bearer <token>` header against Supabase Auth.
-- **Request‑scoped auth context** – AsyncLocalStorage holds the authenticated `userId` for the duration of the request, preventing cross‑request leakage.
-- **Endpoint protection** – All API routes (`/api/mcp`, `/api/curriculum/subjects`, `/api/student/progress`) enforce authentication and reject unauthenticated requests with HTTP 401.
-- **Explicit ownership checks** – Database queries filter by the verified `userId` (student can only read their own progress; teachers access their own dashboard entries).
-- **Service‑role client** – Server‑side Supabase client uses the service‑role key (never exposed to the client) and relies on explicit RLS‑compatible predicates.
+This is **Supabase bearer-token authentication, not a complete OAuth authorization-server integration or remote-client sign-in flow**. A compatible MCP client must already be able to obtain and send a valid individual Supabase access token. OAuth discovery/authorization-server integration and a user-friendly reconnect flow remain outstanding before broad teacher rollout.
 
-## Removed/Deprecated Items
+## Implemented controls
 
-- The `DEMO_TEACHER_ID` environment variable and the helper `getDemoTeacherId()` are no longer used and have been removed from the code base.
-- Out‑of‑date design notes claiming the route was unauthenticated have been deleted.
+- Token validation through Supabase Auth.
+- Request-scoped identity using `AsyncLocalStorage`.
+- Authentication checks on `/api/mcp`, `/api/curriculum/subjects`, and `/api/student/progress`.
+- Explicit owner predicates in teacher and student data queries.
+- Server-only service-role key; it must never enter browser bundles, public assets, logs, or source control.
+- Input validation and generic client-facing errors in the MCP route.
 
-## Acceptance Tests (run via `npm test`)
+The service-role client bypasses RLS. Therefore, explicit ownership predicates in every service-role query remain essential; database RLS alone does not protect those calls.
 
-1. Missing, malformed, expired, or revoked tokens return **401 Unauthorized**.
-2. Valid tokens map to exactly one teacher/student profile.
-3. Authenticated teachers can save and retrieve their own dashboard entries.
-4. Students can only access their own progress records.
-5. No request can access another user's data, even with crafted query parameters.
+## Dashboard status
 
-## Next Steps
+The legacy dashboard remains closed. It must not be reopened until it has a verified server-side session flow, derives identity from that session, and passes cross-account authorization tests. The legacy demo dashboard implementation is not evidence of a working authenticated teacher workspace.
 
-- Add comprehensive integration tests for role‑specific endpoints (teacher analytics, class management).
-- Consider switching to user‑scoped Supabase client for finer‑grained RLS enforcement.
-- Document the authentication flow for front‑end developers (client‑side `supabase.auth.getSession()` usage).
+## Verification status and limitations
+
+The automated MCP regression tests exercise the route against an in-memory Supabase substitute. They cover invalid credentials, per-user isolation, spoofed ownership fields, concurrent requests, and failure handling. They do not prove the live Supabase project's RLS policies, real Auth configuration, or deployed preview behavior.
+
+Before multi-teacher rollout, use two real test accounts in an isolated preview project to verify that each account can access only its own records. Do not use production student data for these tests.
+
+## Remaining work
+
+1. Implement and verify OAuth discovery/authorization-server support for remote MCP clients.
+2. Add integration tests against an isolated Supabase project with two real accounts.
+3. Verify live RLS policies and grants independently of service-role route predicates.
+4. Add and test rate limiting and abuse monitoring for public API routes.
+5. Keep this document and `README.md` aligned when authentication behavior changes.
