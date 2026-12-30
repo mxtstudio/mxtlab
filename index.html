@@ -34,7 +34,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23b65338'/><path d='M25 76V24h12l13 20 13-20h12v52H62V46L50 64 38 46v30z' fill='white'/></svg>"/>
 <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png"/>
 <title>MXT Lab — PNG Grade 9–12 Learning Platform</title>
-<link rel="preload" as="image" href="Image/hero.webp" fetchpriority="high"/>
+<link rel="preload" as="image" href="/assets/images/png-highlands-learning.svg" fetchpriority="high"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700;800&family=Fraunces:ital,wght@0,300;0,600;1,300&display=swap" onload="this.rel='stylesheet'"/>
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700;800&family=Fraunces:ital,wght@0,300;0,600;1,300&display=swap"/></noscript>
@@ -247,7 +247,7 @@ h1,h2,h3,h4{font-family:var(--font-disp);letter-spacing:-.02em}
 #announce-close{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:#fff;opacity:.7;cursor:pointer;font-size:1rem}
 
 /* HERO */
-.hero{padding:68px 0 52px;position:relative;overflow:hidden;background-image:url('Image/hero.webp');background-size:cover;background-position:center}
+.hero{padding:68px 0 52px;position:relative;overflow:hidden;background-image:linear-gradient(120deg,#143b36 0%,#2c6554 58%,#7c9c70 100%);background-size:cover;background-position:center}
 .hero::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,30,10,.82) 0%,rgba(20,50,15,.7) 100%);pointer-events:none;z-index:0}
 .hero .container{position:relative;z-index:1}
 .hero h1,.hero .hero-note{color:#fff}
@@ -706,7 +706,7 @@ body.adsterra-active .ad-slot-label{display:none}
 
 /* ── HERO — IMAGE BACKGROUND ── */
 .hero{
-  background-image:url('Image/hero.webp');
+  background-image:linear-gradient(120deg,#143b36 0%,#2c6554 58%,#7c9c70 100%);
   background-size:cover;
   background-position:center top;
   padding:clamp(56px,8vw,96px) 0 clamp(44px,6vw,72px);
@@ -1442,25 +1442,7 @@ initReveal();return false">
         </div>
         <div class="hero-visual hero-story" aria-label="A glimpse of practical learning across Papua New Guinea">
           <div class="hero-story-topline"><span class="hero-story-dot"></span>Learning rooted in real life</div>
-          <div class="hero-photo-grid">
-            <a class="hero-photo hero-photo-main" href="/topics.html" aria-label="Explore practical crop learning">
-              <img src="/Image/crops.webp" alt="Crops and practical agriculture learning" fetchpriority="high"/>
-              <span class="hero-photo-caption"><small>01 / GROW</small><strong>Start with the soil.</strong></span>
-            </a>
-            <a class="hero-photo hero-photo-animal" href="/topics.html" aria-label="Explore animal production learning">
-              <img src="/Image/animals.webp" alt="Animal production learning"/>
-              <span class="hero-photo-caption"><small>02 / CARE</small><strong>Understand living systems.</strong></span>
-            </a>
-            <a class="hero-photo hero-photo-water" href="/topics.html" aria-label="Explore aquaculture learning">
-              <img src="/Image/aquaculture.webp" alt="Aquaculture and aquatic food systems"/>
-              <span class="hero-photo-caption"><small>03 / DISCOVER</small><strong>Explore new possibilities.</strong></span>
-            </a>
-            <a class="hero-photo hero-photo-business" href="/topics.html" aria-label="Explore agribusiness learning">
-              <img src="/Image/AgriBusiness.webp" alt="Agribusiness and enterprise learning"/>
-              <span class="hero-photo-caption"><small>04 / CREATE</small><strong>Turn knowledge into action.</strong></span>
-            </a>
-          </div>
-          <div class="hero-story-footer"><span>From classroom questions</span><span class="hero-story-line"></span><span>to real-world confidence</span></div>
+          <div class="hero-photo-grid hero-photo-grid-single"><a class="hero-photo hero-photo-main" href="/topics.html" aria-label="Explore learning across Papua New Guinea"><img src="/assets/images/png-highlands-learning.svg" alt="Students learning together in a Papua New Guinea highlands setting" fetchpriority="high" decoding="async"/><span class="hero-photo-caption"><small>MXT LAB / PNG FIRST</small><strong>Learning rooted in our communities.</strong></span></a></div><div class="hero-story-footer"><span>From classroom questions</span><span class="hero-story-line"></span><span>to real-world confidence</span></div>
           <nav class="hero-learning-links" aria-label="Explore other subjects">
             <a class="sc" href="/subject-learning.html?subject=Mathematics&amp;grade=9">Mathematics</a>
             <a class="sc" href="/subject-learning.html?subject=Science&amp;grade=9">Science</a>
@@ -1478,11 +1460,13 @@ initReveal();return false">
         <a class="btn btn-ghost home-all-subjects" href="/subjects.html">View all subjects <span aria-hidden="true">→</span></a>
       </div>
       <div class="home-subject-grid">
-        <a class="home-subject-card" href="/topics.html" data-reveal><span class="home-subject-icon" aria-hidden="true">🌱</span><span class="home-subject-kicker">Learning area</span><h3>Agriculture</h3><p>Explore crops, animals, aquaculture, natural resource management and agribusiness across Grades 9–12.</p><span class="home-subject-link">Explore Agriculture <span aria-hidden="true">↗</span></span></a>
-        <a class="home-subject-card" href="/subject-learning.html?subject=Mathematics&amp;grade=9" data-reveal data-delay="1"><span class="home-subject-icon" aria-hidden="true">➗</span><span class="home-subject-kicker">Starter pathway</span><h3>Mathematics</h3><p>Build confidence in number, geometry, algebra, statistics and problem-solving.</p><span class="home-subject-link">Explore Mathematics <span aria-hidden="true">↗</span></span></a>
-        <a class="home-subject-card" href="/subject-learning.html?subject=Science&amp;grade=9" data-reveal data-delay="2"><span class="home-subject-icon" aria-hidden="true">🔬</span><span class="home-subject-kicker">Starter pathway</span><h3>Science</h3><p>Investigate life, matter, energy, Earth systems and scientific inquiry.</p><span class="home-subject-link">Explore Science <span aria-hidden="true">↗</span></span></a>
-        <a class="home-subject-card" href="/subject-learning.html?subject=English&amp;grade=9" data-reveal data-delay="3"><span class="home-subject-icon" aria-hidden="true">📖</span><span class="home-subject-kicker">Starter pathway</span><h3>English</h3><p>Strengthen reading, writing, speaking, listening and communication skills.</p><span class="home-subject-link">Explore English <span aria-hidden="true">↗</span></span></a>
-        <a class="home-subject-card" href="/subject-learning.html?subject=Business%20Studies&amp;grade=9" data-reveal data-delay="4"><span class="home-subject-icon" aria-hidden="true">📊</span><span class="home-subject-kicker">Starter pathway</span><h3>Business Studies</h3><p>Discover enterprise, financial literacy and practical business decisions.</p><span class="home-subject-link">Explore Business Studies <span aria-hidden="true">↗</span></span></a>
+        <a class="home-subject-card home-subject-agriculture" href="/topics.html" data-reveal><span class="home-subject-art" aria-hidden="true"></span><span class="home-subject-icon" aria-hidden="true">🌱</span><span class="home-subject-kicker">Learning area</span><h3>Agriculture</h3><p>Explore crops, animals, aquaculture, natural resource management and agribusiness across Grades 9–12.</p><span class="home-subject-link">Explore Agriculture <span aria-hidden="true">↗</span></span></a>
+        <a class="home-subject-card home-subject-mathematics" href="/subject-learning.html?subject=Mathematics&amp;grade=9" data-reveal data-delay="1"><span class="home-subject-art" aria-hidden="true"></span><span class="home-subject-icon" aria-hidden="true">➗</span><span class="home-subject-kicker">Starter pathway</span><h3>Mathematics</h3><p>Build confidence in number, geometry, algebra, statistics and problem-solving.</p><span class="home-subject-link">Explore Mathematics <span aria-hidden="true">↗</span></span></a>
+        <a class="home-subject-card home-subject-science" href="/subject-learning.html?subject=Science&amp;grade=9" data-reveal data-delay="2"><span class="home-subject-art" aria-hidden="true"></span><span class="home-subject-icon" aria-hidden="true">🔬</span><span class="home-subject-kicker">Starter pathway</span><h3>Science</h3><p>Investigate life, matter, energy, Earth systems and scientific inquiry.</p><span class="home-subject-link">Explore Science <span aria-hidden="true">↗</span></span></a>
+        <a class="home-subject-card home-subject-english" href="/subject-learning.html?subject=English&amp;grade=9" data-reveal data-delay="3"><span class="home-subject-art" aria-hidden="true"></span><span class="home-subject-icon" aria-hidden="true">📖</span><span class="home-subject-kicker">Starter pathway</span><h3>English</h3><p>Strengthen reading, writing, speaking, listening and communication skills.</p><span class="home-subject-link">Explore English <span aria-hidden="true">↗</span></span></a>
+        <a class="home-subject-card home-subject-business" href="/subject-learning.html?subject=Business%20Studies&amp;grade=9" data-reveal data-delay="4"><span class="home-subject-art home-subject-art-business" aria-hidden="true"></span><span class="home-subject-icon" aria-hidden="true">📊</span><span class="home-subject-kicker">Starter pathway</span><h3>Business Studies</h3><p>Discover enterprise, financial literacy and practical business decisions.</p><span class="home-subject-link">Explore Business Studies <span aria-hidden="true">↗</span></span></a>
+        <a class="home-subject-card home-subject-social" href="/subjects.html" data-reveal data-delay="5"><span class="home-subject-art" aria-hidden="true"></span><span class="home-subject-icon" aria-hidden="true">🌏</span><span class="home-subject-kicker">Starter pathway</span><h3>Social Studies</h3><p>Explore people, places, history, communities and the relationships shaping Papua New Guinea.</p><span class="home-subject-link">Explore Social Studies <span aria-hidden="true">↗</span></span></a>
+        <a class="home-subject-card home-subject-ict" href="/subjects.html" data-reveal data-delay="6"><span class="home-subject-art" aria-hidden="true"></span><span class="home-subject-icon" aria-hidden="true">💻</span><span class="home-subject-kicker">Starter pathway</span><h3>ICT</h3><p>Build digital confidence through computing, information, communication and technology.</p><span class="home-subject-link">Explore ICT <span aria-hidden="true">↗</span></span></a>
       </div>
       <div class="home-subject-bottom" data-reveal><div><strong>More subjects are part of the journey.</strong><span>Explore Arts, Social Science, Technology, PE, CSD, CCVE and other PNG secondary learning areas.</span></div><a href="/subjects.html">Browse the full subject directory →</a></div>
     </div>
@@ -1499,7 +1483,7 @@ initReveal();return false">
       </div>
       <div class="home-life-grid">
         <article class="home-life-card" data-reveal>
-          <div class="home-life-image"><img src="/Image/crops.webp" alt="Crop production and practical agriculture learning" loading="lazy" decoding="async"/></div>
+          <div class="home-life-image"><img src="/assets/images/learning-in-practice.svg" alt="An illustrated practical learning scene" loading="lazy" decoding="async"/></div>
           <div class="home-life-copy">
             <span class="home-life-kicker">Learn by exploring</span>
             <h3>Bring ideas into the real world.</h3>
@@ -1508,7 +1492,7 @@ initReveal();return false">
           </div>
         </article>
         <article class="home-life-card" data-reveal data-delay="1">
-          <div class="home-life-image"><img src="/Image/animals.webp" alt="Animal production as an applied learning topic" loading="lazy" decoding="async"/></div>
+          <div class="home-life-image"><img src="/assets/images/teacher-tools.svg" alt="An illustrated teacher planning workspace" loading="lazy" decoding="async"/></div>
           <div class="home-life-copy">
             <span class="home-life-kicker">Build understanding</span>
             <h3>See how knowledge connects.</h3>
@@ -1517,7 +1501,7 @@ initReveal();return false">
           </div>
         </article>
         <article class="home-life-card" data-reveal data-delay="2">
-          <div class="home-life-image"><img src="/Image/AgriBusiness.webp" alt="Agribusiness and enterprise learning" loading="lazy" decoding="async"/></div>
+          <div class="home-life-image"><img src="/assets/images/connected-knowledge.svg" alt="An illustration of connected knowledge and learning" loading="lazy" decoding="async"/></div>
           <div class="home-life-copy">
             <span class="home-life-kicker">Made for educators</span>
             <h3>Give teachers more room to teach.</h3>
@@ -1534,7 +1518,7 @@ initReveal();return false">
       <p class="subtext" data-reveal data-delay="2">This is one detailed learning area within MXT Lab. Explore its five strands across Grades 9–12, or choose another subject from the full curriculum directory.</p>
       <div class="strands-grid" data-reveal-group>
         <div class="strand-card" data-reveal data-delay="1" onclick="setGrade(9);nav('modules')">
-          <div class="strand-card-bg" style="background-image:url('Image/crops.webp')"></div>
+          <div class="strand-card-bg strand-art-crops" style="background-image:url('/assets/images/agriculture-strands-atlas.svg')"></div>
           <div class="strand-card-overlay"></div>
           <div class="strand-card-content">
             <span class="strand-icon"></span>
@@ -1543,7 +1527,7 @@ initReveal();return false">
           </div>
         </div>
         <div class="strand-card" data-reveal data-delay="2" onclick="setGrade(9);nav('modules')">
-          <div class="strand-card-bg" style="background-image:url('Image/animals.webp')"></div>
+          <div class="strand-card-bg strand-art-animals" style="background-image:url('/assets/images/agriculture-strands-atlas.svg')"></div>
           <div class="strand-card-overlay"></div>
           <div class="strand-card-content">
             <span class="strand-icon"></span>
@@ -1552,7 +1536,7 @@ initReveal();return false">
           </div>
         </div>
         <div class="strand-card" data-reveal data-delay="3" onclick="setGrade(9);nav('modules')">
-          <div class="strand-card-bg" style="background-image:url('Image/aquaculture.webp')"></div>
+          <div class="strand-card-bg strand-art-aquaculture" style="background-image:url('/assets/images/agriculture-strands-atlas.svg')"></div>
           <div class="strand-card-overlay"></div>
           <div class="strand-card-content">
             <span class="strand-icon"></span>
@@ -1561,7 +1545,7 @@ initReveal();return false">
           </div>
         </div>
         <div class="strand-card" data-reveal data-delay="4" onclick="setGrade(9);nav('modules')">
-          <div class="strand-card-bg" style="background-image:url('Image/nrm.webp')"></div>
+          <div class="strand-card-bg strand-art-natural-resources" style="background-image:url('/assets/images/agriculture-strands-atlas.svg')"></div>
           <div class="strand-card-overlay"></div>
           <div class="strand-card-content">
             <span class="strand-icon"></span>
@@ -1570,7 +1554,7 @@ initReveal();return false">
           </div>
         </div>
         <div class="strand-card" data-reveal data-delay="5" onclick="setGrade(9);nav('modules')">
-          <div class="strand-card-bg" style="background-image:url('Image/AgriBusiness.webp')"></div>
+          <div class="strand-card-bg strand-art-agribusiness" style="background-image:url('/assets/images/agriculture-strands-atlas.svg')"></div>
           <div class="strand-card-overlay"></div>
           <div class="strand-card-content">
             <span class="strand-icon"></span>

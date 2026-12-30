@@ -123,3 +123,158 @@
   opacity:1!important;
   transform:none!important;
 }
+
+/* LIVING EXPERIENCE refinement — CSS-only depth, texture and responsive feedback. */
+#page-home .home-subjects{
+  position:relative;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 8% 12%,rgba(182,83,56,.075),transparent 34rem),
+    linear-gradient(180deg,#f7f3ea 0%,#f1ecdf 100%);
+}
+#page-home .home-subjects::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  opacity:.34;
+  background-image:radial-gradient(rgba(93,77,57,.22) .65px,transparent .65px);
+  background-size:18px 18px;
+  mask-image:linear-gradient(90deg,#000,transparent 78%);
+}
+#page-home .home-subject-card{
+  border:1px solid rgba(74,65,49,.12);
+  box-shadow:0 8px 24px rgba(45,39,29,.055);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease;
+}
+#page-home .home-subject-card:not(.home-subject-featured){
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(247,243,234,.96));
+}
+#page-home .home-subject-card:not(.home-subject-featured)::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  width:42px;
+  height:3px;
+  border-radius:0 0 4px 0;
+  background:linear-gradient(90deg,#b65338,rgba(182,83,56,.12));
+}
+#page-home .home-subject-card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(152,67,47,.32);
+  box-shadow:0 16px 34px rgba(45,39,29,.11);
+}
+#page-home .home-subject-featured{
+  background:linear-gradient(145deg,#8f4633 0%,#713b2d 100%);
+  box-shadow:0 14px 30px rgba(93,48,35,.2);
+}
+#page-home .home-subject-icon{
+  display:grid;
+  place-items:center;
+  background:rgba(152,67,47,.09);
+  box-shadow:inset 0 0 0 1px rgba(152,67,47,.09);
+}
+#page-home .home-subject-featured .home-subject-icon{
+  background:rgba(255,255,255,.13);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);
+}
+#page-home .home-life-section{
+  background:
+    radial-gradient(ellipse at 92% 88%,rgba(152,67,47,.065),transparent 28rem),
+    linear-gradient(180deg,#eee8d9 0%,#f7f3ea 100%);
+}
+#page-home .home-life-section::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  opacity:.24;
+  background-image:radial-gradient(rgba(93,77,57,.22) .6px,transparent .6px);
+  background-size:20px 20px;
+  mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);
+}
+#page-home .home-life-card{
+  box-shadow:0 10px 28px rgba(49,43,31,.075);
+}
+#page-home .home-life-image{
+  isolation:isolate;
+}
+#page-home .home-life-image::after{
+  content:"";
+  position:absolute;
+  inset:35% 0 0;
+  pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(22,25,18,.16));
+}
+#page-home .hero-photo{
+  box-shadow:0 12px 28px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.18);
+}
+#page-home .hero-photo:focus-visible,
+#page-home .home-life-link:focus-visible,
+#page-home .home-subject-card:focus-visible{
+  outline:3px solid #e7b79e;
+  outline-offset:4px;
+}
+#page-home .home-life-card:hover .home-life-copy h3{
+  color:#853b29;
+}
+#page-home .home-life-link span,
+#page-home .home-subject-link span{
+  display:inline-block;
+  transition:transform .18s ease;
+}
+#page-home .home-life-link:hover span,
+#page-home .home-subject-card:hover .home-subject-link span{
+  transform:translate(2px,-2px);
+}
+@media(hover:none){
+  #page-home .home-subject-card:hover,
+  #page-home .home-life-card:hover{transform:none}
+  #page-home .home-life-card:hover .home-life-image img{transform:none}
+}
+@media(max-width:600px){
+  #page-home .home-subjects::before{opacity:.2}
+  #page-home .home-subject-card{border-radius:16px}
+  #page-home .home-life-card{border-radius:15px}
+}
+@media(prefers-reduced-motion:reduce){
+  #page-home .home-subject-card,
+  #page-home .home-life-card,
+  #page-home .home-life-image img,
+  #page-home .home-life-link span,
+  #page-home .home-subject-link span{transition:none}
+}
+
+/* Original MXT Lab artwork — lightweight SVG assets, no image service or JS dependency. */
+#page-home .hero-photo-grid-single{display:block;height:clamp(280px,34vw,420px)}
+#page-home .hero-photo-grid-single .hero-photo{display:block;width:100%;height:100%;border-radius:18px}
+#page-home .hero-photo-grid-single .hero-photo img{object-position:center 48%}
+#page-home .home-subject-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+#page-home .home-subject-card{position:relative;display:flex;flex-direction:column;align-items:stretch;min-height:340px;padding:0;overflow:hidden}
+#page-home .home-subject-art{display:block;flex:none;width:100%;height:142px;border-radius:15px 15px 0 0;background-image:url('/assets/images/subject-atlas.svg');background-repeat:no-repeat;background-size:300% 200%;background-position:0 0}
+#page-home .home-subject-agriculture .home-subject-art{background-position:0 0}
+#page-home .home-subject-mathematics .home-subject-art{background-position:50% 0}
+#page-home .home-subject-science .home-subject-art{background-position:100% 0}
+#page-home .home-subject-english .home-subject-art{background-position:0 100%}
+#page-home .home-subject-social .home-subject-art{background-position:50% 100%}
+#page-home .home-subject-ict .home-subject-art{background-position:100% 100%}
+#page-home .home-subject-business .home-subject-art{background-image:url('/assets/images/business-studies.svg');background-size:cover;background-position:center}
+#page-home .home-subject-icon{position:absolute;top:112px;left:18px;z-index:2;width:48px;height:48px;margin:0;border:3px solid rgba(255,255,255,.92);border-radius:14px;box-shadow:0 5px 16px rgba(0,0,0,.16)}
+#page-home .home-subject-kicker{margin:27px 19px 5px}
+#page-home .home-subject-card h3,#page-home .home-subject-card p,#page-home .home-subject-link{margin-left:19px;margin-right:19px}
+#page-home .home-subject-card h3{margin-top:0}
+#page-home .home-subject-card p{margin-bottom:16px}
+#page-home .home-subject-link{margin-top:auto;margin-bottom:19px}
+#page-home .home-life-image img{object-fit:cover;object-position:center}
+#page-home .strand-card-bg{background-size:500% 100%;background-repeat:no-repeat}
+#page-home .strand-art-crops{background-position:0 50%}
+#page-home .strand-art-animals{background-position:25% 50%}
+#page-home .strand-art-aquaculture{background-position:50% 50%}
+#page-home .strand-art-natural-resources{background-position:75% 50%}
+#page-home .strand-art-agribusiness{background-position:100% 50%}
+@media(max-width:900px){#page-home .home-subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#page-home .home-subject-card{min-height:330px}}
+@media(max-width:600px){#page-home .hero-photo-grid-single{height:clamp(220px,62vw,330px)}#page-home .home-subject-grid{gap:11px}#page-home .home-subject-card{min-height:320px}#page-home .home-subject-art{height:118px}#page-home .home-subject-icon{top:91px;left:13px;width:43px;height:43px}#page-home .home-subject-kicker{margin:25px 14px 5px}#page-home .home-subject-card h3,#page-home .home-subject-card p,#page-home .home-subject-link{margin-left:14px;margin-right:14px}#page-home .home-subject-link{margin-bottom:15px}}
+@media(prefers-reduced-motion:reduce){#page-home .hero-photo-grid-single .hero-photo img{transition:none}}
