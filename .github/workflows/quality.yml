@@ -60,6 +60,9 @@ jobs:
       - name: Validate API proxy origin and cache controls
         run: node scripts/validate-api-proxy.mjs
 
+      - name: Validate deployment security headers
+        run: node scripts/validate-security-headers.mjs
+
       - name: Validate public-page SEO metadata
         run: node scripts/validate-seo.mjs
 
